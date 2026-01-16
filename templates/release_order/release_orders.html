@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block title %}Release Orders{% endblock %}
+
+{% block content %}
+<div class="flex-1 p-1 w-full overflow-x-auto">
+    <div class="flex items-center justify-between pb-5 pt-2">
+        <h1 class="text-2xl font-semibold">
+            Release Orders
+        </h1>
+    </div>
+</div>
+<div class="flex-1 p-1 w-full overflow-x-auto">
+    <table class="min-w-full bg-white shadow rounded">
+        <thead class="bg-gray-200 text-gray-700">
+            <tr>
+                <th class="py-2 px-4 text-center border-r border-gray-300">IO Number</th>
+                <th class="py-2 px-4 text-center border-r border-gray-300">RO Number</th>
+                <th class="py-2 text-center border-r border-gray-300">Vendor</th>
+                <th class="py-2 text-center border-r border-gray-300">Business Description</th>
+                <th class="py-2 px-4 text-center border-r border-gray-300">Advertiser</th>
+                <th class="py-2 px-4 text-center border-r border-gray-300">Released Amount</th>
+                <th class="py-2 px-4 text-center border-r border-gray-300">
+                    Approval Status
+                </th>
+                <th class="py-2 px-2 text-center border-r border-gray-300 w-[16%]">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for release_order in release_orders %}
+            <tr class="border border-gray-300 hover:bg-gray-50">
+                <td class="py-2 border-r border-gray-300 text-center">
+                    {{ release_order.insertion_order_number_text }}</td>
+                <td class="py-6 px-4 border-r border-gray-300 text-center">
+                    {% if release_order.finance_approval_status == 'approved' %}
+                        {{ release_order.release_order_number_text or "N/A" }}
+                    {% else %}
+                        Not Released
+                    {% endif %}
+                </td>
+                <td class="py-2 border-r border-gray-300 text-center">
+                    {{ release_order.vendor_name }}</td>
+                <td class="py-2 border-r border-gray-300 text-center">
+                    {{ release_order.agency_service_name }}</td>
+                <td class="py-2 px-4 border-r border-gray-300 text-center">
+                    {{ release_order.advertiser_name }}</td>
+                <td class="py-2 px-4 border-r border-gray-300 text-center">
+                    {% if release_order.finance_approval_status == 'approved' %}
+                        {{ release_order.media_amount_total | lac_format }}
+                    {% else %}
+                        {{ release_order.media_amount_total | lac_format }}
+                    {% endif %}
+                </td>
+                <td class="border-r border-gray-300 text-center px-4">
+                    {% if (
+                        release_order.finance_approval_status == 'pending'
+                        and "download_unapproved_release_order" in user.permissions
+                    ) %}
+                        {% if release_order.team_approval_status == 'pending' %}
+                           <div class="mt-1 mb-1">Pending by TL</div>
+                        {% else %}
+                           <div class="mt-1 mb-1">{{release_order.finance_approval_status|capitalize}} by Finance</div>
+                        {% endif %}
+                    {% else %}
+                        {% if release_order.team_approval_status == 'pending' %}
+                           Pending by TL
+                        {% else %}
+                           {{release_order.finance_approval_status|capitalize}} by Finance
+                        {% endif %}
+                    {% endif %}
+                </td>
+                <td class="py-2 px-4 border-r border-gray-300 text-center">
+                    {% if (
+                        release_order.team_approval_status == 'approved'
+                        and release_order.finance_approval_status == 'pending'
+                        and "finance_approve_release_order" in user.permissions
+                    ) %}
+                        <a href="/release-order/finance-approval/{{ release_order.id }}"
+                           class="bg-orange-500 text-white px-3 py-1 rounded hover:bg-orange-600 text-sm">
+                                Check Approval
+                        </a>
+                    {% else %}
+                        {% if (
+                            release_order.finance_approval_status == 'pending' and
+                            "edit_release_order" in user.permissions and
+                            release_order.team_approval_by == user.id
+                        ) %}
+                        <a href="/release-order/modify/{{ release_order.id }}"
+                           class="bg-indigo-500 text-white px-3 py-1 rounded hover:bg-indigo-600 text-sm">
+                            Edit RO</a>
+                        {% else %}
+                            {% if release_order.finance_approval_status == 'approved' %}
+                                <a href="/release-order/download/{{release_order.id}}"
+                                   target="_blank" rel="noopener"
+                                   class="bg-green-500 text-white px-3 py-1 rounded hover:bg-green-600 text-sm">
+                                   Download RO </a>
+                            {% else %}
+                                -
+                            {% endif %}
+                        {% endif %}
+                    {% endif %}
+                </td>
+
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% if release_orders|length == 0 %}
+    <div class="flex items-center justify-center bg-gray-100 border border-gray-300">
+        <span class="my-5 text-2xl font-bold">No Release Orders</span>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

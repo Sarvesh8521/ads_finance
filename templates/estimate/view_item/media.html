@@ -1,0 +1,45 @@
+
+<div class="w-full overflow-x-auto estimate-tab " id="media_container">
+    <table class="w-full table-fixed bg-white shadow-md rounded-lg overflow-hidden mb-[10rem]">
+        <thead>
+            <tr class="text-sm font-medium">
+                <th class="bg-gray-100 text-gray-700 w-[15%] px-4 py-3 border border-gray-300">Platform</th>
+                <th class="bg-gray-100 text-gray-700 w-[15%] px-4 py-3 border border-gray-300">Agency Fee (INR)</th>
+                <th class="bg-gray-100 text-gray-700 w-[21%] px-4 py-3 border border-gray-300">Estimate Amount(INR)</th>
+                <th class="bg-gray-100 text-gray-700 w-[31%] px-4 py-3 border border-gray-300">
+                    Released Amount(INR)
+                </th>
+            </tr>
+        </thead>
+        <tbody id="estimateMediaItemstableBody" class="divide-y divide-gray-200">
+            {% for transaction in record.transactions %}
+                <tr>
+                    <td class="border-l border-gray-300">
+                        <input readonly type="text" value="{{transaction.agency_service.name}}"
+                               class="w-full p-2 border border-gray-300 rounded bg-gray-100" required>
+                    </td>
+                    <td class="border-l border-gray-300">
+                        <input readonly type="text"
+                               value="{{transaction.media_agency_fee | lac_format}}"
+                               class="w-full p-2 border border-gray-300 rounded bg-gray-100" required>
+                    </td>
+                    <td class="border-l border-gray-300">
+                        <input readonly type="text" value="{{transaction.estimate_amount | lac_format}}"
+                               class="w-full p-2 border border-gray-300 rounded bg-gray-100" required>
+                    </td>
+
+                    <td class="border-l border-gray-300">
+                        <div class="flex">
+                            <input readonly type="text" placeholder="Enter Release Amount"
+                                   value="{{ transaction.released_amount | lac_format }}"
+                                   class="w-full p-2 border-y border-l border-gray-300 rounded-l bg-gray-100">
+                        </div>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+
+

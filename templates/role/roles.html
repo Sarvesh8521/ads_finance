@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="w-full mt-10 bg-white p-8 rounded ">
+  <h2 class="text-2xl font-bold mb-6">Roles</h2>
+
+  <div class="flex justify-end mb-4">
+    <a href="/roles/create" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 px-4 rounded ">
+      + Create Role
+    </a>
+  </div>
+</div>
+<div class="overflow-x-auto w-full">
+  <table class="min-w-full bg-white rounded">
+    <thead class="bg-gray-200 text-gray-700">
+      <tr>
+        <th class="py-2 px-4 text-center border-r border-gray-300">ID</th>
+        <th class="py-2 px-4 text-center border-r border-gray-300">Role Name</th>
+        <th class="py-2 px-4 text-center border-r border-gray-300">Permissions</th>
+        <th class="py-2 px-4 text-center border-r border-gray-300">Actions</th>
+      </tr>
+    </thead>
+    <tbody class="bg-white">
+      {% for role in roles %}
+      <tr class="border border-gray-300 hover:bg-gray-50">
+        <td class="py-2 px-4 text-center border-r border-gray-300 align-top">{{ role.id }}</td>
+        <td class="py-2 px-4 text-center border-r border-gray-300 align-top">{{ role.name }}</td>
+        <td class="py-2 px-4 border-r border-gray-300 align-top">
+          <div class="flex flex-wrap justify-center gap-1">
+            {% for perm in role.permissions %}
+              <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">
+                {{ perm.description or perm.code_name }}
+              </span>
+            {% endfor %}
+          </div>
+        </td>
+        <td class="py-2 px-4 text-center border-r border-gray-300 align-top">
+          {% if role.id != 1 %}
+            <a href="/roles/edit/{{ role.id }}"
+               class="text-indigo-600 hover:text-indigo-900 font-medium">
+              Modify
+            </a>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

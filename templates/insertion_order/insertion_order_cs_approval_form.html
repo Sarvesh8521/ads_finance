@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+
+{% block title %}IO Approval{% endblock %}
+
+{% block content %}
+<div>
+    <div class="flex items-center justify-between pl-5 pb-5 pt-2">
+        <h1 class="text-2xl font-semibold">
+            CS Approval for Insertion Order: {{insertion_order.insertion_order_number_text}}
+        </h1>
+    </div>
+    <hr>
+
+    <form action="{{form_action}}" method="POST" id="insertion_order_cs_approval_form">
+        <input type="number" name="insertion_order_id" value="{{insertion_order.id}}"
+               class="hidden" required/>
+        <input type="number" name="insertion_order_approval" id="insertion_order_approval"
+               class="hidden" required/>
+        <div class="space-y-4 bg-white p-6 rounded shadow-md mt-5">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="mb-3">
+                    <label class="form-label block mb-1">Vendor</label>
+                    <input type="text" readonly value="{{insertion_order.agency_service_name}}"
+                           class="input w-full border border-gray-300 rounded-lg px-3 py-2 mb-4
+                                  bg-gray-100 focus:outline-none focus:ring-0">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label block mb-1">Advertiser</label>
+                    <input type="text" readonly value="{{insertion_order.advertiser_name}}"
+                           class="input w-full border border-gray-300 rounded-lg px-3 py-2 mb-4 bg-gray-100
+                                focus:outline-none focus:ring-0">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label block mb-1">Release Amount</label>
+                    <input type="text" readonly value="{{insertion_order.insertion_amount_total | lac_format }}"
+                           class="input w-full border border-gray-300 rounded-lg px-3 py-2 mb-4 bg-gray-100
+                                focus:outline-none focus:ring-0">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label mb-1 mr-2">Purchase Order PDF</label>
+                    <a href="/purchase-order/download/{{ insertion_order.estimate_id }}"
+                       target="_blank" rel="noopener"
+                       onclick="mark_po_as_viewed()"
+                       class="bg-indigo-500 text-white text-xs font-medium px-3 py-1 rounded
+                              hover:bg-indigo-600 transition">
+                        Download PO
+                    </a>
+                </div>
+            </div>
+            <hr class="border-gray-300 shadow-md">
+            <br>
+            <div class="flex items-start">
+                <button type="submit" onclick="return ro_approval_btn_clicked(1, this)"
+                    class="bg-emerald-700 hover:bg-emerald-900 transition px-12 py-2 rounded shadow
+                           text-white font-bold mr-5 ml-[33%]">
+                    Approve
+                </button>
+                <button type="submit" onclick="return ro_approval_btn_clicked(0, this)"
+                    class="bg-orange-700 hover:bg-orange-900 transition px-10 py-2 rounded shadow
+                           text-white font-bold">
+                    Reject
+                </button>
+
+            </div>
+            <br>
+        </div>
+
+    </form>
+</div>
+
+{% endblock %}
+
+{% block js_scripts %}
+<script>
+    estimate_id = "{{insertion_order.estimate_id}}";
+    const po_view_key = `viewed_purchase-order_download_${estimate_id}`;
+    localStorage.setItem(po_view_key, "0");
+
+    function mark_po_as_viewed() {
+        localStorage.setItem(po_view_key, "1");
+    }
+
+    async function ro_approval_btn_clicked(value, button) {
+        event.preventDefault();
+        const form = document.getElementById('insertion_order_cs_approval_form');
+
+        if (localStorage.getItem(po_view_key) !== "1") {
+            await Swal.fire({
+                icon: "info",
+                text: "Please open and review the Purchase Order PDF before approving.",
+            });
+
+            footer = `<a href="/purchase-order/download/${estimate_id}"
+                       target="_blank" rel="noopener"
+                       onclick="mark_po_as_viewed()"
+                       class="bg-indigo-500 text-white font-medium px-5 py-3 rounded hover:bg-indigo-600
+                       transition">
+                        Check Purchase Order Pdf Here
+                    </a>`;
+            return false;
+        }
+
+        document.getElementById('insertion_order_approval').value = null;
+        button.disabled = true;
+        const action = value === 1 ? "Approve" : "Reject";
+
+        const result = await Swal.fire({
+            icon: "question",
+            text: `Are you sure you want to ${action} this Insertion Order?`,
+            showCancelButton: true,
+            confirmButtonText: 'Yes',
+            cancelButtonText: 'Cancel',
+        });
+
+        if (result.isConfirmed) {
+            document.getElementById('insertion_order_approval').value = value;
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                await Swal.fire({
+                    icon: "error",
+                    text: `Something is not right... Please refresh the page`,
+                });
+                return false;
+            }
+
+            form.submit();
+        }else{
+            button.disabled = false;
+            return false;
+        }
+    }
+
+</script>
+{% endblock %}
+

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit Permission' if edit_mode else 'Create Permission' }}{% endblock %}
+
+{% block content %}
+<div class="flex-1 p-8">
+    <h2 class="text-2xl font-bold mb-6">{{ 'Edit Permission' if edit_mode else 'Create Permission' }}</h2>
+
+    <form action="{% if edit_mode %}/admin/permissions/update{% else %}/admin/permissions/create{% endif %}" method="post" class="space-y-4">
+
+        <input type="number" name="permission_id" value="{{ permission.id if edit_mode else 0 }}" class="hidden">
+
+        <div>
+            <label for="code_name_input" class="block text-gray-700 font-semibold mb-2">Code Name</label>
+            <input 
+                type="text"
+                id="code_name_input"
+                name="code_name"
+                class="w-full border border-gray-300 rounded px-4 py-2 code-name-element"
+                value="{{ permission.code_name if edit_mode else '' }}"
+                required
+            >
+        </div>
+
+        <div>
+            <label for="description_input" class="block text-gray-700 font-semibold mb-2">Description</label>
+            <input 
+                type="text"
+                id="description_input"
+                name="description"
+                class="w-full border border-gray-300 rounded px-4 py-2 description-element"
+                value="{{ permission.description if edit_mode else '' }}"
+                required
+            >
+        </div>
+
+        <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700">
+            {% if edit_mode %}Update{% else %}Create{% endif %}
+        </button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block title %}Create Estimate{% endblock %}
+
+{% block content %}
+<div>
+    <div class="flex items-center justify-between pl-5 pb-5 pt-2">
+        <h1 class="text-2xl font-semibold">
+            Estimate number: {{ record.estimate_number_text }}
+        </h1>
+        <a href="/estimate/download/{{ record.id }}"
+           target="_blank" rel="noopener"
+           class="bg-indigo-600 text-white text-sm font-medium px-3 py-1.5 rounded
+                              hover:bg-indigo-500 transition">
+            Download Estimate
+        </a>
+    </div>
+    <hr>
+
+    <div class="space-y-4 bg-white p-6 rounded shadow-md mt-5">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="mb-3">
+                <label class="form-label block mb-1">Business Entity</label>
+                <input type="text" readonly value="Auburn"
+                       class="input w-full border border-gray-300 rounded-lg px-3 py-2 mb-4 bg-gray-100">
+            </div>
+            <div class="mb-3">
+                <label class="form-label block mb-1">Advertiser</label>
+                <input type="text" readonly value="{{record.advertiser_name}}"
+                       class="input w-full border border-gray-300 rounded-lg px-3 py-2 mb-4 bg-gray-100">
+            </div>
+            <div class="mb-3">
+                <label class="form-label block mb-1">Campaign Name</label>
+                <input type="text" readonly value="{{record.campaign_name}}"
+                       class="input w-full border border-gray-300 rounded-lg px-3 py-2 mb-4 bg-gray-100">
+            </div>
+            <div class="mb-3">
+                <label class="form-label block mb-1">Campaign Start Date</label>
+                <input type="text" readonly value="{{record.campaign_start_date}}"
+                       class="input w-full border border-gray-300 rounded-lg px-3 py-2 mb-4 bg-gray-100">
+            </div>
+            <div class="mb-3">
+                <label class="form-label block mb-1">Campaign End Date</label>
+                <input type="text" readonly value="{{record.campaign_end_date}}"
+                       class="input w-full border border-gray-300 rounded-lg px-3 py-2 mb-4 bg-gray-100">
+            </div>
+            <div class="mb-3">
+                <label class="form-label block mb-1">Campaign Duration</label>
+                <input type="text" readonly value="{{record.campaign_duration}} Days"
+                       class="input w-full border border-gray-300 rounded-lg px-3 py-2 mb-4 bg-gray-100">
+            </div>
+            <div class="mb-3">
+                <label class="form-label block mb-1">Purchase Order Status</label>
+                <div class="flex justify-between items-center border border-gray-300 rounded-lg px-4 py-[0.375rem]
+                            bg-gray-100">
+                    <span class="font-medium">{{ record.po_status | capitalize }}</span>
+                    {% if record.po_status == "uploaded" %}
+                        <a href="/purchase-order/download/{{ record.id }}"
+                           target="_blank" rel="noopener"
+                           class="bg-indigo-500 text-white text-xs font-medium px-3 py-1 rounded hover:bg-indigo-600
+                           transition ml-4">
+                            Download PO
+                        </a>
+                    {% elif record.po_status == "pending" and 'upload_purchase_order' in user.permissions %}
+                        <a href="/purchase-order/create/{{ record.id }}"
+                           class="bg-blue-400 text-white text-xs font-medium px-3 py-1 rounded hover:bg-blue-500
+                           transition ml-4">
+                            Upload PO
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+            {% if record.po_status == "uploaded" %}
+            <div class="mb-3 hidden">
+                <button type="button"
+                    class="mt-[1.67rem] block bg-blue-400 text-white text-xs font-medium px-4 py-2 rounded
+                        hover:bg-blue-500 transition">
+                    Release All
+                </button>
+            </div>
+            {% endif %}
+        </div>
+        {% if record.business_transaction_type == "media"%}
+        {% include 'estimate/view_item/media.html' %}
+        {% endif %}
+
+        {% if record.business_transaction_type == "retainer"%}
+        {% include 'estimate/view_item/retainer.html' %}
+        {% endif %}
+
+        {% if record.business_transaction_type == "one_time"%}
+        {% include 'estimate/view_item/one_time.html' %}
+        {% endif %}
+
+    </div>
+</div>
+
+
+{% endblock %}
+
+{% block js_scripts %}
+
+{% if record.business_transaction_type == "media"%}
+<script src="/static/js/estimate/view_item/media.js"></script>
+{% endif %}
+
+{% if record.business_transaction_type == "retainer"%}
+<script src="/static/js/estimate/view_item/retainer.js"></script>
+{% endif %}
+
+{% if record.business_transaction_type == "one_time"%}
+<script src="/static/js/estimate/view_item/one_time.js"></script>
+{% endif %}
+{% endblock %}

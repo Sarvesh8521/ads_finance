@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}Users{% endblock %}
+
+{% block content %}
+<div class="w-full bg-white p-8 rounded">
+    <h1 class="text-2xl font-bold mb-6">Users</h1>
+
+    <div class="mb-4 text-right">
+        <a href="/users/create" class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600">
+            + Create User
+        </a>
+    </div>
+</div>
+<div class="overflow-x-auto w-full">
+    <table class="min-w-full bg-white rounded">
+        <thead class="bg-gray-200 text-gray-700">
+            <tr>
+                <th class="py-2 px-4 text-center border-r border-gray-300">ID</th>
+                <th class="py-2 px-4 text-center border-r border-gray-300">Email</th>
+                <th class="py-2 px-4 text-center border-r border-gray-300">Role ID</th>
+                <th class="py-2 px-4 text-center border-r border-gray-300">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for user in users %}
+                {% if user.role.name != "Super Admin" or "super_admin_rights" in user.permissions %}
+                    <tr class="border border-gray-300 hover:bg-gray-50">
+                        <td class="py-2 px-4 text-center border-r border-gray-300">{{ user.id }}</td>
+                        <td class="py-2 px-4 text-center border-r border-gray-300">{{ user.email }}</td>
+                        <td class="py-2 px-4 text-center border-r border-gray-300">{{ user.role_id }}</td>
+                        <td class="py-2 px-4 text-center border-r border-gray-300">
+                            <a href="/users/edit/{{ user.id }}" class="text-blue-600 hover:text-blue-800 font-medium">Modify</a>
+                        </td>
+                    </tr>
+                {% endif %}
+                {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

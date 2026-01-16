@@ -1,0 +1,93 @@
+body{
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 13px;
+}
+
+
+td, th{
+    font-size: 13px;
+}
+
+
+.nav > li > a {
+    display: inline-block;
+    text-transform: capitalize;
+    color: #6c756e;
+    font-size: 14px;
+}
+
+
+.input {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 0.375rem;
+}
+
+
+.select2-container--default .select2-selection--single {
+    height: 40px !important;    /* fix required -  update 40px here and below */
+    display: flex;
+    align-items: center;
+    padding-left: 12px;
+    border-radius: 0.5rem; /* matches Tailwind's rounded-lg */
+    border: 1px solid #d1d5db; /* Tailwind border-gray-300 */
+}
+
+.select2-container--default .select2-selection--single .select2-selection__rendered {
+    line-height: 40px !important;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__arrow {
+    height: 40px !important;
+}
+
+.placeholder-div:empty::before {
+    content: attr(data-placeholder);
+    color: #9ca3af; /* Tailwind: text-gray-400 */
+    position: absolute;
+    left: 0.75rem; /* match padding-left */
+    top: 0.5rem;
+    pointer-events: none;
+}
+
+
+.tab-button {
+    border: 2px solid #d1d5db;
+    font-weight: 500;
+    background-color: white;
+    transition: all 0.2s ease;
+}
+
+
+.tab-active {
+    border-color: #2563eb;
+    color: #2563eb;
+    font-weight: 600;
+    background-color: #eff6ff;
+}
+
+
+.sidebar-container{
+    border-right: 1px solid #e6ebf1;
+    box-shadow: 4px 0 8px -2px rgba(0, 0, 0, 0.2), 0 4px 8px -2px rgba(0, 0, 0, 0.1) !important;
+}
+
+
+.app-top-nav-bar{
+    box-shadow: 4px 4px 6px -2px rgba(0,0,0,0.1);
+}
+
+.logo-box{
+    box-shadow: 4px 0 8px -2px rgba(0, 0, 0, 0.2), 0 4px 8px -2px rgba(0, 0, 0, 0.1) !important;
+}
+
+
+@media (max-width: 639px) {
+  .logo-box {
+    box-shadow: none !important;
+  }
+}
+
+
+

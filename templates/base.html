@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Invoice App{% endblock %}</title>
+
+    <link rel="icon" type="image/x-icon" href="/static/logo/favicon.jpg">
+    <link rel="stylesheet" href="/static/css/external/sweetalert2.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,wght@0,200;0,300;0,400;0,600;0,700;0,800;0,900;1,200;1,300;1,400;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link href="/static/css/external/multi-select.css" rel="stylesheet">
+    <link href="/static/css/main.css" rel="stylesheet">
+    
+    <style>
+        .ms-container {
+          width: 100% !important;
+          display: flex !important;
+          justify-content: space-between;
+        }
+        .ms-selectable, .ms-selection {
+          width: 45% !important;
+        }
+        .ms-arrow-buttons {
+          width: 10%;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          gap: 0.5rem;
+        }
+    </style>
+    {% block css_stylesheets %}
+
+    {% endblock %}
+      
+      
+</head>
+
+<body class="bg-white-700 min-h-screen">
+    <nav class="bg-white shadow-md app-top-nav-bar flex items-center justify-between relative">
+        <div class="logo-box w-[36%] sm:w-[15%] flex items-center space-x-2 shadow-md z-20 relative"
+             id="logo_box">
+            <a href="/home">
+               <img src="/static/logo/auburn_logo_for_navbar.png" alt="Invoice App Logo"
+                 class="ml-5 my-1 h-[50px] w-auto rounded">
+            </a>
+        </div>
+
+        <button onclick="toggleSidebar(this)" id="sidebar_toggle_button"
+            class="absolute left-[9rem] sm:left-[14rem] top-[0.9rem] z-50 pointer-events-auto
+                   bg-gray-700 text-white px-2 py-1 rounded transition-all duration-300">
+            ☰
+        </button>
+
+        <ul class="flex items-center space-x-4 ml-auto relative">
+            <li class="flex items-center space-x-2 cursor-pointer mr-[1.7rem]" onclick="toggleDropdown()">
+                <img src="/static/logo/admin.png" alt="User Avatar"
+                     class="h-8 w-8 rounded-full object-cover">
+                <span class="font-semibold text-gray-800">
+                    {{request.state.user.name or request.state.user.email}}
+                </span>
+                <svg class="w-4 h-4 text-gray-600" fill="none" stroke="currentColor"
+                     viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M19 9l-7 7-7-7"/>
+                </svg>
+            </li>
+
+            <li id="userDropdown" class="absolute right-[1.27rem] top-12 w-[16rem] bg-white
+                    border rounded shadow-lg hidden z-10">
+                <a href="/profile" class="block px-4 py-2 hover:bg-gray-100 flex items-center space-x-2">
+                    <svg class="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M5.121 17.804A9.969 9.969 0 0112 15c2.485 0 4.769.91 6.879 2.404M15
+                                 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                    <span>Your Profile</span>
+                </a>
+
+                <a href="/change-password" class="block px-4 py-2 hover:bg-gray-100 flex items-center space-x-2">
+                    <svg class="w-4 h-4 text-gray-600" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M8 9a3 3 0 116 0v1h1a2 2 0 012 2v4H5v-4a2 2 0 012-2h1v-1z"/>
+                        <path fill-rule="evenodd" d="M6 8a4 4 0 118 0v1h-1v1H7v-1H6V8z" clip-rule="evenodd"/>
+                    </svg>
+                    <span>Change Password</span>
+                </a>
+                <a href="/logout" class="block px-4 py-2 hover:bg-gray-100 flex items-center space-x-2">
+                    <svg class="w-4 h-4 text-gray-600" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M3 4a1 1 0 011-1h6a1 1 0 011 1v3H9a1 1 0 100 2h2v3a1 1 0 01-1 1H4a1 1 0 01-1-1V4z"/>
+                        <path d="M13 7h2a1 1 0 011 1v4a1 1 0 01-1 1h-2m0-6v6"/>
+                    </svg>
+                    <span>Logout</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <div class="flex min-h-screen">
+        <aside id="sidebar" class="hidden sm:block w-[100%] sm:w-[15%] bg-white shadow-md transition-transform
+                                   transform sidebar-container">
+
+            <nav id="sidebar-nav">
+                <ul class="mt-[19%]">
+                    <li class="hidden border-t border-gray-300 {% if active_page == 'home' %}
+                        bg-[#b57b61] text-white font-bold{% else %}text-gray-700 hover:bg-[#FCC115]
+                        hover:text-white{% endif %}">
+                        <a href="/home" class="ml-5 block p-2 rounded ">
+                            Home
+                        </a>
+                    </li>
+
+                    <hr class="border-t-2 border-[#CBC3E3]"/>
+
+                    {% if (
+                        "upload_purchase_order" in user.permissions or
+                        "finance_approve_release_order" in user.permissions
+                    ) %}
+                    <li class="border-t border-gray-300 {% if active_page == 'estimates' %}
+                        bg-[#b57b61] text-white font-bold{% else %}text-gray-700 hover:bg-[#FCC115]
+                        hover:text-white{% endif %}">
+                        <a href="/records" class="ml-5 block p-2 rounded ">
+                            Estimates
+                        </a>
+                    </li>
+                    {% endif %}
+
+                    {% if "upload_purchase_order" in user.permissions %}
+                    <li class="border-t border-gray-300 {% if active_page == 'upload_purchase_orders' %}
+                        bg-[#b57b61] text-white font-bold{% else %}text-gray-700 hover:bg-[#FCC115]
+                        hover:text-white{% endif %}">
+                        <a href="/upload-purchase-orders" class="ml-5 block p-2 rounded">
+                            Upload PO
+                        </a>
+                    </li>
+                    {% endif %}
+
+                    <hr class="border-t-2 border-[#CBC3E3]"/>
+
+                    <li class="border-t border-gray-300 {% if active_page == 'insertion_orders' %}
+                        bg-[#b57b61] text-white font-bold{% else %}text-gray-700 hover:bg-[#FCC115]
+                        hover:text-white{% endif %}">
+                        <a href="/insertion-orders" class="ml-5 block p-2 rounded">
+                            Insertion Orders
+                        </a>
+                    </li>
+
+                    {% if "approve_insertion_order" in user.permissions %}
+                    <li class="border-t border-gray-300 {% if active_page == 'cs_approval_insertion_orders' %}
+                        bg-[#b57b61] text-white font-bold{% else %}text-gray-700 hover:bg-[#FCC115]
+                        hover:text-white{% endif %}">
+                        <a href="/insertion-order/pending-cs-approvals" class="ml-5 block p-2 rounded">
+                            Team IO Approvals
+                        </a>
+                    </li>
+                    {% endif %}
+
+                    <hr class="border-t-2 border-[#CBC3E3]"/>
+
+                    <li class="border-t border-gray-300 {% if active_page == 'release_orders' %}
+                        bg-[#b57b61] text-white font-bold{% else %}text-gray-700 hover:bg-[#FCC115]
+                        hover:text-white{% endif %}">
+                        <a href="/release-orders" class="ml-5 block p-2 rounded">
+                            Release Orders
+                        </a>
+                    </li>
+
+                    {% if (
+                       "approve_release_amount" in user.permissions
+                    ) %}
+                    <li class="border-t border-gray-300 {% if active_page == 'team_approval_release_orders' %}
+                        bg-[#b57b61] text-white font-bold{% else %}text-gray-700 hover:bg-[#FCC115]
+                        hover:text-white{% endif %}">
+                        <a href="/release-order/pending-team-approvals" class="ml-5 block p-2 rounded">
+                            Team RO Approvals
+                        </a>
+                    </li>
+                    {% endif %}
+
+                    {% if "finance_approve_release_order" in user.permissions %}
+                    <li class="border-t border-gray-300 {% if active_page == 'finance_approval_release_orders' %}
+                        bg-[#b57b61] text-white font-bold{% else %}text-gray-700 hover:bg-[#FCC115]
+                        hover:text-white{% endif %}">
+                        <a href="/release-order/pending-finance-approvals" class="ml-5 block p-2 rounded">
+                            Finance RO Approvals
+                        </a>
+                    </li>
+                    {% endif %}
+
+                    {% if "update_release_order_payment" in user.permissions %}
+                    <li class="border-t border-gray-300
+                              {% if active_page == 'release_order_pending_payments' %}
+                               bg-[#b57b61] text-white font-bold{% else %}text-gray-700 hover:bg-[#FCC115]
+                               hover:text-white{% endif %}">
+                        <a href="/release-order/pending-payments" class="ml-5 block p-2 rounded">
+                            RO Payments
+                        </a>
+                    </li>
+                    {% endif %}
+
+                    {% if 'admin_rights' in user.permissions %}
+                    <hr class="border-t-2 border-[#CBC3E3]"/>
+                    <li class="border-t border-gray-300 {% if active_page == 'advertisers' %}
+                        bg-[#b57b61] text-white font-bold{% else %}text-gray-700 hover:bg-[#FCC115]
+                        hover:text-white{% endif %}">
+                        <a href="/advertisers" class="ml-5 block p-2 rounded">
+                            Advertisers
+                        </a>
+                    </li>
+
+                    <li class="border-b border-t border-gray-300 {% if active_page == 'publishers' %}
+                        bg-[#b57b61] text-white font-bold{% else %}text-gray-700 hover:bg-[#FCC115]
+                        hover:text-white{% endif %}">
+                        <a href="/publishers" class="ml-5 block p-2 rounded ">
+                            Publishers
+                        </a>
+                    </li>
+                    <li class="border-b border-t border-gray-300 {% if active_page == 'users' %}
+                        bg-[#b57b61] text-white font-bold{% else %}text-gray-700 hover:bg-[#FCC115]
+                        hover:text-white{% endif %}">
+                        <a href="/users" class="ml-5 block p-2 rounded ">
+                            Users
+                        </a>
+                    </li>
+                    {% if 'admin_rights' in user.permissions or 'super_admin_rights' in user.permissions %}
+                    <li class="border-b border-t border-gray-300 {% if active_page == 'departments' %}
+                        bg-[#b57b61] text-white font-bold{% else %}text-gray-700 hover:bg-[#FCC115]
+                        hover:text-white{% endif %}">
+                        <a href="/departments" class="ml-5 block p-2 rounded ">
+                            Departments
+                        </a>
+                    </li>
+                    {% endif %}
+
+                    {% endif %}
+
+
+                    {% if "super_admin_rights" in user.permissions %}
+                    <hr class="border-t-2 border-[#CBC3E3]"/>
+                    <li class="border-b border-t border-gray-300 {% if active_page == 'roles' %}
+                        bg-[#b57b61] text-white font-bold{% else %}text-gray-700 hover:bg-[#FCC115]
+                        hover:text-white{% endif %}">
+                        <a href="/roles" class="ml-5 block p-2 rounded ">
+                            Roles
+                        </a>
+                    </li>
+                    <li class="border-b border-t border-gray-300 {% if active_page == 'permissions' %}
+                        bg-[#b57b61] text-white font-bold{% else %}text-gray-700 hover:bg-[#FCC115]
+                        hover:text-white{% endif %}">
+                        <a href="/permissions" class="ml-5 block p-2 rounded ">
+                            Permissions
+                        </a>
+                    </li>
+                    <li class="border-b border-t border-gray-300 {% if active_page == 'agencies' %}
+                        bg-[#b57b61] text-white font-bold{% else %}text-gray-700 hover:bg-[#FCC115]
+                        hover:text-white{% endif %}">
+                        <a href="/agency" class="ml-5 block p-2 rounded ">
+                            Agencies
+                        </a>
+                    </li>
+                    {% endif %}
+                    <hr class="border-t-2 border-[#CBC3E3]"/>
+                    <li class="border-t border-gray-300 {% if active_page == 'home' %} bg-[#b57b61] text-white
+                               font-bold {% else %} text-gray-700 hover:bg-[#FCC115] hover:text-white {% endif %}">
+                        <a href="/home" class="flex justify-center items-center p-2 rounded">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"
+                                 class="w-6 h-6">
+                                <path fill-rule="evenodd"
+                                    d="M11.47 3.84a.75.75 0 0 1 1.06 0l7.5 7.5a.75.75 0 0 1-1.06 1.06l-.72-.72V19.5A1.5 1.5 0 0 1 16.75 21h-9.5A1.5 1.5 0 0 1 5.75 19.5V11.7l-.72.72a.75.75 0 1 1-1.06-1.06l7.5-7.5Z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                        </a>
+                    </li>
+                    <hr class="border-t-2 border-[#CBC3E3]"/>
+
+
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="flex-1 p-5 overflow-auto" id="main_content">
+            {% block content %}
+            {% endblock %}
+        </main>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+            integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <script src="/static/js/external/sweetalert2.all.min.js"></script>
+    <script src="/static/js/external/lou-multi-select.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="/static/js/main.js"></script>
+    <script src="https://unpkg.com/htmx.org@1.9.2"></script>
+    <script src="https://unpkg.com/htmx.org@1.9.2/dist/ext/scroll.js"></script>
+
+
+
+
+
+{% block js_scripts %}
+   
+{% endblock %}
+
+</body>
+</html>   

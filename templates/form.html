@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Estimate</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container mt-5">
+        <h2>Create New Estimate</h2>
+        <form id="estimateForm" method="POST" action="/submit-estimate">
+            
+            <!-- Estimate Number (Generated only after approval) -->
+            <div class="mb-3" id="estimateNumberContainer" style="display: none;">
+                <label class="form-label">Estimate Number</label>
+                <input type="text" id="estimate_number" name="estimate_number" class="form-control" readonly>
+            </div>
+            
+            <!-- Advertiser Name (Dropdown from DB) -->
+            <div class="mb-3">
+                <label class="form-label">Advertiser Name</label>
+                <select id="advertiser_name" name="advertiser_name" class="form-control" required>
+                    <option value="Test Advertiser">Test Advertiser</option>
+                    <option value="">Select Advertiser</option>
+                </select>
+            </div>
+            
+            <!-- Campaign Name (Dropdown with Other Option) -->
+            <div class="mb-3">
+                <label class="form-label">Campaign Name</label>
+                <select id="campaign_name" name="campaign_name" class="form-control" required>
+                    <option value="">Select Campaign</option>
+                    <option value="other">Other</option>
+                </select>
+                <input type="text" id="custom_campaign" name="custom_campaign" class="form-control mt-2 d-none" placeholder="Enter Campaign Name">
+            </div>
+            
+            <!-- Brand/Product Name (Manual Entry) -->
+            <div class="mb-3">
+                <label class="form-label">Brand/Product Name</label>
+                <input type="text" name="brand_name" class="form-control" required>
+            </div>
+            
+            <!-- Date of Estimate (Generated only after approval) -->
+            <div class="mb-3" id="estimateDateContainer" style="display: none;">
+                <label class="form-label">Date of Estimate</label>
+                <input type="text" id="estimate_date" name="estimate_date" class="form-control" readonly>
+            </div>
+            
+            <!-- Campaign Start & End Dates (Manually Input) -->
+            <div class="mb-3">
+                <label class="form-label">Campaign Start Date</label>
+                <input type="date" id="start_date" name="campaign_start" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Campaign End Date</label>
+                <input type="date" id="end_date" name="campaign_end" class="form-control" required>
+            </div>
+            
+            <!-- Advertiser Address -->
+            <div class="mb-3">
+                <label class="form-label">Advertiser Address</label>
+                <input type="text" id="advertiser_address" name="advertiser_address" class="form-control" value="123 Test Street, Test City" required>
+            </div>
+
+            <!-- GSTIN (Fetched from DB) -->
+            <div class="mb-3">
+                <label class="form-label">GSTIN</label>
+                <input type="text" id="gstin" name="gstin" class="form-control" value="06AABCU9603R1ZM" readonly>
+            </div>
+            
+            <!-- Campaign Amount (Numeric Input) -->
+            <div class="mb-3">
+                <label class="form-label">Campaign Amount</label>
+                <input type="number" name="campaign_amount" id="campaign_amount" class="form-control" required>
+            </div>
+            
+            <!-- Services Cost (Numeric Input) -->
+            <div class="mb-3">
+                <label class="form-label">Services Cost</label>
+                <input type="number" name="services_cost" id="services_cost" class="form-control" required>
+            </div>
+            
+            <button type="submit" id="submitButton" class="btn btn-primary">Submit Estimate</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById("campaign_name").addEventListener("change", function() {
+            document.getElementById("custom_campaign").classList.toggle("d-none", this.value !== "other");
+        });
+    </script>
+</body>
+</html>

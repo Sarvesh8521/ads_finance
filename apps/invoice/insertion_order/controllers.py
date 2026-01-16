@@ -1,0 +1,246 @@
+import json
+import os
+import datetime
+from sqlalchemy.orm import joinedload
+from sqlalchemy import or_, and_
+from fastapi import HTTPException
+from apps.invoice.models import (Estimate, Transaction, ReleaseOrder, AgencyService,
+                                 ReleaseOrderDepartmentApproval)
+from apps.user.models import User, Department
+from apps.helpers.order_numbers import get_order_number_txt
+from server.celery_instance import generate_ro_task
+from server.settings import PDF_DIRECTORY
+
+
+def get_insertion_orders(user, db):
+    release_orders_query = db.query(ReleaseOrder).order_by(ReleaseOrder.creation_date.desc())
+    if 'read_agency_ro' in user["permissions"]:
+        pass
+    elif 'read_team_ro' in user["permissions"]:
+        release_orders_query = release_orders_query.filter(
+            or_(
+                    ReleaseOrder.cs_head_approval_by_id == user["id"],
+                    ReleaseOrder.team_approval_by == user["id"],
+                ),
+            ReleaseOrder.cs_head_approval_status == 'approved'
+        )
+    elif 'read_ro' in user["permissions"]:
+        release_orders_query = release_orders_query.filter(
+            or_(
+                ReleaseOrder.created_by == user["id"],
+                ReleaseOrder.deliverable_by == user["id"]
+            ),
+        )
+
+    release_orders = release_orders_query.all()
+    return release_orders
+
+
+def create_insertion_order(io_data, user, db):
+    vendor_obj = db.query(AgencyService).filter(AgencyService.id == io_data.vendor_id).first()
+    if not vendor_obj:
+        raise HTTPException(status_code=400, detail="Invalid Vendor")
+
+    query = db.query(Estimate).join(Transaction).filter(
+        Estimate.id == io_data.estimate_id,
+        Transaction.id == io_data.transaction_id,
+        Transaction.type == io_data.transaction_type
+    )
+    if 'read_agency_records' in user["permissions"]:
+        pass
+    elif 'read_team_records' in user["permissions"]:
+        pass
+    elif 'read_records' in user["permissions"]:
+        query = query.filter(Estimate.created_by == user["id"])
+
+    estimate_obj = query.options(joinedload(Estimate.transactions)).first()
+    if not estimate_obj:
+        raise HTTPException(status_code=400, detail="Estimated Not Found!!")
+
+    if estimate_obj.po_status == "pending":
+        raise HTTPException(status_code=400, detail="Po is not uploaded!!")
+
+    transaction_obj = next(
+        (t for t in estimate_obj.transactions
+         if t.id == io_data.transaction_id and t.type == io_data.transaction_type),
+        None
+    )
+
+    if not transaction_obj:
+        raise HTTPException(status_code=400, detail=f"Invalid Estimate Item")
+
+    if transaction_obj.type not in ['one_time', 'retainer', 'media']:
+        raise HTTPException(status_code=400, detail="Invalid type for estimate")
+
+    item_list = []
+    media_amount_total = 0
+    site_name = io_data.items["site_name"]
+    ad_unit = io_data.items["ad_unit"]
+    buying_type = io_data.items["buying_type"]
+    row_count = len(site_name)
+    for i in range(row_count):
+        media_amount_total += io_data.items["media_cost"][i]
+        item = {
+            "site_name": site_name[i],
+            "ad_unit": ad_unit[i],
+            "buying_type": buying_type[i],
+            "media_cost": float(io_data.items["media_cost"][i]),
+        }
+        item_list.append(item)
+    if media_amount_total > (estimate_obj.estimate_amount - estimate_obj.released_amount):
+        raise HTTPException(status_code=400, detail="Release amount is greater than estimated amount")
+
+    agency_service_name = "N/A"
+    if transaction_obj.type == 'media':
+        agency_service_name = vendor_obj.name
+    elif transaction_obj.type == 'retainer':
+        if transaction_obj.agency_service_name == 'Other':
+            agency_service_name = transaction_obj.retainer_remark
+        else:
+            agency_service_name = transaction_obj.agency_service_name
+    elif transaction_obj.type == 'one_time':
+        agency_service_name = transaction_obj.agency_service_name
+    else:
+        raise HTTPException(status_code=400, detail="Bad Request..Invalid Business Type")
+
+    estimate_obj.released_amount = estimate_obj.released_amount + media_amount_total
+    transaction_obj.status = 'review'
+    transaction_obj.released_by = user['id']
+
+    release_order_obj = ReleaseOrder(
+        order_type="insertion_order",
+        vendor_id=vendor_obj.id,
+        vendor_name=vendor_obj.name,
+        agency_service_name=agency_service_name,
+        advertiser_name=transaction_obj.advertiser_name,
+        transaction_id=transaction_obj.id,
+        estimate_id=estimate_obj.id,
+        created_by=user["id"],
+        insertion_items=json.dumps(item_list),
+        insertion_amount_total = media_amount_total,
+        media_amount_total = 0,
+        gst_rate=18,
+        pdf_path=os.path.join(PDF_DIRECTORY, "ReleaseOrders"),
+        team_approval_by=io_data.team_lead_id,
+    )
+
+    transaction_obj.release_orders.append(release_order_obj)
+    dt_now = datetime.datetime.now()
+    timestamp = dt_now.strftime("%d%m%y_%H%M%S")
+    last_ro = (db.query(ReleaseOrder.insertion_order_number).order_by(
+        ReleaseOrder.insertion_order_number.desc()).first())
+    if last_ro:
+        insertion_order_number = last_ro.insertion_order_number + 1
+    else:
+        insertion_order_number = 1
+
+    release_order_obj.insertion_order_number = insertion_order_number
+    release_order_obj.insertion_order_number_text =  get_order_number_txt('insertion_order',
+                                                                        insertion_order_number, dt_now)
+    db.commit()
+    db.refresh(transaction_obj)
+    db.refresh(release_order_obj)
+
+    return release_order_obj
+
+
+def get_io_for_modify(release_order_id, user, db):
+    release_order_query = (
+        db.query(ReleaseOrder)
+            .options(
+                joinedload(ReleaseOrder.transaction),
+                joinedload(ReleaseOrder.estimate))
+                .filter(
+                    ReleaseOrder.id == release_order_id,
+                    ReleaseOrder.cs_head_approval_status == "pending"))
+    release_order_query = release_order_query.filter(ReleaseOrder.created_by == user["id"])
+    release_order = release_order_query.first()
+    if not release_order:
+        raise HTTPException(400, "IO cannot be edited.. "
+                                 "Already approved by CS Head or IO does not exist")
+    return release_order
+
+
+def edit_insertion_order_amount(release_order_data, user, db):
+    release_order_query = (
+        db.query(ReleaseOrder)
+        .options(
+            joinedload(ReleaseOrder.transaction),
+            joinedload(ReleaseOrder.estimate))
+        .filter(
+            ReleaseOrder.id == release_order_data.release_order_id,
+            ReleaseOrder.cs_head_approval_status == "pending"))
+    release_order_query = release_order_query.filter(ReleaseOrder.created_by == user["id"])
+    release_order = release_order_query.first()
+    if not release_order:
+        raise HTTPException(400, "IO cannot be edited.. "
+                                 "Already approved by CS Head or IO does not exist")
+
+    item_list = []
+    new_media_amount_total = 0
+    site_name = release_order_data.items["site_name"]
+    ad_unit = release_order_data.items["ad_unit"]
+    buying_type = release_order_data.items["buying_type"]
+    row_count = len(site_name)
+    for i in range(row_count):
+        new_media_amount_total += release_order_data.items["media_cost"][i]
+        item = {
+            "site_name": site_name[i],
+            "ad_unit": ad_unit[i],
+            "buying_type": buying_type[i],
+            "media_cost": float(release_order_data.items["media_cost"][i]),
+        }
+        item_list.append(item)
+
+    existing_media_amount_total = release_order.insertion_amount_total
+    remaining_amount = release_order.estimate.estimate_amount - release_order.estimate.released_amount
+    remaining_amount = remaining_amount + existing_media_amount_total
+
+    if remaining_amount > release_order.estimate.estimate_amount:
+        raise HTTPException(status_code=400, detail="Bad Request. Release amount is greater than estimated amounth")
+
+    if new_media_amount_total > remaining_amount:
+        raise HTTPException(status_code=400, detail="Release amount is greater than estimated amount")
+
+    release_order.estimate.released_amount = (release_order.estimate.released_amount
+                                                       - existing_media_amount_total
+                                                       + new_media_amount_total)
+    release_order.insertion_amount_total = new_media_amount_total
+    release_order.insertion_items = json.dumps(item_list)
+    db.commit()
+    db.refresh(release_order)
+    return release_order
+
+
+def get_pending_cs_approval_insertion_orders(user, db):
+    insertion_orders = db.query(ReleaseOrder).filter(ReleaseOrder.cs_head_approval_status == 'pending').all()
+    return insertion_orders
+
+
+def get_pending_cs_approval_insertion_order(insertion_order_id, db):
+    insertion_order = db.query(ReleaseOrder).filter(
+        ReleaseOrder.id == insertion_order_id,
+        ReleaseOrder.cs_head_approval_status == 'pending').first()
+    if not insertion_order:
+        raise HTTPException(status_code=404, detail="Insertion Order Not Found")
+    return insertion_order
+
+
+def cs_approve_release_order(approval_data, user, db):
+    insertion_order = (db.query(ReleaseOrder)
+        .options(joinedload(ReleaseOrder.estimate))
+        .filter(
+            ReleaseOrder.id == approval_data.insertion_order_id,
+            ReleaseOrder.cs_head_approval_status == 'pending').first())
+    if not insertion_order:
+        raise HTTPException(status_code=404, detail="Insertion Order Not Found")
+    if approval_data.insertion_order_approval == 1:
+        insertion_order.cs_head_approval_status = 'approved'
+    elif approval_data.insertion_order_approval == 0:
+        insertion_order.cs_head_approval_status = 'rejected'
+        insertion_order.estimate.released_amount = (insertion_order.estimate.released_amount
+                                                        - insertion_order.insertion_amount_total)
+    insertion_order.cs_head_approval_by_id = user['id']
+    db.commit()
+    db.refresh(insertion_order)
+    return insertion_order

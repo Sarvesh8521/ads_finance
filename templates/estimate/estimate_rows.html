@@ -1,0 +1,67 @@
+{# estimate_rows.html #}
+{% for estimate in estimates %}
+<tr class="border border-gray-300 hover:bg-gray-50">
+    <td class="py-2 px-4 border-r border-gray-300 text-center">
+        {{ estimate.estimate_number_text }}
+        {% if estimate.po_status == 'pending' %}
+        <a href="/estimate/edit/{{estimate.id}}"
+            class="inline-flex items-center gap-2 text-white bg-blue-600 hover:bg-blue-700 px-1
+                   py-1 rounded-md text-sm font-medium">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24"
+                 stroke="currentColor">
+                <path d="M15.232 5.232l3.536 3.536M9 11l6-6 3 3-6 6H9v-3zM3 21h6l11-11-6-6L3 21z"
+                      stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+            </svg>
+        </a>
+        {% else %}
+        <a onclick="event.preventDefault(); showEstimateCannotBeEdited('{{ estimate.estimate_number_text }}');"
+           href="#" class="inline-flex items-center gap-2 text-white bg-gray-600 hover:bg-gray-700 px-1
+                           py-1 rounded-md text-sm font-medium">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24"
+                 stroke="currentColor">
+                <path d="M15.232 5.232l3.536 3.536M9 11l6-6 3 3-6 6H9v-3zM3 21h6l11-11-6-6L3 21z"
+                      stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+            </svg>
+        </a>
+        {% endif %}
+    </td>
+    <td class="py-2 px-4 border-r border-gray-300 text-center">{{ estimate.advertiser.name }}</td>
+    <td class="py-2 px-4 border-r border-gray-300">{{ estimate.gross_total | lac_format }}</td>
+    <td class="py-2 px-4 border-r border-gray-300 text-center">
+        {{ estimate.po_status|capitalize }}
+    </td>
+    <td class="py-2 px-4 border-r border-gray-300 text-center">
+        {% if estimate.po_status == 'pending' %}
+        <span>-</span>
+        {% elif estimate.po_status == 'uploaded' %}
+            <a href="purchase-order/download/{{ estimate.id }}"
+               target="_blank" rel="noopener"
+               class="bg-green-500 text-white px-[0.9rem] py-1 rounded hover:bg-green-600 text-sm">
+                Download PO</a>
+        {% endif %}
+    </td>
+    <td class="py-2 px-2 border-r border-gray-300 text-center">
+        <a href="/estimate/download/{{estimate.id}}"
+           target="_blank" rel="noopener"
+           class="bg-green-500 text-white px-3 py-1 rounded hover:bg-green-600 text-sm">
+            Download Est.</a>
+    </td>
+    <td class="py-2 px-4 border-r border-gray-300 text-center">
+        {% if estimate.po_status == 'pending' %}
+        {% if "upload_purchase_order" in user.permissions %}
+        <a href="/purchase-order/create/{{ estimate.id }}"
+               class="bg-red-500 text-white px-[1.525rem] py-1 rounded hover:bg-red-600 text-sm">
+                Upload PO</a>
+        {% endif %}
+        {% elif estimate.po_status == 'uploaded' %}
+        {% if "create_record" in user.permissions %}
+            <a href="insertion-order/create/{{ estimate.id }}"
+               class="bg-orange-500 text-white px-[1.65rem] py-1 rounded hover:bg-orange-600 text-sm">
+                Create IO</a>
+        {% endif %}
+        {% endif %}
+    </td>
+</tr>
+{% endfor %}
+
+

@@ -1,0 +1,34 @@
+{% if record.business_transaction_type == "one_time"%}
+<div class="overflow-x-auto estimate-tab" id="one_time_container">
+    <table class="w-full table-fixed bg-white shadow-md rounded-lg overflow-hidden">
+        <thead>
+            <tr class="text-sm font-medium">
+                <th class="w-[48%] px-4 py-3 bg-gray-100 text-gray-700 border border-gray-300">Particular</th>
+                <th class="w-[48%] px-4 py-3 bg-gray-100 text-gray-700 border border-gray-300">Amount</th>
+                <th class="bg-gray-100 text-gray-700 w-[7%] px-4 py-3 border border-gray-300">-</th>
+            </tr>
+        </thead>
+        <tbody id="estimateOneTimeItemsTableBody" class="divide-y divide-gray-200">
+            {% for transaction in record.transactions %}
+                <tr>
+                    <td class="border-l border-gray-300">
+                        <input readonly type="text" value="{{transaction.one_time_particular}}"
+                               class="w-full p-2 border border-gray-300 rounded media-amount bg-gray-100" required>
+                    </td>
+                    <td class="border-l border-gray-300">
+                        <input readonly type="text" value="{{transaction.estimate_amount | lac_format}}"
+                               class="w-full p-2 border border-gray-300 rounded media-amount bg-gray-100" required>
+                    </td>
+
+                    <td class="border-l border-r border-b border-gray-300  border-gray-300">
+                        <a class="bg-blue-400 text-white text-xs font-medium px-4 py-2 rounded
+                                    hover:bg-blue-500 transition">
+                                Release
+                        </a>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endif %}

@@ -1,0 +1,33 @@
+<!-- Create New Publisher Modal-->
+<div id="create-publisher-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 hidden">
+    <div class="bg-white p-6 rounded-xl w-full max-w-md shadow-xl">
+        <h2 class="text-lg font-semibold mb-4">Publisher Form</h2>
+        <form id="create-publisher-form">
+            <input type="text" name="publisher_id" class="hidden">
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Publisher Name</label>
+                <input class="w-full border border-gray-300 rounded-lg px-3 py-2 mb-4" id="modal-publisher-name"
+                       type="text"  name="name" required>
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Address</label>
+                <textarea class="w-full border border-gray-300 rounded-lg px-3 py-2 mb-4 h-32"
+                          name="address" required></textarea>
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">GSTIN</label>
+                <input class="w-full border border-gray-300 rounded-lg px-3 py-2 mb-4"
+                       type="text" name="gstin" required>
+            </div>
+
+            <div class="flex justify-end space-x-2">
+                <button type="button" onclick="closePublisherModal()" class="px-4 py-2 bg-gray-200 rounded-lg">
+                    Cancel</button>
+                <button type="button" id="submit-publisher-modal-btn"
+                        class="px-4 py-2 bg-blue-600 text-white rounded-lg">Create</button>
+            </div>
+        </form>
+    </div>
+</div>

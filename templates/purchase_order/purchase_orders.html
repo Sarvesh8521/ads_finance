@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Records{% endblock %}
+
+{% block content %}
+<div class="flex-1 p-1">
+    <div class="flex items-center justify-between pb-5 pt-2">
+        <h1 class="text-2xl font-semibold">
+            Upload Purchase Orders
+        </h1>
+    </div>
+</div>
+<div class="flex-1 p-1 w-full overflow-x-auto">
+    <table class="min-w-full bg-white shadow rounded">
+        <thead class="bg-gray-200 text-gray-700">
+            <tr>
+                <th class="py-2 px-4 text-center border-r border-gray-300">Estimate Number</th>
+                <th class="py-2 px-4 text-center border-r border-gray-300">Advertiser</th>
+                <th class="py-2 px-4 text-left border-r border-gray-300">Estimate Amount</th>
+                <th class="w-[18%] py-2 px-4 text-center border-r border-gray-300">PO Status</th>
+                <th class="py-2 text-center border-r border-gray-300">Estimate PDF</th>
+                <th class="py-2 text-center border-r border-gray-300">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for estimate in estimates %}
+            <tr class="border border-gray-300 hover:bg-gray-50">
+                <td class="py-2 px-4 border-r border-gray-300 text-center">
+                    <a href="/record/{{estimate.id}}"
+                       target="_blank" rel="noopener">
+                        {{ estimate.estimate_number_text }}
+                    </a>
+                </td>
+                <td class="py-2 px-4 border-r border-gray-300 text-center">{{ estimate.advertiser.name }}</td>
+                <td class="py-2 px-4 border-r border-gray-300">{{ estimate.gross_total | lac_format }}</td>
+                <td class="py-2 px-4 border-r border-gray-300 text-center">
+                    {{ estimate.po_status|capitalize }}
+                </td>
+                <td class="py-2 px-2 border-r border-gray-300 text-center">
+                    <a href="/estimate/download/{{estimate.id}}"
+                       target="_blank" rel="noopener"
+                       class="bg-green-500 text-white px-3 py-1 rounded hover:bg-green-600 text-sm">
+                        Download Estimate</a>
+                </td>
+                <td class="py-2 px-4 text-center border-r border-gray-300">
+                    {% if estimate.status == 'approved' %}
+                        {% if estimate.po_status == 'pending' %}
+                        <a href="/purchase-order/create/{{ estimate.id }}"
+                               class="bg-red-500 text-white px-[1.525rem] py-1 rounded hover:bg-red-600 text-sm">
+                                Upload PO</a>
+                        {% elif estimate.po_status == 'uploaded' %}
+                            <a href="purchase-order/download/{{ estimate.id }}"
+                               target="_blank" rel="noopener"
+                               class="bg-green-500 text-white px-[0.9rem] py-1 rounded hover:bg-green-600 text-sm">
+                                Download PO</a>
+                        {% endif %}
+                    {% endif %}
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% if estimates|length == 0 %}
+    <div class="flex items-center justify-center bg-gray-100 border border-gray-300">
+        <span class="my-5 text-2xl font-bold">No Pending Purchase Order Upload</span>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

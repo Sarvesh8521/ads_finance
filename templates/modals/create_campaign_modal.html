@@ -1,0 +1,40 @@
+<!-- Create New Campaign Modal-->
+<div id="create-campaign-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 hidden">
+    <div class="bg-white p-6 rounded-xl w-full max-w-md shadow-xl">
+        <h2 class="text-lg font-semibold mb-4">Create New Campaign</h2>
+        <form id="create-campaign-form">
+            <input type="text" name="campaign_id" class="hidden">
+            <input type="text" name="advertiser_id" class="hidden" required>
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Advertiser Name</label>
+                <input type="text" name="advertiser_name"
+                       class="w-full border border-gray-300 rounded-lg px-3 py-2 mb-4" disabled>
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Campaign Name</label>
+                <input type="text" id="modal-campaign-name" name="name"
+                       class="w-full border border-gray-300 rounded-lg px-3 py-2 mb-4" required>
+            </div>
+            <div>
+                <label for="brand_name" class="block font-medium">Brand/Product Name</label>
+                <input type="text" name="brand_name" id="brand_name" required class="input">
+            </div>
+
+            <div>
+                <label for="campaign_start" class="block font-medium">Campaign Start Date</label>
+                <input type="date" name="start_date" id="campaign_start" required class="input">
+            </div>
+
+            <div>
+                <label for="campaign_end" class="block font-medium">Campaign End Date</label>
+                <input type="date" name="end_date" id="campaign_end" required class="input">
+            </div>
+            <div class="flex justify-end space-x-2">
+                <button type="button" onclick="closeCampaignModal()" class="px-4 py-2 bg-gray-200 rounded-lg">
+                    Cancel</button>
+                <button type="button" id="submit-campaign-modal-btn"
+                        class="px-4 py-2 bg-blue-600 text-white rounded-lg">Create</button>
+            </div>
+        </form>
+    </div>
+</div>

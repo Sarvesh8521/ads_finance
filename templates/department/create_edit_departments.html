@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="p-0">
+  <h2 class="text-2xl font-semibold mb-6">
+    {% if department %}Edit Department{% else %}Create Department{% endif %}
+  </h2>
+
+  <form method="post"
+        action="{% if department %}/departments/edit/{{ department.id }}{% else %}/departments/create{% endif %}"
+        class="bg-white p-6 rounded-lg space-y-6">
+
+    <div>
+      <label for="name" class="block text-sm font-medium text-gray-700">
+        Department Name <span class="text-red-500">*</span>
+      </label>
+      <input type="text" name="name" id="name" required placeholder="Enter Department Name"
+             value="{% if department %}{{ department.name }}{% endif %}"
+             class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2" />
+    </div>
+    <div>
+    <label for="team_lead_ids" class="block text-sm font-medium text-gray-700">
+      Assign Team Leads
+    </label>
+    <div class="ms-container">
+      <select name="team_lead_ids[]" id="team_lead_ids" multiple="multiple" class="multi-select" required>
+        {% for user in team_leads %}
+          <option value="{{ user.id }}"
+            {% if user.id in selected_team_lead_ids %}selected{% endif %}>
+            {{ user.name or user.email }}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+    </div>
+
+    <div>
+      <button type="submit"
+              class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 px-6 shadow">
+        {% if department %}Update Department{% else %}Create Department{% endif %}
+      </button>
+    </div>
+  </form>
+</div>
+{% endblock %}
+
+{% block js_scripts %}
+<script src="/static/js/user/departments/team_lead_multiselect.js"></script>
+{% endblock %}

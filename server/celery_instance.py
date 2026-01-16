@@ -1,0 +1,23 @@
+# celery_instance.py
+from celery import Celery
+from generate_estimate import generate_pdf
+from generate_release_order import generate_pdf2
+from server.settings import CELERY_BROKER_URL
+
+celery = Celery(__name__, broker=CELERY_BROKER_URL)
+
+@celery.task(name="celery_worker.generate_estimate_task")
+def generate_estimate_task(estimate_id: int):
+    """
+    Celery task to generate and store a PDF for the given estimate.
+    """
+    return generate_pdf(estimate_id)
+
+
+@celery.task(name="celery_worker.generate_ro_task")
+def generate_ro_task(release_order_id: int):
+    return generate_pdf2(release_order_id)
+
+
+__all__ = ["celery", "generate_estimate_task", "generate_ro_task"]
+

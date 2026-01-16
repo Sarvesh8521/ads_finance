@@ -1,0 +1,174 @@
+{% extends "base.html" %}
+
+{% block title %}Create Estimate{% endblock %}
+
+{% block content %}
+<div class="p-1">
+    <div class="flex items-center justify-between pl-5 pb-5 pt-2">
+        <h1 class="text-2xl font-semibold">
+            Create Estimate
+        </h1>
+    </div>
+    <hr>
+
+    <form action="/estimate/create" method="post" class="space-y-4 bg-white p-6 rounded shadow-md"
+        id="estimate_creation_form">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="mb-3">
+                <label class="form-label block mb-1">Business Entity</label>
+                <div class="flex items-center gap-2">
+                    <select name="agency_id"
+                            class="w-full border border-gray-300 rounded-lg px-3 py-2 mb-4" required>
+                        <option value="0" selected>Auburn</option>
+                        <option value="1">Intel Vision</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="mb-3 hidden" id="advertiser_select_box">
+                <label class="form-label block mb-1">Advertiser</label>
+                <div class="flex items-center gap-2">
+                    <select id="advertiser_select" name="advertiser_id"
+                            class="w-full h-10 text-sm rounded-lg border border-gray-300 select2" required>
+                        <option></option>
+                        {% for advertiser in advertiser_ids%}
+                        <option value="{{ advertiser.id }}">{{ advertiser.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label block mb-1">Campaign Name</label>
+                <div class="flex items-center gap-2">
+                    <input type="text" id="modal-campaign-name" name="campaign_name" placeholder="Enter Campaign Name"
+                       class="w-full border border-gray-300 rounded-lg px-3 py-2 mb-4" required>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="mb-3">
+                <label for="campaign_start_date" class="form-label block mb-1">Campaign Start Date</label>
+                <div class="flex items-center gap-2">
+                    <input type="date" name="campaign_start_date" id="campaign_start_date" required placeholder="Start Date"
+                           class="input w-full border border-gray-300 rounded-lg px-3 py-2 mb-4">
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="campaign_end_date" class="form-label block mb-1">Campaign End Date</label>
+                <div class="flex items-center gap-2">
+                    <input type="date" name="campaign_end_date" id="campaign_end_date" required placeholder="End Date"
+                           class="input w-full border border-gray-300 rounded-lg px-3 py-2 mb-4">
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="campaign_duration" class="form-label block mb-1">Campaign Duration (days)</label>
+                <input type="text" id="campaign_duration" name="campaign_duration" readonly placeholder="Duration"
+                       class="input w-full border border-gray-300 rounded-lg px-3 py-2 mb-4 bg-gray-100">
+            </div>
+            {% include 'estimate/item/select_transaction_type2.html' %}
+        </div>
+
+        {% include 'estimate/item/tab.html' %}
+<!--        <span class="block text-center" id="addTransactionMessage">Add Media Items</span>-->
+
+        {% include 'estimate/item/media.html' %}
+        {% include 'estimate/item/retainer.html' %}
+        {% include 'estimate/item/one_time.html' %}
+
+        <div class="flex justify-end">
+            <div class="bg-blue-200 border border-black-300 rounded p-4 w-full max-w-md total-box">
+                <div class="flex justify-between mb-2 hidden">
+                    <span class="font-semibold">Media Amount:</span>
+                    <span id="mediaGrossTotal" class="font-mono"> 0.00</span>
+                </div>
+                <div class="flex justify-between mb-2 hidden">
+                    <span class="font-semibold">Retainer Amount:</span>
+                    <span id="retainerGrossTotal" class="font-mono"> 0.00</span>
+                </div>
+                <div class="flex justify-between mb-2 hidden">
+                    <span class="font-semibold">One-time Amount:</span>
+                    <span id="oneTimeGrossTotal" class="font-mono"> 0.00</span>
+                </div>
+
+                <div class="flex justify-between mb-2">
+                    <span class="font-semibold">Estimate Amount:</span>
+                    <span id="estimateGrossTotal" class="font-mono"> 0.00</span>
+                </div>
+
+                <div class="flex justify-between mb-2" id="agencyFeeSpanBox">
+                    <span class="font-semibold">Agency Fee:</span>
+                    <span id="agencyFeeGrossTotal" class="font-mono"> 0.00</span>
+                </div>
+
+                <div class="flex justify-between border-t pt-2 mt-2">
+                    <span class="font-semibold">Gross Total:</span>
+                    <span id="grossTotal" class="font-mono text-blue-700 font-bold"> 0.00</span>
+                </div>
+                <div class="flex justify-between mb-2">
+                    <span class="font-semibold">Gst (18%):</span>
+                    <span id="gstValue" class="font-mono text-orange-700 font-bold"> 0.00</span>
+                </div>
+                <div class="flex justify-between border-t pt-2 mt-2">
+                    <span class="font-semibold">Net Total:</span>
+                    <span id="netTotal" class="font-mono text-green-700 font-bold"> 0.00</span>
+                </div>
+            </div>
+        </div>
+
+
+    </form>
+</div>
+
+{% include "modals/create_advertiser_modal.html" %}
+{% include "modals/create_campaign_modal.html" %}
+{% endblock %}
+
+{% block js_scripts %}
+<script>
+    const agency_services_data = {{ agency_services | tojson }};
+    const estimate_campaign_start_date = "";
+    const estimate_campaign_end_date = "";
+</script>
+<script src="/static/js/estimate/estimate_selects.js"></script>
+<script src="/static/js/estimate/campaign_dates.js"></script>
+<script src="/static/js/estimate/item/init_select.js"></script>
+
+<script>
+    function showRemoveRowIcon(onclick_text){
+        removeRowIcon = `
+        <div class="flex items-center justify-center">
+            <button type="button" onclick="${onclick_text}"
+                class="group w-8 h-8 flex items-center justify-center border border-red-500
+                text-red-500 rounded-full hover:bg-red-100 transition"
+                title="Remove">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 transition-colors duration-200 group-hover:text-red-700"
+                     fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                          d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4
+                             a1 1 0 00-1-1h-4a1 1 0 00-1 1v3m-4 0h14" />
+                </svg>
+            </button>
+        </div>`;
+        return removeRowIcon;
+    }
+</script>
+<script src="/static/js/estimate/item/media.js"></script>
+<script src="/static/js/estimate/item/retainer.js"></script>
+<script src="/static/js/estimate/item/one_time.js"></script>
+<script src="/static/js/estimate/item/calc.js"></script>
+<script src="/static/js/estimate/tab.js"></script>
+<script src="/static/js/estimate/create_form.js"></script>
+<script>
+    $('input.int_val').on('input', function() {
+		this.value = this.value.replace(/[^0-9]/g, '').replace(/(\..?)\../g, '$1');
+	});
+</script>
+{% endblock %}
+
+{% block css_stylesheets %}
+
+{% endblock %}

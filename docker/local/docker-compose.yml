@@ -1,0 +1,76 @@
+version: "3.8"
+
+services:
+  web:
+    build:
+      context: ../..
+      dockerfile: docker/local/Dockerfile
+    command: ["/web-entrypoint.sh", "uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+    environment:
+      - PYTHONPATH=/invoice_app
+    volumes:
+      - ../../../invoice_app:/invoice_app
+      - ../../../invoice_app/pdf/files/Estimates:/invoice_app/pdf/files/Estimates
+      - ../../../invoice_app/pdf/files/PurchaseOrders:/invoice_app/pdf/files/PurchaseOrders
+      - ../../../invoice_app/pdf/files/ReleaseOrders:/invoice_app/pdf/files/ReleaseOrders
+    env_file:
+      - ../../../invoice_app/docker/local/.env.web
+    expose:
+      - 8000
+    depends_on:
+      - db
+      - redis
+
+  nginx:
+    image: nginx:latest
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ../../../invoice_app/docker/local/nginx/nginx.conf:/etc/nginx/nginx.conf
+      - ../../../invoice_app/docker/local/nginx/conf.d:/etc/nginx/conf.d
+      - ../../../invoice_app/docker/local/nginx/fullchain.pem:/etc/ssl/certs/fullchain.pem
+      - ../../../invoice_app/docker/local/nginx/privkey.pem:/etc/ssl/private/privkey.pem
+    depends_on:
+      - web
+
+  db:
+    image: postgres:15
+    ports:
+      - "5432:5432"
+    env_file:
+      - ../../../invoice_app/docker/local/.env.local.db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}" ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+  celery:
+    build:
+      context: ../..
+      dockerfile: docker/local/Dockerfile
+    command: ["/web-entrypoint.sh", "celery", "-A", "server.celery_instance", "worker", "-l", "info"]
+    volumes:
+      - ../../../invoice_app:/invoice_app
+      - ../../../invoice_app/pdf/files/Estimates:/invoice_app/pdf/files/Estimates
+      - ../../../invoice_app/pdf/files/PurchaseOrders:/invoice_app/pdf/files/PurchaseOrders
+      - ../../../invoice_app/pdf/files/ReleaseOrders:/invoice_app/pdf/files/ReleaseOrders
+    env_file:
+      - ../../../invoice_app/docker/local/.env
+    depends_on:
+      - db
+      - redis
+
+volumes:
+  postgres_data:
+  redis_data:

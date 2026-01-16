@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Invoice App{% endblock %}</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f0f5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            {% if not traceback %}
+            justify-content: center;
+            {% endif %}
+            height: 100vh;
+            color: #333;
+        }
+        h1 {
+            font-size: 6rem;
+            margin: 0;
+            color: #ff4c4c;
+        }
+        p {
+            font-size: 1.5rem;
+            margin: 10px 0 30px;
+        }
+        a {
+            text-decoration: none;
+            background: #4c84ff;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: background 0.3s ease;
+        }
+        a:hover {
+            background: #2f66d0;
+        }
+    </style>
+</head>
+<body>
+    {% block content %}
+    {% endblock %}
+</body>
+</html>

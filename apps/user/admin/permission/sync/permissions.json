@@ -1,0 +1,192 @@
+[
+    {
+        "id": 1,
+        "code_name": "super_admin_rights",
+        "description": "Super Admin Rights"
+    },
+    {
+        "id": 2,
+        "code_name": "admin_rights",
+        "description": "Admin Rights"
+    },
+    {
+        "id": 3,
+        "code_name": "create_record",
+        "description": "Create Records"
+    },
+    {
+        "id": 4,
+        "code_name": "read_records",
+        "description": "Read Own Records"
+    },
+    {
+        "id": 5,
+        "code_name": "read_team_records",
+        "description": "Read Team Records"
+    },
+    {
+        "id": 6,
+        "code_name": "read_agency_records",
+        "description": "Read Agency Records"
+    },
+    {
+        "id": 7,
+        "code_name": "submit_release_amount",
+        "description": "Submit Release Amount"
+    },
+    {
+        "id": 8,
+        "code_name": "approve_release_amount",
+        "description": "Approve Release Amount"
+    },
+    {
+        "id": 9,
+        "code_name": "reject_release_amount",
+        "description": "Reject Release Amount"
+    },
+    {
+        "id": 10,
+        "code_name": "upload_purchase_order",
+        "description": "Upload Purchase Order"
+    },
+    {
+        "id": 11,
+        "code_name": "download_estimate",
+        "description": "Download Estimate"
+    },
+    {
+        "id": 12,
+        "code_name": "download_purchase_order",
+        "description": "Download Purchase Order"
+    },
+    {
+        "id": 13,
+        "code_name": "download_release_order",
+        "description": "Download Release Order"
+    },
+    {
+        "id": 14,
+        "code_name": "generate_release_order_pdf",
+        "description": "Download Purchase Order"
+    },
+    {
+        "id": 15,
+        "code_name": "email_release_order",
+        "description": "Download Purchase Order"
+    },
+    {
+        "id": 16,
+        "code_name": "generate_estimate_pdf",
+        "description": "Download Purchase Order"
+    },
+    {
+        "id": 17,
+        "code_name": "email_estimate",
+        "description": "Download Purchase Order"
+    },
+    {
+        "id": 18,
+        "code_name": "create_user",
+        "description": "Create User"
+    },
+    {
+        "id": 19,
+        "code_name": "create_admin",
+        "description": "Create Admin"
+    },
+    {
+        "id": 20,
+        "code_name": "revoke_admin_rights",
+        "description": "Revoke Admin Rights"
+    },
+    {
+        "id": 21,
+        "code_name": "create_advertiser",
+        "description": "Create Advertiser"
+    },
+    {
+        "id": 22,
+        "code_name": "modify_advertiser",
+        "description": "Modify Advertiser"
+    },
+    {
+        "id": 23,
+        "code_name": "create_publisher",
+        "description": "Create Publisher"
+    },
+    {
+        "id": 24,
+        "code_name": "modify_publisher",
+        "description": "Modify Publisher"
+    },
+    {
+        "id": 25,
+        "code_name": "create_retainer",
+        "description": "Create Retainer"
+    },
+    {
+        "id": 26,
+        "code_name": "modify_retainer",
+        "description": "Modify Retainer"
+    },
+    {
+        "id": 27,
+        "code_name": "update_release_order_payment",
+        "description": "Update RO Payments"
+    },
+    {
+        "id": 28,
+        "code_name": "read_ro",
+        "description": "View Release Order"
+    },
+    {
+        "id": 29,
+        "code_name": "read_team_ro",
+        "description": "View Team's Release Order"
+    },
+    {
+        "id": 30,
+        "code_name": "read_agency_ro",
+        "description": "View Agency Release Orders"
+    },
+    {
+        "id": 31,
+        "code_name": "download_unapproved_release_order",
+        "description": "Download Pending Release Orders"
+    },
+    {
+        "id": 32,
+        "code_name": "finance_approve_release_order",
+        "description": "Approve Release Order"
+    },
+    {
+        "id": 33,
+        "code_name": "edit_release_order",
+        "description": "Edit Release Order"
+    },
+    {
+        "id": 34,
+        "code_name": "read_insertion_orders",
+        "description": "Read Insertion Orders"
+    },
+    {
+        "id": 35,
+        "code_name": "create_insertion_order",
+        "description": "Create Insertion Order"
+    },
+    {
+        "id": 36,
+        "code_name": "edit_insertion_order",
+        "description": "Edit Insertion Order"
+    },
+    {
+        "id": 37,
+        "code_name": "approve_insertion_order",
+        "description": "Approve Insertion Order"
+    },
+    {
+        "id": 38,
+        "code_name": "admin_approve_release_amount",
+        "description": "Admin Approve Release Amount"
+    }
+]

@@ -1,0 +1,60 @@
+<div class="w-full overflow-x-auto">
+    <table class="w-full table-fixed bg-white shadow-md rounded-lg overflow-hidden">
+        <thead>
+            <tr class="text-sm font-medium">
+                <th class="bg-gray-100 text-gray-700 w-[25%] px-4 py-3 border border-gray-300">Site Name</th>
+                <th class="bg-gray-100 text-gray-700 w-[24%] px-4 py-3 border border-gray-300">Ad Unit</th>
+                <th class="bg-gray-100 text-gray-700 w-[24%] px-4 py-3 border border-gray-300">Buying Type</th>
+                <th class="bg-gray-100 text-gray-700 w-[24%] px-4 py-3 border border-gray-300">Media Cost</th>
+                <th class="bg-gray-100 text-gray-700 w-[4%] px-4 py-3 border border-gray-300">-</th>
+            </tr>
+        </thead>
+        <tbody id="releaseOrderMediaItemstableBody" class="divide-y divide-gray-200">
+        {% for item in edit_release_order_items %}
+        <tr>
+            <td>
+                <input type="text" name="site_name[]" placeholder="Site name" value="{{ item.site_name }}"
+                       class="w-full p-2 border border-gray-300 rounded" required>
+            </td>
+            <td>
+                <input type="text" name="ad_unit[]" placeholder="Ad unit" value="{{ item.ad_unit }}"
+                       class="w-full p-2 border border-gray-300 rounded" required>
+            </td>
+            <td>
+                <input type="text" name="buying_type[]" placeholder="Buying Type" value="{{ item.buying_type }}"
+                       class="w-full p-2 border border-gray-300 rounded" required>
+            </td>
+            <td>
+                <input type="number" name="release_amount[]" placeholder="Media Cost" value="{{ item.media_cost }}"
+                       class="w-full p-2 border border-gray-300 rounded release-amount" required>
+            </td>
+            <td class="text-center border-r border-gray-300 border-l border-gray-300">
+                <button type="button" onclick="removeReleaseOrderMediaItem(this)"
+                    class="ml-[0.2rem] group w-8 h-8 flex items-center justify-center border border-red-500
+                    text-red-500 rounded-full hover:bg-red-100 transition"
+                    title="Remove">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 transition-colors duration-200 group-hover:text-red-700"
+                         fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                              d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4
+                                 a1 1 0 00-1-1h-4a1 1 0 00-1 1v3m-4 0h14" />
+                    </svg>
+                </button>
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    <div id="noReleaseOrderMediaItemsMessage"
+         class="hidden text-center text-gray-500 text-sm py-4 border-t border-gray-200 w-full">
+        No items added
+    </div>
+
+    <!-- Add Row Button aligned right -->
+    <div class="flex justify-end mt-4">
+        <button type="button" onclick="addReleaseOrderMediaItem()"
+                class="bg-green-500 hover:bg-green-600 text-white text-sm font-medium py-2 px-4 rounded shadow">
+            + Add Item
+        </button>
+    </div>
+</div>

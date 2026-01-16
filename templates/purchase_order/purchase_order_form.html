@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block title %}Upload Purchase Order{% endblock %}
+
+{% block content %}
+<div class="p-1">
+    <div class="flex items-center justify-between pl-5 pb-5 pt-2">
+        <h1 class="text-2xl font-semibold">
+            Upload Purchase Order
+        </h1>
+    </div>
+    <hr>
+
+    <form id="purchase-order-form" action="/purchase-order/create" method="post"
+          class="space-y-4 bg-white p-6 rounded shadow-md" enctype="multipart/form-data">
+        <input type="text" id="create_purchase_order_estimate_id"
+               name="estimate_id" class="hidden" value={{record.id}} required>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="mb-3">
+                <label class="form-label block mb-1">Purchase Order Date</label>
+                <div class="flex items-center gap-2">
+                    <input type="date" id="po_date" name="po_date" placeholder="PO Date"
+                           class="form-control w-full p-2 border border-gray-300 rounded" required>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label block mb-1">Purchase Order Number</label>
+                <div class="flex items-center gap-2">
+                    <input type="text" id="po_number" name="po_number" placeholder="Enter Purchase Order Number"
+                           class="form-control w-full p-2 border border-gray-300 rounded" required>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label block mb-1">Purchase Order Amount (Excl. GST)</label>
+                    <input type="number" id="po_amount" name="po_amount" min="{{ record.gross_total }}"
+                           max="{{ record.gross_total }}"
+                           placeholder="Enter Amount" value="{{ record.gross_total }}"
+                           class="form-control block w-full p-2 border border-gray-300 rounded" required>
+                    <span id="po_amount_error" class="text-red-600 text-sm hidden">
+                        Estimate total ₹ {{ record.gross_total }} (Excl. GST)</span>
+                    <span id="gross_total_span" class="text-green-600 text-sm">
+                        Estimate total ₹ {{ record.gross_total }} (Excl. GST)</span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label block mb-1">Upload PO file</label>
+                <div class="flex items-center gap-2">
+                    <input type="file" id="po_file" name="po_file"
+                           accept=".jpg, .jpeg, .png, .pdf"
+                           class="form-control w-full p-2 border border-gray-300 rounded" required>
+                </div>
+            </div>
+        </div>
+        <button type="submit" id="create-purchase-order-submit-btn"
+            class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded shadow">
+            Submit PO
+        </button>
+    </form>
+</div>
+{% endblock %}
+
+{% block js_scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const poAmountInput = document.getElementById('po_amount');
+    const errorMsg = document.getElementById('po_amount_error');
+    const gross_total_span = document.getElementById('gross_total_span');
+    const submitBtn = document.getElementById('create-purchase-order-submit-btn');
+    const form = document.getElementById('purchase-order-form');
+    const minAmount = parseFloat({{ record.gross_total|float }});
+
+    function validateAmount() {
+        const enteredAmount = parseFloat(poAmountInput.value);
+        if (enteredAmount != minAmount || isNaN(enteredAmount)) {
+            poAmountInput.classList.add('border-red-500');
+            errorMsg.classList.remove('hidden');
+            gross_total_span.classList.add('hidden');
+            return false;
+        } else {
+            poAmountInput.classList.remove('border-red-500');
+            errorMsg.classList.add('hidden');
+            gross_total_span.classList.remove('hidden');
+            return true;
+        }
+    }
+
+    // Validate on input change
+    poAmountInput.addEventListener('keyup', validateAmount);
+
+    // Prevent form submission if invalid
+    form.addEventListener('submit', function (e) {
+        const po_date_val = $('#po_date').val();
+        console.log(po_date_val);
+        if(po_date_val == ''){
+            Swal.fire({
+              icon: "error",
+              text: "Enter PO date to continue.",
+            });
+            e.preventDefault();
+            return false;
+        }
+
+        const form_ele = document.getElementById('purchase-order-form');
+        if (!form_ele.checkValidity()) {
+            form_ele.reportValidity();
+            return false;
+        }
+
+
+        if (!validateAmount()) {
+            e.preventDefault();
+        }
+    });
+});
+
+
+</script>
+
+{% endblock %}
+

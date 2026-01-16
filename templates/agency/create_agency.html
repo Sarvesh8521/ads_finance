@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="p-6 max-w-xl mx-auto bg-white rounded shadow">
+  <h2 class="text-2xl font-semibold text-gray-800 mb-4">Create New Agency</h2>
+  {% if error %}
+    <p class="text-red-500 mb-2">{{ error }}</p>
+  {% endif %}
+  <form method="post" action="/agency/create" class="space-y-4">
+    <div>
+      <label for="name" class="block text-sm font-medium text-gray-700">Agency Name</label>
+      <input type="text" id="name" name="name" required
+             class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring focus:ring-blue-200">
+    </div>
+    <div>
+      <label for="gstin" class="block text-sm font-medium text-gray-700">GSTIN</label>
+      <input type="text" id="gstin" name="gstin" required
+             class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring focus:ring-blue-200">
+    </div>
+    <div class="flex justify-end">
+      <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded shadow">
+        Create
+      </button>
+    </div>
+  </form>
+</div>
+{% endblock %}
+

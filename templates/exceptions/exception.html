@@ -1,0 +1,17 @@
+{% extends "exceptions/base.html" %}
+
+{% block content %}
+<h1>{{status_code}}</h1>
+<p>{{message}}</p>
+{% if traceback %}
+    <div class="mt-4 bg-gray-100 p-4 rounded overflow-auto text-sm font-mono text-gray-800">
+        <h2 class="font-bold mb-2">Traceback:</h2>
+        <pre>
+        {% for line in traceback %}
+        {{ line }}
+        {% endfor %}
+        </pre>
+    </div>
+{% endif %}
+<a href="/">Return to Home</a>
+{% endblock %}
