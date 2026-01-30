@@ -6,7 +6,7 @@
 <div>
     <div class="flex items-center justify-between pl-5 pb-5 pt-2">
         <h1 class="text-2xl font-semibold">
-            Approval for Release Order: {{release_order.release_order_number_text}}
+            Approval for Release Order
         </h1>
     </div>
     <hr>
@@ -30,8 +30,8 @@
                                 focus:outline-none focus:ring-0">
                 </div>
                 <div class="mb-3">
-                    <label class="form-label block mb-1">Budget</label>
-                    <input type="text" readonly value="{{release_order.insertion_amount_total | lac_format }}"
+                    <label class="form-label block mb-1">Release Amount</label>
+                    <input type="text" readonly value="{{release_order.media_amount_total | lac_format }}"
                            class="input w-full border border-gray-300 rounded-lg px-3 py-2 mb-4 bg-gray-100
                                 focus:outline-none focus:ring-0">
                 </div>
