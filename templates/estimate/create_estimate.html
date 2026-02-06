@@ -69,6 +69,18 @@
                 <input type="text" id="campaign_duration" name="campaign_duration" readonly placeholder="Duration"
                        class="input w-full border border-gray-300 rounded-lg px-3 py-2 mb-4 bg-gray-100">
             </div>
+
+            <div class="mb-3">
+                <label for="approval_by_id" class="form-label block mb-1">Team Lead </label>
+                <select id="approval_by_id" name="approval_by_id"
+                        class="w-full h-10 text-sm rounded-lg border border-gray-300 select2"
+                        required>
+                    <option></option>
+                    {% for team_lead in team_lead_ids %}
+                    <option value="{{ team_lead.id }}">{{ team_lead.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
             {% include 'estimate/item/select_transaction_type2.html' %}
         </div>
 

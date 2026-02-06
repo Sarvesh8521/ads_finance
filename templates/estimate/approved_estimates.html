@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 class="text-xl font-bold mb-4">Approved Estimates</h2>
+
+<table class="w-full border">
+    <thead class="bg-gray-100">
+        <tr>
+            <th>Estimate No</th>
+            <th>Advertiser</th>
+            <th>Campaign</th>
+            <th>Net Total</th>
+            <th>Approved On</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for e in estimates %}
+        <tr class="border-t">
+            <td>{{ e.estimate_number_text }}</td>
+            <td>{{ e.advertiser.name }}</td>
+            <td>{{ e.campaign_name }}</td>
+            <td>{{ e.net_total | lac_format }}</td>
+            <td>{{ e.approval_date.strftime("%d-%m-%Y") }}</td>
+            <td>
+                <a href="/estimate/{{ e.id }}/view"
+                   class="text-blue-600 underline">
+                   View
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

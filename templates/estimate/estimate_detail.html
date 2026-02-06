@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 class="text-xl font-bold mb-4">
+    Estimate {{ estimate.estimate_number_text }}
+</h2>
+
+<div class="grid grid-cols-2 gap-4">
+    <div><b>Campaign:</b> {{ estimate.campaign_name }}</div>
+    <div><b>Advertiser:</b> {{ estimate.advertiser.name }}</div>
+    <div><b>Status:</b> {{ estimate.status }}</div>
+    <div><b>Approved By:</b> {{ estimate.approved_by }}</div>
+    <div><b>Gross Total:</b> {{ estimate.gross_total | lac_format }}</div>
+    <div><b>GST:</b> {{ estimate.gst_amount | lac_format }}</div>
+    <div><b>Net Total:</b> {{ estimate.net_total | lac_format }}</div>
+    <div><b>Approval Date:</b> {{ estimate.approval_date }}</div>
+</div>
+
+<hr class="my-4">
+
+<h3 class="font-semibold">Transactions</h3>
+<ul>
+{% for t in estimate.transactions %}
+    <li>{{ t.agency_service_name }} — {{ t.estimate_amount }}</li>
+{% endfor %}
+</ul>
+
+<hr class="my-4">
+
+<a href="/estimate/download/{{ estimate.id }}"
+   class="bg-green-600 text-white px-4 py-2 rounded">
+   Download PDF
+</a>
+{% endblock %}

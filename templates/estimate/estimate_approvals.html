@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Estimate Approval{% endblock %}
+
+{% block content %}
+<h1 class="text-2xl font-bold mb-4">Estimate Approval</h1>
+
+{% if estimates %}
+<table class="w-full border border-gray-300">
+    <thead class="bg-gray-100">
+        <tr>
+            <th class="border p-2">Advertiser</th>
+            <th class="border p-2">Amount</th>
+            <th class="border p-2">Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for estimate in estimates %}
+        <tr class="border">
+            <td class="p-2 text-center">
+                {{ estimate.advertiser.name }}
+            </td>
+            <td class="p-2 text-center">
+                {{ estimate.gross_total | lac_format }}
+            </td>
+            <td class="p-2 text-center">
+                <form method="post"
+                    action="/estimate/approve/{{ estimate.id }}">
+                    <button class="bg-green-600 text-white px-4 py-1 rounded hover:bg-green-700">
+                        Approve
+                    </button>
+                </form>
+
+                <form method="post"
+                    action="/estimate/reject/{{ estimate.id }}"
+                    class="inline">
+                    <button class="bg-red-600 text-white px-4 py-1 rounded hover:bg-red-700">
+                        Reject
+                    </button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="text-gray-500">No estimates pending approval.</p>
+{% endif %}
+{% endblock %}

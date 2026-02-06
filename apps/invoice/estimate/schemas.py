@@ -8,6 +8,7 @@ from datetime import date
 class EstimateCreate(BaseModel):
     agency_id: int
     advertiser_id: int
+    approval_by_id: int
     campaign_name: str
     campaign_start_date: date
     campaign_end_date: date
@@ -15,8 +16,8 @@ class EstimateCreate(BaseModel):
     transactions: Dict[str, List[str | int]]
 
     @classmethod
-    def as_form(cls, agency_id: int = Form(...), advertiser_id: int = Form(...), campaign_name: str = Form(...),
-                campaign_start_date: str = Form(...), campaign_end_date: str = Form(...),
+    def as_form(cls, agency_id: int = Form(...), advertiser_id: int = Form(...), approval_by_id: int = Form(...),
+                campaign_name: str = Form(...), campaign_start_date: str = Form(...), campaign_end_date: str = Form(...),
                 business_transaction_type: str = Form(...),
                 platform_id: List[int] = Form(default=[], alias="platform_id[]"),
                 media_amount: List[float] = Form(default=[], alias="media_amount[]"),
@@ -49,7 +50,7 @@ class EstimateCreate(BaseModel):
                 status_code=422,
                 detail="At least one item must be provided in media, retainer, or one-time items."
             )
-        return cls(agency_id=agency_id, advertiser_id=advertiser_id, campaign_name=campaign_name,
+        return cls(agency_id=agency_id, advertiser_id=advertiser_id, approval_by_id=approval_by_id, campaign_name=campaign_name,
                    campaign_start_date=campaign_start_date, campaign_end_date=campaign_end_date,
                    transactions=transactions, business_transaction_type=business_transaction_type)
 

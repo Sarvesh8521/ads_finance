@@ -1,8 +1,8 @@
-"""create db
+"""approval by in estimate model
 
-Revision ID: 0b3801bec160
+Revision ID: 71e28580581e
 Revises: 
-Create Date: 2025-07-11 15:56:23.152959
+Create Date: 2026-02-06 11:38:38.708754
 
 """
 from typing import Sequence, Union
@@ -12,7 +12,7 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision: str = '0b3801bec160'
+revision: str = '71e28580581e'
 down_revision: Union[str, None] = None
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
@@ -160,10 +160,12 @@ def upgrade() -> None:
     sa.Column('po_pdf_path', sa.String(), nullable=True),
     sa.Column('po_filename', sa.String(), nullable=True),
     sa.Column('approved_by', sa.Integer(), nullable=True),
+    sa.Column('approval_by_id', sa.Integer(), nullable=False),
     sa.Column('po_uploaded_by', sa.Integer(), nullable=True),
     sa.Column('advertiser_id', sa.Integer(), nullable=False),
     sa.CheckConstraint('gst_rate > 0', name='check_gst_rate_positive'),
     sa.ForeignKeyConstraint(['advertiser_id'], ['advertisers.id'], ),
+    sa.ForeignKeyConstraint(['approval_by_id'], ['users.id'], ),
     sa.ForeignKeyConstraint(['approved_by'], ['users.id'], ),
     sa.ForeignKeyConstraint(['created_by'], ['users.id'], ),
     sa.ForeignKeyConstraint(['po_uploaded_by'], ['users.id'], ),
@@ -187,6 +189,7 @@ def upgrade() -> None:
     sa.Column('type', sa.String(), nullable=True),
     sa.Column('estimate_amount', sa.Float(), nullable=True),
     sa.Column('media_agency_fee_percentage', sa.Float(), nullable=True),
+    sa.Column('media_agency_fee_fixed', sa.Float(), nullable=True),
     sa.Column('media_agency_fee', sa.Float(), nullable=True),
     sa.Column('media_hidden_platform_estimate_flag', sa.Integer(), nullable=True),
     sa.Column('retainer_remark', sa.String(), nullable=True),
@@ -205,6 +208,8 @@ def upgrade() -> None:
     sa.Column('id', sa.Integer(), nullable=False),
     sa.Column('release_order_number', sa.Integer(), nullable=True),
     sa.Column('release_order_number_text', sa.String(), nullable=True),
+    sa.Column('insertion_order_number', sa.Integer(), nullable=True),
+    sa.Column('insertion_order_number_text', sa.String(), nullable=True),
     sa.Column('order_type', sa.String(), nullable=False),
     sa.Column('advertiser_name', sa.String(), nullable=True),
     sa.Column('vendor_name', sa.String(), nullable=False),
@@ -250,6 +255,7 @@ def upgrade() -> None:
     )
     op.create_index(op.f('ix_release_orders_estimate_id'), 'release_orders', ['estimate_id'], unique=False)
     op.create_index(op.f('ix_release_orders_id'), 'release_orders', ['id'], unique=False)
+    op.create_index(op.f('ix_release_orders_insertion_order_number'), 'release_orders', ['insertion_order_number'], unique=True)
     op.create_index(op.f('ix_release_orders_order_type'), 'release_orders', ['order_type'], unique=False)
     op.create_index(op.f('ix_release_orders_release_order_number'), 'release_orders', ['release_order_number'], unique=True)
     op.create_index(op.f('ix_release_orders_transaction_id'), 'release_orders', ['transaction_id'], unique=False)
@@ -279,6 +285,7 @@ def downgrade() -> None:
     op.drop_index(op.f('ix_release_orders_transaction_id'), table_name='release_orders')
     op.drop_index(op.f('ix_release_orders_release_order_number'), table_name='release_orders')
     op.drop_index(op.f('ix_release_orders_order_type'), table_name='release_orders')
+    op.drop_index(op.f('ix_release_orders_insertion_order_number'), table_name='release_orders')
     op.drop_index(op.f('ix_release_orders_id'), table_name='release_orders')
     op.drop_index(op.f('ix_release_orders_estimate_id'), table_name='release_orders')
     op.drop_table('release_orders')

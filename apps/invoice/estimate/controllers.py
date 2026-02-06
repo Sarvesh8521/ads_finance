@@ -15,15 +15,16 @@ from server.settings import PDF_DIRECTORY, PAGINATION_MODE
 
 def get_estimates(user, db, advertiser_id=None, mode=None, page_no=None, page_size=None):
     estimates_query = db.query(Estimate).options(joinedload(Estimate.advertiser))
+
     if 'read_agency_records' in user["permissions"]:
         pass
     elif 'read_team_records' in user["permissions"]:
-        pass
+        estimates_query = estimates_query.filter(Estimate.approval_by_id == user["id"])
     elif 'read_records' in user["permissions"]:
         estimates_query = estimates_query.filter(Estimate.created_by == user["id"])
 
     if mode == 'upload_purchase_orders':
-        estimates_query = estimates_query.filter(Estimate.po_status == 'pending')
+        estimates_query = estimates_query.filter(Estimate.status == "approved",Estimate.po_status == 'pending')
 
     if advertiser_id:
         estimates_query = estimates_query.filter(Estimate.advertiser_id == advertiser_id)
@@ -38,10 +39,13 @@ def get_estimates(user, db, advertiser_id=None, mode=None, page_no=None, page_si
             .all()
         )
         return estimates, total_count
-    else:
-        estimates_query = estimates_query.order_by(Estimate.creation_date.desc())
-        estimates = estimates_query.all()
-        return estimates, None
+    estimates = (
+        estimates_query
+        .order_by(Estimate.creation_date.desc())
+        .all()
+    )
+
+    return estimates, len(estimates)
 
 
 def get_estimate(estimate_id, user, db):
@@ -49,15 +53,15 @@ def get_estimate(estimate_id, user, db):
         joinedload(Estimate.transactions),
         joinedload(Estimate.advertiser)
     )
+
     if 'read_agency_records' in user["permissions"]:
         estimates_query = estimates_query.filter(Estimate.id == estimate_id)
     elif 'read_team_records' in user["permissions"]:
-        estimates_query = estimates_query.filter(Estimate.id == estimate_id)
+        estimates_query = estimates_query.filter(Estimate.id == estimate_id, Estimate.approval_by_id == user["id"])
     elif 'read_records' in user["permissions"]:
         estimates_query = estimates_query.filter(Estimate.id == estimate_id, Estimate.created_by == user["id"])
 
     estimate = estimates_query.first()
-
     if not estimate:
         raise HTTPException(status_code=404, detail="Record Not found")
     return estimate
@@ -75,8 +79,10 @@ def create_estimate(estimate, user, db):
     fee_total_micros = create_transactions_response[2]
 
     estimate_obj = Estimate(created_by=user["id"])
+    estimate_obj.status = "pending"
     estimate_obj.business_transaction_type = estimate.business_transaction_type
     estimate_obj.advertiser = advertiser
+    estimate_obj.approval_by_id = estimate.approval_by_id
     estimate_obj.campaign_name = estimate.campaign_name
     estimate_obj.campaign_start_date = estimate.campaign_start_date
     estimate_obj.campaign_end_date = estimate.campaign_end_date
@@ -94,25 +100,21 @@ def create_estimate(estimate, user, db):
     estimate_obj.gst_amount = de_micros(gst_amount_micros)
     estimate_obj.net_total = de_micros(net_total_micros)
 
-    estimate_obj = approve_estimate_object(estimate_obj, user, db)
     db.add(estimate_obj)
     db.commit()
     db.refresh(estimate_obj)
-    if estimate_obj.status == "approved":
-        generate_estimate_task.delay(estimate_obj.id)
     return estimate_obj
 
 
 def approve_estimate(estimate_id, user, db):
-    if user["role"] not in ["Admin", "Team Lead", "Finance"]:
-        raise HTTPException(status_code=403, detail="Permission denied")
-
-    estimate_obj = db.query(Estimate).filter(Estimate.id == estimate_id).first()
+    estimate_obj = db.query(Estimate).filter(Estimate.id == estimate_id, Estimate.approval_by_id == user["id"]).first()
     if not estimate_obj:
         raise HTTPException(status_code=404, detail="Estimate not found")
     if estimate_obj.status == "approved":
         raise HTTPException(status_code=400, detail="Already approved")
-
+    if user["role"] not in ["Admin", "Team Lead", "Finance"]:
+        raise HTTPException(status_code=403, detail="Permission denied")
+    
     estimate_obj = approve_estimate_object(estimate_obj, user, db)
     db.commit()
     db.refresh(estimate_obj)
@@ -121,12 +123,15 @@ def approve_estimate(estimate_id, user, db):
 
 
 def reject_estimate(estimate_id, user, db):
-    if user["role"] not in ["Admin", "Team Lead", "Finance"]:
-        raise HTTPException(status_code=403, detail="Permission denied")
-
     estimate_obj = db.query(Estimate).filter(Estimate.id == estimate_id).first()
     if not estimate_obj:
         raise HTTPException(status_code=404, detail="Estimate not found")
+    if user["role"] == "Team Lead":
+        if estimate_obj.approval_by_id != user["id"]:
+            raise HTTPException(status_code=403, detail="You are not allowed to reject this estimate")
+    if user["role"] not in ["Admin", "Team Lead", "Finance"]:
+        raise HTTPException(status_code=403, detail="Permission denied")
+
     if estimate_obj.status == "approved":
         raise HTTPException(status_code=400, detail="Cannot reject approved estimate")
     estimate_obj.status = "rejected"
@@ -143,8 +148,10 @@ def delete_estimate(estimate_id, user, db):
 def get_pending_estimates(user, db):
     if user["role"] not in ["Admin", "Team Lead", "Finance"]:
         raise HTTPException(status_code=403, detail="Not authorized")
-    estimates = db.query(Estimate).filter(Estimate.status == "pending").all()
-    return estimates
+    estimates = db.query(Estimate).filter(Estimate.status == "pending")
+    if user["role"] == "Team Lead":
+        estimates = estimates.filter(Estimate.approval_by_id == user["id"])
+    return estimates.all()
 
 
 async def download_estimate_pdf(estimate_id: int, db):
@@ -169,6 +176,7 @@ def get_estimate_ids(user, db):
     estimates_query = db.query(Estimate.id, Estimate.estimate_number_text)
     if 'read_agency_records' in user["permissions"]:
         pass
+        
     elif 'read_team_records' in user["permissions"]:
         pass
     elif 'read_records' in user["permissions"]:
@@ -230,3 +238,21 @@ def edit_estimate(estimate_data, user, db):
     if estimate_obj.status == "approved":
         generate_estimate_task.delay(estimate_obj.id)
     return estimate_obj
+
+
+def get_approved_estimates(user, db):
+    query = db.query(Estimate).filter(Estimate.status == "approved")
+
+    if user["role"] == "Team Lead":
+       query = query.filter(Estimate.approval_by_id == user["id"])
+
+    return query.order_by(Estimate.approval_date.desc()).all()
+
+
+def get_rejected_estimates(user, db):
+    query = db.query(Estimate).filter(Estimate.status == "rejected")
+
+    if user["role"] == "Team Lead":
+        query = query.filter(Estimate.approval_by_id == user["id"])
+
+    return query.order_by(Estimate.creation_date.desc()).all()

@@ -1,11 +1,13 @@
 import math
-from fastapi import APIRouter, Depends, Request, Query
+from fastapi import APIRouter, Depends, Request, Query , HTTPException
 from fastapi.responses import HTMLResponse, RedirectResponse
 from sqlalchemy.orm import Session
 from server.settings import templates
 from server.db import get_db
 from apps.user.admin.permission.services import PermissionCheck
 from apps.invoice.estimate import controllers as estimate_controllers
+from apps.invoice.estimate.controllers import get_pending_estimates
+from apps.user.team import controllers as team_controllers
 from apps.invoice.advertiser import controllers as advertiser_controllers
 from apps.invoice.estimate.schemas import EstimateCreate, EstimateEdit
 from apps.helpers.number_formating import lac_format
@@ -84,12 +86,104 @@ async def read_records(
        })
 
 
+@router.get("/estimate/approvals", response_class=HTMLResponse)
+async def estimate_approval_dashboard(
+    request: Request,
+    db: Session = Depends(get_db),
+):
+    user = request.state.user
+
+    if user["role"] not in ["Admin", "Team Lead", "Finance"]:
+        raise HTTPException(status_code=403, detail="Not authorized")
+
+    estimates = estimate_controllers.get_pending_estimates(user, db)
+
+    return templates.TemplateResponse(
+        "estimate/estimate_approvals.html",
+        {
+            "request": request,
+            "user": user,
+            "estimates": estimates,
+            "active_page": "estimate_approvals",
+        }
+    )
+
+
+
+@router.post("/estimate/approve/{estimate_id}")
+async def approve_estimate_web(
+    estimate_id: int,
+    request: Request,
+    db: Session = Depends(get_db),
+):
+    user = request.state.user
+
+    if user["role"] not in ["Admin", "Team Lead", "Finance"]:
+        raise HTTPException(status_code=403, detail="Not authorized")
+
+    estimate_controllers.approve_estimate(estimate_id, user, db)
+
+    request.session["message"] = "Estimate approved successfully"
+
+    # Redirect back to approval dashboard
+    return RedirectResponse(
+        url="/estimate/approvals",
+        status_code=303
+    )
+
+@router.get("/estimate/approved", response_class=HTMLResponse)
+async def approved_estimates_page(
+    request: Request,
+    db: Session = Depends(get_db),
+):
+    user = request.state.user
+
+    if user["role"] not in ["Admin", "Team Lead", "Finance"]:
+        raise HTTPException(status_code=403, detail="Not authorized")
+
+    estimates = estimate_controllers.get_approved_estimates(user, db)
+
+    return templates.TemplateResponse(
+        "estimate/approved_estimates.html",
+        {
+            "request": request,
+            "user": user,
+            "estimates": estimates,
+            "active_page": "approved_estimates",
+        }
+    )
+
+
+@router.post("/estimate/reject/{estimate_id}")
+async def reject_estimate_web(
+    estimate_id: int,
+    request: Request,
+    db: Session = Depends(get_db),
+):
+    user = request.state.user
+
+    if user["role"] not in ["Admin", "Team Lead", "Finance"]:
+        raise HTTPException(status_code=403, detail="Not authorized")
+
+    estimate_controllers.reject_estimate(estimate_id, user, db)
+
+    request.session["message"] = "Estimate rejected successfully"
+
+    return RedirectResponse(
+        url="/estimate/approvals",
+        status_code=303
+    )
+
+
+
 
 @router.get("/estimate/create", response_class=HTMLResponse, dependencies=[Depends(PermissionCheck())])
 async def create_record_form(request: Request, db: Session = Depends(get_db)):
     context = {"request": request, "role": request.state.user["role"], 'user': request.state.user}
     agency_services = request.app.state.estimate_creation_view_agency_services
     advertiser_ids = advertiser_controllers.get_all_advertisers(db)
+    team_lead_ids = team_controllers.get_team_leads(db)
+    context['team_lead_ids'] = team_lead_ids
     context['agency_services'] = agency_services
     context['advertiser_ids'] = advertiser_ids
     context['estimate_business_transaction_type'] = 'media'
@@ -142,3 +236,29 @@ async def edit_estimate(request: Request, estimate_data: EstimateEdit = Depends(
     estimate_obj = estimate_controllers.edit_estimate(estimate_data, request.state.user, db)
     request.session["message"] = f"Estimate Edited <br>Estimate Number: {estimate_obj.estimate_number_text}"
     return RedirectResponse(url="/home", status_code=303)
+
+
+
+@router.get("/estimate/{estimate_id}/view", response_class=HTMLResponse)
+async def view_estimate_detail(
+    estimate_id: int,
+    request: Request,
+    db: Session = Depends(get_db),
+):
+    estimate = estimate_controllers.get_estimate(
+        estimate_id,
+        request.state.user,
+        db,
+    )
+
+    if estimate.status != "approved":
+        raise HTTPException(status_code=403, detail="Estimate not approved")
+
+    return templates.TemplateResponse(
+        "estimate/estimate_detail.html",
+        {
+            "request": request,
+            "user": request.state.user,
+            "estimate": estimate,
+        }
+    )

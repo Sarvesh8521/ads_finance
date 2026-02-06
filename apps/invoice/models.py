@@ -111,6 +111,8 @@ class Estimate(Base):
     po_filename = Column(String, nullable=True)
 
     approved_by = Column(Integer, ForeignKey("users.id"), nullable=True)
+    approval_by_id = Column(Integer, ForeignKey("users.id"), nullable=False)
+
     po_uploaded_by = Column(Integer, ForeignKey("users.id"), nullable=True)
     advertiser_id = Column(Integer, ForeignKey("advertisers.id"), nullable=False)
 
