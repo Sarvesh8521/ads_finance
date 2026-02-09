@@ -1,7 +1,7 @@
-<div class="mb-3 flex items-center">
-    <label for="business_transaction_type" class="form-label mb-0 w-32">Business Type</label>
+<div class="mb-3">
+    <label for="business_transaction_type" class="form-label block mb-1">Business Type</label>
     <select name="business_transaction_type" id="business_transaction_type"
-            class="flex-1 border border-gray-300 rounded-lg px-3 py-2" required>
+            class="w-full h-10 text-sm rounded-lg border border-gray-300" required>
         <option
                 {% if estimate_business_transaction_type == 'media' %}
                     selected
