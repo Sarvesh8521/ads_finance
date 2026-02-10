@@ -107,14 +107,15 @@ def create_estimate(estimate, user, db):
 
 
 def approve_estimate(estimate_id, user, db):
+    if not 'approve_estimate' in user["permissions"]:
+        raise HTTPException(status_code=403, detail="Permission denied")
+
     estimate_obj = db.query(Estimate).filter(Estimate.id == estimate_id, Estimate.approval_by_id == user["id"]).first()
     if not estimate_obj:
         raise HTTPException(status_code=404, detail="Estimate not found")
     if estimate_obj.status == "approved":
         raise HTTPException(status_code=400, detail="Already approved")
-    if user["role"] not in ["Admin", "Team Lead", "Finance"]:
-        raise HTTPException(status_code=403, detail="Permission denied")
-    
+
     estimate_obj = approve_estimate_object(estimate_obj, user, db)
     db.commit()
     db.refresh(estimate_obj)

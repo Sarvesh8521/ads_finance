@@ -131,15 +131,10 @@ async def approve_estimate_web(
     if user["role"] not in ["Admin", "Team Lead", "Finance"]:
         raise HTTPException(status_code=403, detail="Not authorized")
 
-    estimate_controllers.approve_estimate(estimate_id, user, db)
-
-    request.session["message"] = "Estimate approved successfully"
-
-    # Redirect back to approval dashboard
-    return RedirectResponse(
-        url="/estimate/approvals",
-        status_code=303
-    )
+    estimate_obj = estimate_controllers.approve_estimate(estimate_id, user, db)
+    request.session["message"] = ("Estimate approved successfully "
+                                  f"<br>Estimate Number: {estimate_obj.estimate_number_text}")
+    return RedirectResponse(url="/home", status_code=303)
 
 @router.get("/estimate/approved", response_class=HTMLResponse)
 async def approved_estimates_page(
@@ -176,13 +171,8 @@ async def reject_estimate_web(
         raise HTTPException(status_code=403, detail="Not authorized")
 
     estimate_controllers.reject_estimate(estimate_id, user, db)
-
     request.session["message"] = "Estimate rejected successfully"
-
-    return RedirectResponse(
-        url="/estimate/approvals",
-        status_code=303
-    )
+    return RedirectResponse(url="/home", status_code=303)
 
 
 
