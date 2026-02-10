@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block title %}Create Estimate{% endblock %}
+
+{% block content %}
+<div>
+    <div class="flex items-center justify-between pl-5 pb-5 pt-2">
+        <h1 class="text-2xl font-semibold">
+            Estimate ID: {{ estimate.id }}
+        </h1>
+        <a href="/estimate/download/{{ estimate.id }}"
+           target="_blank" rel="noopener"
+           class="bg-indigo-600 text-white text-sm font-medium px-3 py-1.5 rounded
+                              hover:bg-indigo-500 transition">
+            Download Estimate
+        </a>
+    </div>
+    <hr>
+
+    <div class="space-y-4 bg-white p-6 rounded shadow-md mt-5">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="mb-3">
+                <label class="form-label block mb-1">Business Entity</label>
+                <input type="text" readonly value="Auburn"
+                       class="input w-full border border-gray-300 rounded-lg px-3 py-2 mb-4 bg-gray-100">
+            </div>
+            <div class="mb-3">
+                <label class="form-label block mb-1">Advertiser</label>
+                <input type="text" readonly value="{{estimate.advertiser.name}}"
+                       class="input w-full border border-gray-300 rounded-lg px-3 py-2 mb-4 bg-gray-100">
+            </div>
+            <div class="mb-3">
+                <label class="form-label block mb-1">Campaign Name</label>
+                <input type="text" readonly value="{{estimate.campaign_name}}"
+                       class="input w-full border border-gray-300 rounded-lg px-3 py-2 mb-4 bg-gray-100">
+            </div>
+            <div class="mb-3">
+                <label class="form-label block mb-1">Campaign Start Date</label>
+                <input type="text" readonly value="{{estimate.campaign_start_date}}"
+                       class="input w-full border border-gray-300 rounded-lg px-3 py-2 mb-4 bg-gray-100">
+            </div>
+            <div class="mb-3">
+                <label class="form-label block mb-1">Campaign End Date</label>
+                <input type="text" readonly value="{{estimate.campaign_end_date}}"
+                       class="input w-full border border-gray-300 rounded-lg px-3 py-2 mb-4 bg-gray-100">
+            </div>
+            <div class="mb-3">
+                <label class="form-label block mb-1">Campaign Duration</label>
+                <input type="text" readonly value="{{estimate.campaign_duration}} Days"
+                       class="input w-full border border-gray-300 rounded-lg px-3 py-2 mb-4 bg-gray-100">
+            </div>
+        </div>
+        {% if estimate.business_transaction_type == "media"%}
+        {% include 'estimate/approve_item/media.html' %}
+        {% endif %}
+
+        {% if estimate.business_transaction_type == "retainer"%}
+        {% include 'estimate/approve_item/retainer.html' %}
+        {% endif %}
+
+        {% if estimate.business_transaction_type == "one_time"%}
+        {% include 'estimate/approve_item/one_time.html' %}
+        {% endif %}
+        <div class="flex">
+            <div>
+                <form method="post"
+                    action="/estimate/approve/{{ estimate.id }}">
+                    <button id="approve_estimate_submit_btn"
+                        class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded shadow">
+                        Approve
+                    </button>
+                </form>
+            </div>
+            <div class="ml-4">
+                <form method="post"
+                    action="/estimate/reject/{{ estimate.id }}"
+                    class="inline">
+                    <button id="reject_estimate_submit_btn"
+                        class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded shadow">
+                        Reject
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}
+
+{% block js_scripts %}
+
+{% if estimate.business_transaction_type == "media"%}
+<script src="/static/js/estimate/view_item/media.js"></script>
+{% endif %}
+
+{% if estimate.business_transaction_type == "retainer"%}
+<script src="/static/js/estimate/view_item/retainer.js"></script>
+{% endif %}
+
+{% if estimate.business_transaction_type == "one_time"%}
+<script src="/static/js/estimate/view_item/one_time.js"></script>
+{% endif %}
+{% endblock %}

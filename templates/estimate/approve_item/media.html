@@ -1,0 +1,36 @@
+
+<div class="w-full overflow-x-auto estimate-tab " id="media_container">
+    <table class="w-full table-fixed bg-white shadow-md rounded-lg overflow-hidden">
+        <thead>
+            <tr class="text-sm font-medium">
+                <th class="bg-gray-100 text-gray-700 w-[15%] px-4 py-3 border border-gray-300">Platform</th>
+                <th class="bg-gray-100 text-gray-700 w-[15%] px-4 py-3 border border-gray-300">Agency Fee (INR)</th>
+                <th class="bg-gray-100 text-gray-700 w-[21%] px-4 py-3 border border-gray-300">Estimate Amount(INR)</th>
+            </tr>
+        </thead>
+        <tbody id="estimateMediaItemstableBody" class="divide-y divide-gray-200">
+            {% for transaction in estimate.transactions %}
+                <tr>
+                    <td class="border-l border-gray-300">
+                        <div class="w-full p-2 border border-gray-300 rounded bg-gray-100">
+                            {{transaction.agency_service.name}}
+                        </div>
+                    </td>
+                    <td class="border-l border-gray-300">
+                        <div class="w-full p-2 border border-gray-300 rounded bg-gray-100">
+                            {{transaction.media_agency_fee | lac_format}}
+                        </div>
+                    </td>
+                    <td class="border-l border-gray-300">
+                        <div class="w-full p-2 border border-gray-300 rounded bg-gray-100">
+                            {{transaction.estimate_amount | lac_format}}
+                        </div>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+
+

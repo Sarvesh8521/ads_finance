@@ -108,6 +108,17 @@ async def estimate_approval_dashboard(
     )
 
 
+@router.get("/estimate/approve/{estimate_id}")
+async def check_estimate_approval(
+    estimate_id: int,
+    request: Request,
+    db: Session = Depends(get_db)
+):
+    record = estimate_controllers.get_estimate(estimate_id, request.state.user, db)
+    record.campaign_duration = (record.campaign_end_date - record.campaign_start_date).days
+    context = {"request": request, "estimate": record, "user": request.state.user, }
+    return templates.TemplateResponse("estimate/check_approval_page.html", context)
+
 
 @router.post("/estimate/approve/{estimate_id}")
 async def approve_estimate_web(
