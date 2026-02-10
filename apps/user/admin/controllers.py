@@ -5,7 +5,7 @@ from passlib.context import CryptContext
 from apps.user.models import User, Role, Permission, Agency
 from apps.user.models import Department
 from apps.user.models import Permission
-from apps.web.user.schemas import CreateUserSchema
+from apps.user.schemas import CreateUserSchema
 
 
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
