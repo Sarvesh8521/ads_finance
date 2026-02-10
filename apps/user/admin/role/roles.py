@@ -46,7 +46,7 @@ ROLES = [
         "permissions": [
             "create_record", "read_records", "read_ro", "upload_purchase_order",
             "submit_release_amount", "edit_release_order", "read_insertion_orders",
-            "create_insertion_order", "edit_insertion_order"
+            "create_insertion_order", "edit_insertion_order", "edit_estimate"
         ],
     },
 

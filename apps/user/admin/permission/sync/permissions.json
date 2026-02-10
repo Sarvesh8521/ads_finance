@@ -193,5 +193,10 @@
         "id": 39,
         "code_name": "approve_estimate",
         "description": "Approve Estimate"
+    },
+    {
+        "id": 40,
+        "code_name": "edit_estimate",
+        "description": "Edit Estimate"
     }
 ]

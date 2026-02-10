@@ -1,35 +1,16 @@
 {# estimate_rows.html #}
 {% for estimate in estimates %}
 <tr class="border border-gray-300 hover:bg-gray-50">
+    <td class="py-2 px-1 border-r border-gray-300 text-center">
+        {{ estimate.id }}
+    </td>
     <td class="py-2 px-4 border-r border-gray-300 text-center">
         {% if estimate.status == "approved" %}
             {{ estimate.estimate_number_text }}
-        {% elif estimate.status == "pending" %}
-            <span class="text-gray-400 italic">Pending Approval</span>
-        {% elif estimate.status == "rejected" %}
-            <span class="text-red-600 font-semibold">Rejected</span>
-        {% endif %}
-        {% if estimate.po_status == 'pending' %}
-        <a href="/estimate/edit/{{estimate.id}}"
-            class="inline-flex items-center gap-2 text-white bg-blue-600 hover:bg-blue-700 px-1
-                   py-1 rounded-md text-sm font-medium">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24"
-                 stroke="currentColor">
-                <path d="M15.232 5.232l3.536 3.536M9 11l6-6 3 3-6 6H9v-3zM3 21h6l11-11-6-6L3 21z"
-                      stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
-            </svg>
-        </a>
         {% else %}
-        <a onclick="event.preventDefault(); showEstimateCannotBeEdited('{{ estimate.estimate_number_text }}');"
-           href="#" class="inline-flex items-center gap-2 text-white bg-gray-600 hover:bg-gray-700 px-1
-                           py-1 rounded-md text-sm font-medium">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24"
-                 stroke="currentColor">
-                <path d="M15.232 5.232l3.536 3.536M9 11l6-6 3 3-6 6H9v-3zM3 21h6l11-11-6-6L3 21z"
-                      stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
-            </svg>
-        </a>
+            Approval - {{ estimate.status | capitalize }}
         {% endif %}
+
     </td>
     <td class="py-2 px-4 border-r border-gray-300 text-center">{{ estimate.advertiser.name }}</td>
     <td class="py-2 px-4 border-r border-gray-300">{{ estimate.gross_total | lac_format }}</td>
@@ -60,6 +41,14 @@
     </td>
     <td class="py-2 px-4 border-r border-gray-300 text-center">
         {# APPROVE BUTTON (Team Lead / Admin / Finance) #}
+        {% if (estimate.status == "pending" and estimate.po_status == 'pending' and
+                'edit_estimate' in user.permissions) %}
+            <a href="/estimate/edit/{{estimate.id}}"
+                class="inline-flex items-center gap-2 text-white bg-blue-600 hover:bg-blue-700 px-1
+                       px-[1.525rem] py-1 rounded-md text-sm font-medium">
+                Edit
+            </a>
+        {% endif %}
         {% if (estimate.status == "pending" and "approve_estimate" in user.permissions) %}
             <a href="#" class="bg-orange-500 text-white px-[1.65rem] py-1 rounded hover:bg-orange-600 text-sm">
                     Check Approval
