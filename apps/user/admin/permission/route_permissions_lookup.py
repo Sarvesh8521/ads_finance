@@ -22,11 +22,11 @@ ROUTE_PERMISSIONS_LOOKUP = {
 
     "/insertion-order/create/{estimate_id}": "create_insertion_order",
 
-    "/release-order/team-approve": ["approve_release_amount", "admin_approve_release_amount"],
+    "/release-order/team-approve": [["approve_release_amount", "admin_approve_release_amount"]],
 
-    "/release-order/pending-team-approvals": ["approve_release_amount", "admin_approve_release_amount"],
+    "/release-order/pending-team-approvals": [["approve_release_amount", "admin_approve_release_amount"]],
 
-    "/release-order/team-approval/{release_order_id}": ["approve_release_amount", "admin_approve_release_amount"],
+    "/release-order/team-approval/{release_order_id}": [["approve_release_amount", "admin_approve_release_amount"]],
 
     "/insertion-order/pending-cs-approvals": "approve_insertion_order",
 
