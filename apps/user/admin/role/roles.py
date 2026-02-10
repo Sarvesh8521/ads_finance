@@ -36,7 +36,7 @@ ROLES = [
         "name": "Team Lead",
         "permissions": [
             "read_team_records", "read_team_ro", "approve_release_amount", "reject_release_amount",
-            "edit_release_order"
+            "edit_release_order", "approve_estimate"
         ],
     },
 
