@@ -196,7 +196,7 @@ async def create_record_form(request: Request, db: Session = Depends(get_db)):
 async def create_record(request: Request, estimate: EstimateCreate = Depends(EstimateCreate.as_form),
                         db: Session = Depends(get_db)):
     estimate_obj = estimate_controllers.create_estimate(estimate, request.state.user, db)
-    request.session["message"] = f"Estimate Created <br>Estimate Number: {estimate_obj.estimate_number_text}"
+    request.session["message"] = f"Estimate Created <br>Estimate ID: {estimate_obj.id}"
     return RedirectResponse(url="/home", status_code=303)
 
 
