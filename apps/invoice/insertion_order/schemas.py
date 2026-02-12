@@ -1,5 +1,39 @@
 from pydantic import BaseModel
-from fastapi import Form
+from typing import List, Dict, Union
+from fastapi import Form, HTTPException
+
+
+class InsertionOrderCreationFormData(BaseModel):
+    vendor_id: int
+    estimate_id: int
+    transaction_id: int
+    transaction_type: str
+    items: Dict[str, List[str | int]]
+
+    @classmethod
+    def as_form(cls, vendor_id: int = Form(...), estimate_id: int = Form(...), transaction_id: int = Form(...),
+                transaction_type: str = Form(...),
+                site_name: List[str] = Form(..., alias="site_name[]"),
+                ad_unit: List[str] = Form(..., alias="ad_unit[]"),
+                buying_type: List[str] = Form(..., alias="buying_type[]"),
+                release_amount: List[int] = Form(..., alias="release_amount[]")):
+        items = {'site_name': site_name, 'ad_unit': ad_unit, 'buying_type': buying_type, 'media_cost': release_amount}
+        return cls(vendor_id=vendor_id, estimate_id=estimate_id, transaction_id=transaction_id,
+                   transaction_type=transaction_type, items=items)
+
+
+class InsertionOrderModifyFormData(BaseModel):
+    release_order_id: int
+    items: Dict[str, List[str | int]]
+
+    @classmethod
+    def as_form(cls, release_order_id: int = Form(...), site_name: List[str] = Form(..., alias="site_name[]"),
+                ad_unit: List[str] = Form(..., alias="ad_unit[]"),
+                buying_type: List[str] = Form(..., alias="buying_type[]"),
+                release_amount: List[int] = Form(..., alias="release_amount[]")):
+        items = {'site_name': site_name, 'ad_unit': ad_unit, 'buying_type': buying_type, 'media_cost': release_amount}
+        return cls(release_order_id=release_order_id, items=items)
+
 
 
 class InsertionOrderApprovalData(BaseModel):

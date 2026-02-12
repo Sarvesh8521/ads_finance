@@ -9,9 +9,8 @@ from apps.invoice.estimate import controllers as estimate_controllers
 from apps.invoice.insertion_order import controllers as io_controllers
 from apps.invoice.publisher import controllers as publisher_controllers
 from apps.user.team import controllers as team_controllers
-from apps.invoice.release_order.schemas import TransactionRelease, ReleaseOrderEditAmount
-from apps.invoice.insertion_order.schemas import InsertionOrderApprovalData
 from apps.helpers.number_formating import lac_format
+from .schemas import InsertionOrderCreationFormData, InsertionOrderModifyFormData, InsertionOrderApprovalData
 
 router = APIRouter(tags=["Insertion Order"])
 templates.env.filters['lac_format'] = lac_format
@@ -53,8 +52,11 @@ async def create_insertion_order_form(
 
 
 @router.post("/insertion-order/create", dependencies=[Depends(PermissionCheck())])
-async def create_insertion_order(request: Request, transaction: TransactionRelease = Depends(TransactionRelease.as_form),
-                          db: Session = Depends(get_db)):
+async def create_insertion_order(
+        request: Request,
+        transaction: InsertionOrderCreationFormData = Depends(InsertionOrderCreationFormData.as_form),
+        db: Session = Depends(get_db)
+):
     release_order_obj = io_controllers.create_insertion_order(transaction, request.state.user, db)
     request.session["message"] = (f"Insertion Order Generated <br>IO Number: "
                                   f"{release_order_obj.insertion_order_number_text}")
@@ -121,9 +123,11 @@ async def get_edit_insertion_order_form(insertion_order_id: int, request: Reques
 
 
 @router.post("/insertion-order/modify")
-async def edit_insertion_order_amount(request: Request,
-                         insertion_order_data: ReleaseOrderEditAmount = Depends(ReleaseOrderEditAmount.as_form),
-                          db: Session = Depends(get_db)):
+async def edit_insertion_order_amount(
+        request: Request,
+        insertion_order_data: InsertionOrderModifyFormData = Depends(InsertionOrderModifyFormData.as_form),
+        db: Session = Depends(get_db)
+):
     insertion_order_obj = io_controllers.edit_insertion_order_amount(insertion_order_data, request.state.user, db)
     request.session[
         "message"] = f"Modified Insertion Order  <br>IO Number: {insertion_order_obj.insertion_order_number_text}"
