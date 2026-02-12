@@ -183,11 +183,11 @@ class ReleaseOrder(Base):
     filename = Column(String, nullable=True)
 
     creation_date = Column(DateTime, default=lambda: datetime.now())
-    cs_head_approval_date = Column(DateTime, nullable=True)
+    io_approval_date = Column(DateTime, nullable=True)
     team_approval_date = Column(DateTime, nullable=True)
     finance_approval_date = Column(DateTime, nullable=True)
 
-    cs_head_approval_status = Column(String, default="pending")
+    io_approval_status = Column(String, default="pending")
     team_approval_status = Column(String, default="pending")
     finance_approval_status = Column(String, default="pending")
     vendor_payment_status = Column(String, default="NA")
@@ -196,7 +196,7 @@ class ReleaseOrder(Base):
     team_approved_by_id = Column(Integer, ForeignKey("users.id"), nullable=True)
     deliverable_by = Column(Integer, ForeignKey("users.id"), nullable=True)
     created_by = Column(Integer, ForeignKey("users.id"), nullable=False)
-    cs_head_approval_by_id = Column(Integer, ForeignKey("users.id"), nullable=True)
+    io_approval_by_id = Column(Integer, ForeignKey("users.id"), nullable=True)
     finance_approval_by = Column(Integer, ForeignKey("users.id"), nullable=True)
     payment_status_updated_by = Column(Integer, ForeignKey("users.id"), nullable=True)
     transaction_id = Column(Integer, ForeignKey("transactions.id"), nullable=False, index=True)

@@ -25,7 +25,7 @@ def get_release_orders(user, db):
         release_orders_query = release_orders_query.filter(
             or_(
                 ReleaseOrder.team_approval_by_id == user["id"],
-                ReleaseOrder.cs_head_approval_by_id == user["id"]
+                ReleaseOrder.io_approval_by_id == user["id"]
             ),
             ReleaseOrder.order_type == "release_order",
         )
@@ -54,7 +54,7 @@ def team_approve_release_order(approval_data, user, db):
         raise HTTPException(status_code=400, detail="Bad Request")
     release_order_query = release_order_query.filter(ReleaseOrder.order_type == "release_order")
     release_order_query = release_order_query.filter(ReleaseOrder.team_approval_by_id == user["id"])
-    release_order_query = release_order_query.filter(ReleaseOrder.cs_head_approval_status == "approved")
+    release_order_query = release_order_query.filter(ReleaseOrder.io_approval_status == "approved")
     release_order = release_order_query.first()
 
     if not (release_order.team_approval_by_id == user['id'] or
@@ -151,7 +151,7 @@ def get_pending_team_approval_release_orders(user, db):
     release_orders_query = release_orders_query.filter(ReleaseOrder.team_approval_status == "pending")
     if not 'admin_approve_release_amount' in user['permissions']:
         release_orders_query = release_orders_query.filter(ReleaseOrder.team_approval_by_id == user["id"])
-    release_orders_query = release_orders_query.filter(ReleaseOrder.cs_head_approval_status == "approved")
+    release_orders_query = release_orders_query.filter(ReleaseOrder.io_approval_status == "approved")
 
     release_orders = release_orders_query.all()
     return release_orders
@@ -177,7 +177,7 @@ def get_pending_team_approval_release_order(release_order_id, team_member_role_i
                                                         ReleaseOrder.team_approval_status == "pending")
     if not 'admin_approve_release_amount' in user['permissions']:
         release_order_query = release_order_query.filter(ReleaseOrder.team_approval_by_id == user["id"])
-    release_order_query = release_order_query.filter(ReleaseOrder.cs_head_approval_status == "approved")
+    release_order_query = release_order_query.filter(ReleaseOrder.io_approval_status == "approved")
     release_order = release_order_query.first()
     if not release_order:
         raise HTTPException(status_code=400, detail="RO is already approved/rejected by team leader or "
@@ -360,7 +360,7 @@ def create_release_order_form(release_order_id, team_member_role_id, user, db):
     release_order_query = release_order_query.filter(ReleaseOrder.order_type == "insertion_order")
     if not 'create_release_order' in user['permissions']:
         release_order_query = release_order_query.filter(ReleaseOrder.created_by == user["id"])
-    release_order_query = release_order_query.filter(ReleaseOrder.cs_head_approval_status == "approved")
+    release_order_query = release_order_query.filter(ReleaseOrder.io_approval_status == "approved")
     release_order = release_order_query.first()
     if not release_order:
         raise HTTPException(
@@ -381,7 +381,7 @@ def generate_release_order(ro_data, user, db):
         joinedload(ReleaseOrder.transaction),
         joinedload(ReleaseOrder.estimate)).filter(ReleaseOrder.id == ro_data.release_order_id)
     release_order_query = release_order_query.filter(ReleaseOrder.created_by == user["id"])
-    release_order_query = release_order_query.filter(ReleaseOrder.cs_head_approval_status == "approved")
+    release_order_query = release_order_query.filter(ReleaseOrder.io_approval_status == "approved")
     release_order_query = release_order_query.filter(ReleaseOrder.order_type == "insertion_order")
     release_order = release_order_query.first()
 

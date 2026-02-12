@@ -53,7 +53,7 @@
                     {% endif %}
                 </td>
                 <td class="border-r border-gray-300 text-center px-4">
-                    {{insertion_order.cs_head_approval_status|capitalize}}
+                    {{insertion_order.io_approval_status|capitalize}}
                 </td>
                 <td class="border-r border-gray-300 text-center px-4">
                     <div>Team Lead {{insertion_order.team_approval_status|capitalize}}</div>
@@ -62,14 +62,14 @@
                 <td class="py-2 px-4 border-r border-gray-300 text-center">
                     {% if (
                         "approve_insertion_order" in user.permissions
-                        and insertion_order.cs_head_approval_status == 'pending') %}
+                        and insertion_order.io_approval_status == 'pending') %}
                         <a href="/insertion-order/cs-approval/{{ insertion_order.id }}"
                             class="bg-orange-500 text-white px-3 py-1 rounded hover:bg-orange-600 text-sm">
                             Check Approval
                         </a>
                     {% endif %}
                     {% if (
-                        insertion_order.cs_head_approval_status == 'pending' and
+                        insertion_order.io_approval_status == 'pending' and
                         "edit_insertion_order" in user.permissions
                     ) %}
                         <a href="/insertion-order/modify/{{ insertion_order.id }}"
@@ -78,7 +78,7 @@
                     {% endif %}
 
                     {% if (
-                        insertion_order.cs_head_approval_status == 'approved' and
+                        insertion_order.io_approval_status == 'approved' and
                         insertion_order.order_type == 'insertion_order' and
                         "create_release_order" in user.permissions
                     ) %}

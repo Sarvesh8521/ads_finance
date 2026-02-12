@@ -19,10 +19,10 @@ def get_insertion_orders(user, db):
     elif 'read_team_ro' in user["permissions"]:
         release_orders_query = release_orders_query.filter(
             or_(
-                    ReleaseOrder.cs_head_approval_by_id == user["id"],
+                    ReleaseOrder.io_approval_by_id == user["id"],
                     ReleaseOrder.team_approval_by_id == user["id"],
                 ),
-            ReleaseOrder.cs_head_approval_status == 'approved'
+            ReleaseOrder.io_approval_status == 'approved'
         )
     elif 'read_ro' in user["permissions"]:
         release_orders_query = release_orders_query.filter(
@@ -151,7 +151,7 @@ def get_io_for_modify(release_order_id, user, db):
                 joinedload(ReleaseOrder.estimate))
                 .filter(
                     ReleaseOrder.id == release_order_id,
-                    ReleaseOrder.cs_head_approval_status == "pending"))
+                    ReleaseOrder.io_approval_status == "pending"))
     release_order_query = release_order_query.filter(ReleaseOrder.created_by == user["id"])
     release_order = release_order_query.first()
     if not release_order:
@@ -168,7 +168,7 @@ def edit_insertion_order_amount(release_order_data, user, db):
             joinedload(ReleaseOrder.estimate))
         .filter(
             ReleaseOrder.id == release_order_data.release_order_id,
-            ReleaseOrder.cs_head_approval_status == "pending"))
+            ReleaseOrder.io_approval_status == "pending"))
     release_order_query = release_order_query.filter(ReleaseOrder.created_by == user["id"])
     release_order = release_order_query.first()
     if not release_order:
@@ -212,14 +212,14 @@ def edit_insertion_order_amount(release_order_data, user, db):
 
 
 def get_pending_cs_approval_insertion_orders(user, db):
-    insertion_orders = db.query(ReleaseOrder).filter(ReleaseOrder.cs_head_approval_status == 'pending').all()
+    insertion_orders = db.query(ReleaseOrder).filter(ReleaseOrder.io_approval_status == 'pending').all()
     return insertion_orders
 
 
 def get_pending_cs_approval_insertion_order(insertion_order_id, db):
     insertion_order = db.query(ReleaseOrder).filter(
         ReleaseOrder.id == insertion_order_id,
-        ReleaseOrder.cs_head_approval_status == 'pending').first()
+        ReleaseOrder.io_approval_status == 'pending').first()
     if not insertion_order:
         raise HTTPException(status_code=404, detail="Insertion Order Not Found")
     return insertion_order
@@ -230,16 +230,16 @@ def cs_approve_release_order(approval_data, user, db):
         .options(joinedload(ReleaseOrder.estimate))
         .filter(
             ReleaseOrder.id == approval_data.insertion_order_id,
-            ReleaseOrder.cs_head_approval_status == 'pending').first())
+            ReleaseOrder.io_approval_status == 'pending').first())
     if not insertion_order:
         raise HTTPException(status_code=404, detail="Insertion Order Not Found")
     if approval_data.insertion_order_approval == 1:
-        insertion_order.cs_head_approval_status = 'approved'
+        insertion_order.io_approval_status = 'approved'
     elif approval_data.insertion_order_approval == 0:
-        insertion_order.cs_head_approval_status = 'rejected'
+        insertion_order.io_approval_status = 'rejected'
         insertion_order.estimate.released_amount = (insertion_order.estimate.released_amount
                                                         - insertion_order.insertion_amount_total)
-    insertion_order.cs_head_approval_by_id = user['id']
+    insertion_order.io_approval_by_id = user['id']
     db.commit()
     db.refresh(insertion_order)
     return insertion_order

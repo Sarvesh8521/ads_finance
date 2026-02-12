@@ -94,7 +94,7 @@ async def get_pending_team_approval_insertion_order(insertion_order_id: int, req
 async def cs_approve_insertion_order(request: Request, db: Session = Depends(get_db),
                          approval_data: InsertionOrderApprovalData = Depends(InsertionOrderApprovalData.as_form)):
     insertion_order = io_controllers.cs_approve_release_order(approval_data, request.state.user, db)
-    request.session["message"] = (f"Insertion Order {insertion_order.cs_head_approval_status.capitalize()} by CS Head"
+    request.session["message"] = (f"Insertion Order {insertion_order.io_approval_status.capitalize()} by CS Head"
                                   f"<br>IO Number: {insertion_order.insertion_order_number_text}")
     return RedirectResponse(url="/home", status_code=303)
 
