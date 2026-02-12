@@ -68,6 +68,9 @@ def team_approve_release_order(approval_data, user, db):
 
     if approval_data.release_order_approval == 1:
         release_order.team_approval_status = 'approved'
+        excess_amount = release_order.insertion_amount_total - release_order.media_amount_total
+        if excess_amount > 0:
+            release_order.estimate.released_amount = release_order.estimate.released_amount - excess_amount
     elif approval_data.release_order_approval == 0:
         release_order.team_approval_status = 'rejected'
         release_order.estimate.released_amount = (release_order.estimate.released_amount

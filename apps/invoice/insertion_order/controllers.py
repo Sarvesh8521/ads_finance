@@ -20,7 +20,7 @@ def get_insertion_orders(user, db):
         release_orders_query = release_orders_query.filter(
             or_(
                     ReleaseOrder.cs_head_approval_by_id == user["id"],
-                    ReleaseOrder.team_approval_by == user["id"],
+                    ReleaseOrder.team_approval_by_id == user["id"],
                 ),
             ReleaseOrder.cs_head_approval_status == 'approved'
         )
