@@ -69,7 +69,7 @@ async def get_pending_team_approval_release_order(release_order_id: int, request
     ctx = ro_controllers.get_pending_team_approval_release_order(
         release_order_id, request.app.state.team_member_role_id, request.state.user, db)
     context.update(ctx)
-    return templates.TemplateResponse("release_order/release_order_team_approval_form.html", context)
+    return templates.TemplateResponse("release_order/ro_team_approval_form.html", context)
 
 
 @router.get("/release-order/finance-approval/{release_order_id}", dependencies=[Depends(PermissionCheck())])
@@ -90,7 +90,7 @@ async def get_pending_finance_approval_release_order(release_order_id: int, requ
 
 @router.post("/release-order/team-approve", dependencies=[Depends(PermissionCheck())])
 async def team_approve_release_order(request: Request, db: Session = Depends(get_db),
-                         approval_data: ReleaseOrderCreateData = Depends(ReleaseOrderCreateData.as_form)):
+                         approval_data: ReleaseOrderApprovalData = Depends(ReleaseOrderApprovalData.as_form)):
     release_order = ro_controllers.team_approve_release_order(approval_data, request.state.user, db)
     request.session["message"] = (f"Insertion Order {release_order.team_approval_status.capitalize()} "
                                   f"for RO generation"

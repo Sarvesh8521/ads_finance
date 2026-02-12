@@ -41,6 +41,7 @@ def get_release_orders(user, db):
     release_orders = release_orders_query.all()
     return release_orders
 
+
 def team_approve_release_order(approval_data, user, db):
     if approval_data.release_order_approval == 1:
         release_order_query = db.query(ReleaseOrder).options(
@@ -51,13 +52,8 @@ def team_approve_release_order(approval_data, user, db):
             joinedload(ReleaseOrder.estimate)).filter(ReleaseOrder.id == approval_data.release_order_id)
     else:
         raise HTTPException(status_code=400, detail="Bad Request")
-
-    if 'read_agency_ro' in user["permissions"]:
-        pass
-    elif 'read_team_ro' in user["permissions"]:
-        pass
-    elif 'read_ro' in user["permissions"]:
-        release_order_query = release_order_query.filter(ReleaseOrder.created_by == user["id"])
+    release_order_query = release_order_query.filter(ReleaseOrder.order_type == "release_order")
+    release_order_query = release_order_query.filter(ReleaseOrder.team_approval_by_id == user["id"])
     release_order_query = release_order_query.filter(ReleaseOrder.cs_head_approval_status == "approved")
     release_order = release_order_query.first()
 
@@ -79,30 +75,7 @@ def team_approve_release_order(approval_data, user, db):
     else:
         raise HTTPException(status_code=400, detail="Bad Request")
 
-    item_list = []
-    media_amount_total = 0
-    site_name = approval_data.items["site_name"]
-    ad_unit = approval_data.items["ad_unit"]
-    buying_type = approval_data.items["buying_type"]
-    row_count = len(site_name)
-    for i in range(row_count):
-        media_amount_total += approval_data.items["media_cost"][i]
-        item = {
-            "site_name": site_name[i],
-            "ad_unit": ad_unit[i],
-            "buying_type": buying_type[i],
-            "media_cost": float(approval_data.items["media_cost"][i]),
-        }
-        item_list.append(item)
-
-    if media_amount_total > release_order.insertion_amount_total:
-        raise HTTPException(status_code=400, detail="Release Amount cannot be greater than the amount in IO.")
-
     release_order.team_approved_by = user['id']
-    release_order.media_amount_total = media_amount_total
-    release_order.order_type = 'release_order'
-    release_order.release_items = json.dumps(item_list)
-    release_order.deliverable_by = approval_data.deliverable_by
     db.commit()
     db.refresh(release_order)
     return release_order
