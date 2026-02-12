@@ -198,5 +198,10 @@
         "id": 40,
         "code_name": "edit_estimate",
         "description": "Edit Estimate"
+    },
+    {
+        "id": 41,
+        "code_name": "create_release_order",
+        "description": "Create Release Order"
     }
 ]

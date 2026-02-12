@@ -43,4 +43,8 @@ ROUTE_PERMISSIONS_LOOKUP = {
     "/release-order/pending-finance-approvals": "finance_approve_release_order",
 
     "/release-order/finance-approval/{release_order_id}": "finance_approve_release_order",
+
+    "/release-order/create/{release_order_id}": "create_release_order",
+
+    "/release-order/create": "create_release_order",
 }
