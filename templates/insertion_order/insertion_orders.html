@@ -25,7 +25,10 @@
                 <th class="py-2 px-4 text-center border-r border-gray-300">Advertiser</th>
                 <th class="py-2 px-4 text-center border-r border-gray-300">Amounts</th>
                 <th class="py-2 px-4 text-center border-r border-gray-300">
-                    Approval Status
+                    IO Approval Status
+                </th>
+                <th class="py-2 px-4 text-center border-r border-gray-300">
+                    RO Approval Status
                 </th>
                 <th class="py-2 px-2 text-center border-r border-gray-300">Actions</th>
             </tr>
@@ -43,17 +46,18 @@
                     {{ insertion_order.advertiser_name }}</td>
                 <td class="py-2 px-4 border-r border-gray-300">
                     <div>Budget {{ insertion_order.insertion_amount_total | lac_format }}</div>
-                    {% if insertion_order.finance_approval_status == 'approved' %}
-                        <div>Released {{ insertion_order.insertion_amount_total | lac_format }}</div>
+                    {% if insertion_order.order_type == 'release_order' %}
+                        <div>Release {{ insertion_order.media_amount_total | lac_format }}</div>
                     {% else %}
-                    <div>Release Pending</div>
+                    <div>RO generation Pending</div>
                     {% endif %}
                 </td>
                 <td class="border-r border-gray-300 text-center px-4">
-                    <div><u>IO {{insertion_order.cs_head_approval_status|capitalize}} by CS Head</u></div>
-                    <div><u>RO {{insertion_order.team_approval_status|capitalize}} by TL</u></div>
-                    <div><u>RO {{insertion_order.finance_approval_status|capitalize}} by Finance</u></div>
-
+                    {{insertion_order.cs_head_approval_status|capitalize}}
+                </td>
+                <td class="border-r border-gray-300 text-center px-4">
+                    <div>Team Lead {{insertion_order.team_approval_status|capitalize}}</div>
+                    <div>Finance {{insertion_order.finance_approval_status|capitalize}}</div>
                 </td>
                 <td class="py-2 px-4 border-r border-gray-300 text-center">
                     {% if (
@@ -63,17 +67,30 @@
                             class="bg-orange-500 text-white px-3 py-1 rounded hover:bg-orange-600 text-sm">
                             Check Approval
                         </a>
-                    {% else %}
-                        {% if (
-                            insertion_order.cs_head_approval_status == 'pending' and
-                            "edit_insertion_order" in user.permissions
-                        ) %}
+                    {% endif %}
+                    {% if (
+                        insertion_order.cs_head_approval_status == 'pending' and
+                        "edit_insertion_order" in user.permissions
+                    ) %}
                         <a href="/insertion-order/modify/{{ insertion_order.id }}"
                            class="bg-indigo-500 text-white px-3 py-1 rounded hover:bg-indigo-600 text-sm">
                             Edit IO</a>
-                        {% else %}
-                            -
-                        {% endif %}
+                    {% endif %}
+
+                    {% if (
+                        insertion_order.cs_head_approval_status == 'approved' and
+                        insertion_order.order_type == 'insertion_order' and
+                        "create_release_order" in user.permissions
+                    ) %}
+                        <a href="/release-order/create/{{ insertion_order.id }}"
+                               class="bg-indigo-500 text-white px-3 py-1 rounded hover:bg-indigo-600 text-sm">
+                                Create RO</a>
+                    {% endif %}
+
+                    {% if (
+                        insertion_order.order_type == 'release_order'
+                    ) %}
+                        RO generated
                     {% endif %}
                 </td>
 

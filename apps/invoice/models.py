@@ -192,8 +192,8 @@ class ReleaseOrder(Base):
     finance_approval_status = Column(String, default="pending")
     vendor_payment_status = Column(String, default="NA")
 
-    team_approval_by = Column(Integer, ForeignKey("users.id"), nullable=False)
-    team_approved_by = Column(Integer, ForeignKey("users.id"), nullable=True)
+    team_approval_by_id = Column(Integer, ForeignKey("users.id"), nullable=True)
+    team_approved_by_id = Column(Integer, ForeignKey("users.id"), nullable=True)
     deliverable_by = Column(Integer, ForeignKey("users.id"), nullable=True)
     created_by = Column(Integer, ForeignKey("users.id"), nullable=False)
     cs_head_approval_by_id = Column(Integer, ForeignKey("users.id"), nullable=True)

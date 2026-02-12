@@ -1,8 +1,8 @@
-"""approval by in estimate model
+"""create db
 
-Revision ID: 71e28580581e
+Revision ID: 0ba56e3f40c8
 Revises: 
-Create Date: 2026-02-06 11:38:38.708754
+Create Date: 2026-02-11 12:35:49.309652
 
 """
 from typing import Sequence, Union
@@ -12,7 +12,7 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision: str = '71e28580581e'
+revision: str = '0ba56e3f40c8'
 down_revision: Union[str, None] = None
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
@@ -228,8 +228,8 @@ def upgrade() -> None:
     sa.Column('team_approval_status', sa.String(), nullable=True),
     sa.Column('finance_approval_status', sa.String(), nullable=True),
     sa.Column('vendor_payment_status', sa.String(), nullable=True),
-    sa.Column('team_approval_by', sa.Integer(), nullable=False),
-    sa.Column('team_approved_by', sa.Integer(), nullable=True),
+    sa.Column('team_approval_by_id', sa.Integer(), nullable=True),
+    sa.Column('team_approved_by_id', sa.Integer(), nullable=True),
     sa.Column('deliverable_by', sa.Integer(), nullable=True),
     sa.Column('created_by', sa.Integer(), nullable=False),
     sa.Column('cs_head_approval_by_id', sa.Integer(), nullable=True),
@@ -247,8 +247,8 @@ def upgrade() -> None:
     sa.ForeignKeyConstraint(['estimate_id'], ['estimates.id'], ),
     sa.ForeignKeyConstraint(['finance_approval_by'], ['users.id'], ),
     sa.ForeignKeyConstraint(['payment_status_updated_by'], ['users.id'], ),
-    sa.ForeignKeyConstraint(['team_approval_by'], ['users.id'], ),
-    sa.ForeignKeyConstraint(['team_approved_by'], ['users.id'], ),
+    sa.ForeignKeyConstraint(['team_approval_by_id'], ['users.id'], ),
+    sa.ForeignKeyConstraint(['team_approved_by_id'], ['users.id'], ),
     sa.ForeignKeyConstraint(['transaction_id'], ['transactions.id'], ),
     sa.ForeignKeyConstraint(['vendor_id'], ['agency_services.id'], ),
     sa.PrimaryKeyConstraint('id')

@@ -44,4 +44,5 @@ PERMISSIONS = [
     {"id": 38, "code_name": "admin_approve_release_amount", "description": "Admin Approve Release Amount"},
     {"id": 39, "code_name": "approve_estimate", "description": "Approve Estimate"},
     {"id": 40, "code_name": "edit_estimate", "description": "Edit Estimate"},
+    {"id": 41, "code_name": "create_release_order", "description": "Create Release Order"},
 ]

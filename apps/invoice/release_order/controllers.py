@@ -11,6 +11,7 @@ from apps.invoice.models import (Estimate, Transaction, Advertiser, ReleaseOrder
 from apps.user.models import User
 from apps.helpers.download_helpers import wait_for_file
 from apps.helpers.order_numbers import get_order_number_txt
+from apps.user.team import controllers as team_controllers
 from server.celery_instance import generate_ro_task
 from server.settings import PDF_DIRECTORY
 from sqlalchemy import desc
@@ -23,7 +24,7 @@ def get_release_orders(user, db):
     elif 'read_team_ro' in user["permissions"]:
         release_orders_query = release_orders_query.filter(
             or_(
-                ReleaseOrder.team_approval_by == user["id"],
+                ReleaseOrder.team_approval_by_id == user["id"],
                 ReleaseOrder.cs_head_approval_by_id == user["id"]
             ),
             ReleaseOrder.order_type == "release_order",
@@ -60,7 +61,7 @@ def team_approve_release_order(approval_data, user, db):
     release_order_query = release_order_query.filter(ReleaseOrder.cs_head_approval_status == "approved")
     release_order = release_order_query.first()
 
-    if not (release_order.team_approval_by == user['id'] or
+    if not (release_order.team_approval_by_id == user['id'] or
             'finance_approve_release_order' in user['permissions']):
         raise HTTPException(status_code=400, detail="Insufficient permissions to approve release amount")
 
@@ -173,7 +174,7 @@ def get_pending_team_approval_release_orders(user, db):
     release_orders_query = db.query(ReleaseOrder).order_by(ReleaseOrder.creation_date.desc())
     release_orders_query = release_orders_query.filter(ReleaseOrder.team_approval_status == "pending")
     if not 'admin_approve_release_amount' in user['permissions']:
-        release_orders_query = release_orders_query.filter(ReleaseOrder.team_approval_by == user["id"])
+        release_orders_query = release_orders_query.filter(ReleaseOrder.team_approval_by_id == user["id"])
     release_orders_query = release_orders_query.filter(ReleaseOrder.cs_head_approval_status == "approved")
 
     release_orders = release_orders_query.all()
@@ -199,7 +200,7 @@ def get_pending_team_approval_release_order(release_order_id, team_member_role_i
     release_order_query = db.query(ReleaseOrder).filter(ReleaseOrder.id == release_order_id,
                                                         ReleaseOrder.team_approval_status == "pending")
     if not 'admin_approve_release_amount' in user['permissions']:
-        release_order_query = release_order_query.filter(ReleaseOrder.team_approval_by == user["id"])
+        release_order_query = release_order_query.filter(ReleaseOrder.team_approval_by_id == user["id"])
     release_order_query = release_order_query.filter(ReleaseOrder.cs_head_approval_status == "approved")
     release_order = release_order_query.first()
     if not release_order:
@@ -281,7 +282,7 @@ def get_ro_for_modify(release_order_id, user, db):
                     ReleaseOrder.order_type == 'release_order',
                     ReleaseOrder.team_approval_status == 'approved',
                     ReleaseOrder.finance_approval_status == "pending"))
-    release_order_query = release_order_query.filter(ReleaseOrder.team_approval_by == user["id"])
+    release_order_query = release_order_query.filter(ReleaseOrder.team_approval_by_id == user["id"])
     release_order = release_order_query.first()
     if not release_order:
         raise HTTPException(400, "RO cannot be edited.. "
@@ -300,7 +301,7 @@ def edit_release_order_amount(release_order_data, user, db):
             ReleaseOrder.order_type == 'release_order',
             ReleaseOrder.team_approval_status == 'approved',
             ReleaseOrder.finance_approval_status == "pending"))
-    release_order_query = release_order_query.filter(ReleaseOrder.team_approval_by == user["id"])
+    release_order_query = release_order_query.filter(ReleaseOrder.team_approval_by_id == user["id"])
     release_order = release_order_query.first()
     if not release_order:
         raise HTTPException(400, "RO cannot be edited.. "
@@ -375,4 +376,63 @@ async def download_release_order(release_order_id: int, db: Session, user: dict)
         raise HTTPException(status_code=404, detail="PDF file missing from disk.")
     return StreamingResponse(open(pdf_filepath, mode="rb"), media_type="application/pdf",
                              headers={"Content-Disposition": f'inline; filename="{filename}"'})
+
+
+def create_release_order_form(release_order_id, team_member_role_id, user, db):
+    release_order_query = db.query(ReleaseOrder).filter(ReleaseOrder.id == release_order_id,
+                                                        ReleaseOrder.team_approval_status == "pending")
+    release_order_query = release_order_query.filter(ReleaseOrder.order_type == "insertion_order")
+    if not 'create_release_order' in user['permissions']:
+        release_order_query = release_order_query.filter(ReleaseOrder.created_by == user["id"])
+    release_order_query = release_order_query.filter(ReleaseOrder.cs_head_approval_status == "approved")
+    release_order = release_order_query.first()
+    if not release_order:
+        raise HTTPException(
+            status_code=400,
+            detail="Request Failed\n"
+                   "Possibly due to one of the reasons below\n"
+                   "1. IO is not created by User\n"
+                   "2. IO is not approved\n"
+                   "3. RO is already generated"
+        )
+
+    team_lead_ids = team_controllers.get_team_leads(db)
+    return {"release_order": release_order, "team_lead_ids": team_lead_ids}
+
+
+def generate_release_order(ro_data, user, db):
+    release_order_query = db.query(ReleaseOrder).options(
+        joinedload(ReleaseOrder.transaction),
+        joinedload(ReleaseOrder.estimate)).filter(ReleaseOrder.id == ro_data.release_order_id)
+    release_order_query = release_order_query.filter(ReleaseOrder.created_by == user["id"])
+    release_order_query = release_order_query.filter(ReleaseOrder.cs_head_approval_status == "approved")
+    release_order_query = release_order_query.filter(ReleaseOrder.order_type == "insertion_order")
+    release_order = release_order_query.first()
+
+    item_list = []
+    media_amount_total = 0
+    site_name = ro_data.items["site_name"]
+    ad_unit = ro_data.items["ad_unit"]
+    buying_type = ro_data.items["buying_type"]
+    row_count = len(site_name)
+    for i in range(row_count):
+        media_amount_total += ro_data.items["media_cost"][i]
+        item = {
+            "site_name": site_name[i],
+            "ad_unit": ad_unit[i],
+            "buying_type": buying_type[i],
+            "media_cost": float(ro_data.items["media_cost"][i]),
+        }
+        item_list.append(item)
+
+    if media_amount_total > release_order.insertion_amount_total:
+        raise HTTPException(status_code=400, detail="Release Amount cannot be greater than the amount in IO.")
+
+    release_order.team_approval_by_id = ro_data.team_lead_id
+    release_order.media_amount_total = media_amount_total
+    release_order.order_type = 'release_order'
+    release_order.release_items = json.dumps(item_list)
+    db.commit()
+    db.refresh(release_order)
+    return release_order
 
