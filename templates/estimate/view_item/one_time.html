@@ -1,4 +1,4 @@
-{% if record.business_transaction_type == "one_time"%}
+{% if record.business_estimate_item_type == "one_time"%}
 <div class="overflow-x-auto estimate-tab" id="one_time_container">
     <table class="w-full table-fixed bg-white shadow-md rounded-lg overflow-hidden">
         <thead>
@@ -9,14 +9,14 @@
             </tr>
         </thead>
         <tbody id="estimateOneTimeItemsTableBody" class="divide-y divide-gray-200">
-            {% for transaction in record.transactions %}
+            {% for estimate_item in record.estimate_items %}
                 <tr>
                     <td class="border-l border-gray-300">
-                        <input readonly type="text" value="{{transaction.one_time_particular}}"
+                        <input readonly type="text" value="{{estimate_item.one_time_particular}}"
                                class="w-full p-2 border border-gray-300 rounded media-amount bg-gray-100" required>
                     </td>
                     <td class="border-l border-gray-300">
-                        <input readonly type="text" value="{{transaction.estimate_amount | lac_format}}"
+                        <input readonly type="text" value="{{estimate_item.estimate_amount | lac_format}}"
                                class="w-full p-2 border border-gray-300 rounded media-amount bg-gray-100" required>
                     </td>
 

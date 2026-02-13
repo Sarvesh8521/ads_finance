@@ -6,7 +6,7 @@ from sqlalchemy.orm import joinedload
 from sqlalchemy import or_
 from fastapi import HTTPException
 from fastapi.responses import StreamingResponse
-from apps.invoice.models import (Estimate, Transaction, Advertiser, ReleaseOrder, AgencyService,
+from apps.invoice.models import (Estimate, EstimateItem, Advertiser, ReleaseOrder, AgencyService,
                                  ReleaseOrderDepartmentApproval)
 from apps.user.models import User
 from apps.helpers.download_helpers import wait_for_file
@@ -45,10 +45,10 @@ def get_release_orders(user, db):
 def team_approve_release_order(approval_data, user, db):
     if approval_data.release_order_approval == 1:
         release_order_query = db.query(ReleaseOrder).options(
-            joinedload(ReleaseOrder.transaction)).filter(ReleaseOrder.id == approval_data.release_order_id)
+            joinedload(ReleaseOrder.estimate_item)).filter(ReleaseOrder.id == approval_data.release_order_id)
     elif approval_data.release_order_approval == 0:
         release_order_query = db.query(ReleaseOrder).options(
-            joinedload(ReleaseOrder.transaction),
+            joinedload(ReleaseOrder.estimate_item),
             joinedload(ReleaseOrder.estimate)).filter(ReleaseOrder.id == approval_data.release_order_id)
     else:
         raise HTTPException(status_code=400, detail="Bad Request")
@@ -87,10 +87,10 @@ def team_approve_release_order(approval_data, user, db):
 def finance_approve_release_order(approval_data, user, db):
     if approval_data.release_order_approval == 1:
         release_order_query = db.query(ReleaseOrder).options(
-            joinedload(ReleaseOrder.transaction)).filter(ReleaseOrder.id == approval_data.release_order_id)
+            joinedload(ReleaseOrder.estimate_item)).filter(ReleaseOrder.id == approval_data.release_order_id)
     elif approval_data.release_order_approval == 0:
         release_order_query = db.query(ReleaseOrder).options(
-            joinedload(ReleaseOrder.transaction),
+            joinedload(ReleaseOrder.estimate_item),
             joinedload(ReleaseOrder.estimate)).filter(ReleaseOrder.id == approval_data.release_order_id)
     else:
         raise HTTPException(status_code=400, detail="Bad Request")
@@ -195,9 +195,9 @@ def get_pending_finance_approval_release_order(release_order_id, user, db):
     return release_order
 
 
-def get_pending_team_approval_release_order_with_related_transaction(release_order_id, user, db):
+def get_pending_team_approval_release_order_with_related_estimate_item(release_order_id, user, db):
     release_order_query = db.query(ReleaseOrder).options(
-        joinedload(ReleaseOrder.transaction),
+        joinedload(ReleaseOrder.estimate_item),
         joinedload(ReleaseOrder.estimate)).filter(ReleaseOrder.id == release_order_id,
                                                      ReleaseOrder.team_approval_status == "pending")
     if 'read_agency_ro' in user["permissions"]:
@@ -251,7 +251,7 @@ def get_ro_for_modify(release_order_id, user, db):
     release_order_query = (
         db.query(ReleaseOrder)
             .options(
-                joinedload(ReleaseOrder.transaction),
+                joinedload(ReleaseOrder.estimate_item),
                 joinedload(ReleaseOrder.estimate))
                 .filter(
                     ReleaseOrder.id == release_order_id,
@@ -270,7 +270,7 @@ def edit_release_order_amount(release_order_data, user, db):
     release_order_query = (
         db.query(ReleaseOrder)
         .options(
-            joinedload(ReleaseOrder.transaction),
+            joinedload(ReleaseOrder.estimate_item),
             joinedload(ReleaseOrder.estimate))
         .filter(
             ReleaseOrder.id == release_order_data.release_order_id,
@@ -378,7 +378,7 @@ def create_release_order_form(release_order_id, team_member_role_id, user, db):
 
 def generate_release_order(ro_data, user, db):
     release_order_query = db.query(ReleaseOrder).options(
-        joinedload(ReleaseOrder.transaction),
+        joinedload(ReleaseOrder.estimate_item),
         joinedload(ReleaseOrder.estimate)).filter(ReleaseOrder.id == ro_data.release_order_id)
     release_order_query = release_order_query.filter(ReleaseOrder.created_by == user["id"])
     release_order_query = release_order_query.filter(ReleaseOrder.io_approval_status == "approved")

@@ -46,9 +46,9 @@ function setTabColor(tabName, color) {
 }
 
 function switchTab(tabName, reset = true){
-    const lastSelectedValue = $('#business_transaction_type').val();
+    const lastSelectedValue = $('#business_estimate_item_type').val();
     if ((tabName === lastSelectedValue) && reset) return;
-    $('#business_transaction_type').val(tabName);
+    $('#business_estimate_item_type').val(tabName);
     showEmptyTab(tabName);
 }
 
@@ -106,14 +106,14 @@ function showEmptyTab(tabName){
         if (item !== tabName) {
             document.getElementById(`${item}_row_items_count_span`).textContent = '';
         }else{
-            const addTransactionMessage = document.getElementById(`addTransactionMessage`);
-            if(addTransactionMessage){
+            const addEstimateItemMessage = document.getElementById(`addEstimateItemMessage`);
+            if(addEstimateItemMessage){
                 if(tabName == 'one_time'){
-                    addTransactionMessage.textContent = `Add One-Time Items`;
+                    addEstimateItemMessage.textContent = `Add One-Time Items`;
                 }else if(tabName == 'media'){
-                    addTransactionMessage.textContent = `Add Media Items`;
+                    addEstimateItemMessage.textContent = `Add Media Items`;
                 }else if(tabName == 'retainer'){
-                    addTransactionMessage.textContent = `Add Retainer Items`;
+                    addEstimateItemMessage.textContent = `Add Retainer Items`;
                 }
             }
 
@@ -124,7 +124,7 @@ function showEmptyTab(tabName){
 
 
 $(document).ready(function () {
-    $('#business_transaction_type').on('change', function () {
+    $('#business_estimate_item_type').on('change', function () {
         const selectedValue = $(this).val();
         console.log(selectedValue);
         showEmptyTab(selectedValue);

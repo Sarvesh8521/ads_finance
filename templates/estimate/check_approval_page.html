@@ -50,15 +50,15 @@
                        class="input w-full border border-gray-300 rounded-lg px-3 py-2 mb-4 bg-gray-100">
             </div>
         </div>
-        {% if estimate.business_transaction_type == "media"%}
+        {% if estimate.business_estimate_item_type == "media"%}
         {% include 'estimate/approve_item/media.html' %}
         {% endif %}
 
-        {% if estimate.business_transaction_type == "retainer"%}
+        {% if estimate.business_estimate_item_type == "retainer"%}
         {% include 'estimate/approve_item/retainer.html' %}
         {% endif %}
 
-        {% if estimate.business_transaction_type == "one_time"%}
+        {% if estimate.business_estimate_item_type == "one_time"%}
         {% include 'estimate/approve_item/one_time.html' %}
         {% endif %}
         <div class="flex">
@@ -90,15 +90,15 @@
 
 {% block js_scripts %}
 
-{% if estimate.business_transaction_type == "media"%}
+{% if estimate.business_estimate_item_type == "media"%}
 <script src="/static/js/estimate/view_item/media.js"></script>
 {% endif %}
 
-{% if estimate.business_transaction_type == "retainer"%}
+{% if estimate.business_estimate_item_type == "retainer"%}
 <script src="/static/js/estimate/view_item/retainer.js"></script>
 {% endif %}
 
-{% if estimate.business_transaction_type == "one_time"%}
+{% if estimate.business_estimate_item_type == "one_time"%}
 <script src="/static/js/estimate/view_item/one_time.js"></script>
 {% endif %}
 {% endblock %}

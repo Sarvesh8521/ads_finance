@@ -1,8 +1,8 @@
 """create db
 
-Revision ID: 337d113fd2c2
+Revision ID: 751add20c104
 Revises: 
-Create Date: 2026-02-13 12:12:46.772545
+Create Date: 2026-02-13 15:13:19.762250
 
 """
 from typing import Sequence, Union
@@ -12,7 +12,7 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision: str = '337d113fd2c2'
+revision: str = '751add20c104'
 down_revision: Union[str, None] = None
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
@@ -152,7 +152,7 @@ def upgrade() -> None:
     sa.Column('campaign_name', sa.String(length=255), nullable=False),
     sa.Column('campaign_start_date', sa.DateTime(), nullable=False),
     sa.Column('campaign_end_date', sa.DateTime(), nullable=False),
-    sa.Column('business_transaction_type', sa.String(length=255), nullable=False),
+    sa.Column('business_estimate_item_type', sa.String(length=255), nullable=False),
     sa.Column('po_status', sa.String(), nullable=True),
     sa.Column('po_number', sa.String(), nullable=True),
     sa.Column('po_amount', sa.Float(), nullable=True),
@@ -181,7 +181,7 @@ def upgrade() -> None:
     sa.ForeignKeyConstraint(['user_id'], ['users.id'], ondelete='CASCADE'),
     sa.PrimaryKeyConstraint('user_id', 'agency_id')
     )
-    op.create_table('transactions',
+    op.create_table('estimate_items',
     sa.Column('id', sa.Integer(), nullable=False),
     sa.Column('agency_service_id', sa.Integer(), nullable=True),
     sa.Column('agency_service_name', sa.String(), nullable=True),
@@ -201,9 +201,9 @@ def upgrade() -> None:
     sa.ForeignKeyConstraint(['estimate_id'], ['estimates.id'], ),
     sa.PrimaryKeyConstraint('id')
     )
-    op.create_index(op.f('ix_transactions_agency_service_id'), 'transactions', ['agency_service_id'], unique=False)
-    op.create_index(op.f('ix_transactions_estimate_id'), 'transactions', ['estimate_id'], unique=False)
-    op.create_index(op.f('ix_transactions_id'), 'transactions', ['id'], unique=False)
+    op.create_index(op.f('ix_estimate_items_agency_service_id'), 'estimate_items', ['agency_service_id'], unique=False)
+    op.create_index(op.f('ix_estimate_items_estimate_id'), 'estimate_items', ['estimate_id'], unique=False)
+    op.create_index(op.f('ix_estimate_items_id'), 'estimate_items', ['id'], unique=False)
     op.create_table('release_orders',
     sa.Column('id', sa.Integer(), nullable=False),
     sa.Column('release_order_number', sa.Integer(), nullable=True),
@@ -235,7 +235,7 @@ def upgrade() -> None:
     sa.Column('io_approval_by_id', sa.Integer(), nullable=False),
     sa.Column('finance_approval_by', sa.Integer(), nullable=True),
     sa.Column('payment_status_updated_by', sa.Integer(), nullable=True),
-    sa.Column('transaction_id', sa.Integer(), nullable=False),
+    sa.Column('estimate_item_id', sa.Integer(), nullable=False),
     sa.Column('vendor_id', sa.Integer(), nullable=False),
     sa.Column('estimate_id', sa.Integer(), nullable=False),
     sa.Column('insertion_items', sa.Text(), nullable=True),
@@ -244,25 +244,25 @@ def upgrade() -> None:
     sa.ForeignKeyConstraint(['created_by'], ['users.id'], ),
     sa.ForeignKeyConstraint(['deliverable_by'], ['users.id'], ),
     sa.ForeignKeyConstraint(['estimate_id'], ['estimates.id'], ),
+    sa.ForeignKeyConstraint(['estimate_item_id'], ['estimate_items.id'], ),
     sa.ForeignKeyConstraint(['finance_approval_by'], ['users.id'], ),
     sa.ForeignKeyConstraint(['io_approval_by_id'], ['users.id'], ),
     sa.ForeignKeyConstraint(['payment_status_updated_by'], ['users.id'], ),
     sa.ForeignKeyConstraint(['team_approval_by_id'], ['users.id'], ),
     sa.ForeignKeyConstraint(['team_approved_by_id'], ['users.id'], ),
-    sa.ForeignKeyConstraint(['transaction_id'], ['transactions.id'], ),
     sa.ForeignKeyConstraint(['vendor_id'], ['agency_services.id'], ),
     sa.PrimaryKeyConstraint('id')
     )
     op.create_index(op.f('ix_release_orders_estimate_id'), 'release_orders', ['estimate_id'], unique=False)
+    op.create_index(op.f('ix_release_orders_estimate_item_id'), 'release_orders', ['estimate_item_id'], unique=False)
     op.create_index(op.f('ix_release_orders_id'), 'release_orders', ['id'], unique=False)
     op.create_index(op.f('ix_release_orders_insertion_order_number'), 'release_orders', ['insertion_order_number'], unique=True)
     op.create_index(op.f('ix_release_orders_order_type'), 'release_orders', ['order_type'], unique=False)
     op.create_index(op.f('ix_release_orders_release_order_number'), 'release_orders', ['release_order_number'], unique=True)
-    op.create_index(op.f('ix_release_orders_transaction_id'), 'release_orders', ['transaction_id'], unique=False)
     op.create_table('release_order_department_approvals',
     sa.Column('id', sa.Integer(), nullable=False),
     sa.Column('release_order_id', sa.Integer(), nullable=False),
-    sa.Column('transaction_id', sa.Integer(), nullable=False),
+    sa.Column('estimate_item_id', sa.Integer(), nullable=False),
     sa.Column('estimate_id', sa.Integer(), nullable=False),
     sa.Column('department_id', sa.Integer(), nullable=False),
     sa.Column('approval_status', sa.String(), nullable=True),
@@ -271,8 +271,8 @@ def upgrade() -> None:
     sa.ForeignKeyConstraint(['approved_by_id'], ['users.id'], ),
     sa.ForeignKeyConstraint(['department_id'], ['departments.id'], ),
     sa.ForeignKeyConstraint(['estimate_id'], ['estimates.id'], ),
+    sa.ForeignKeyConstraint(['estimate_item_id'], ['estimate_items.id'], ),
     sa.ForeignKeyConstraint(['release_order_id'], ['release_orders.id'], ),
-    sa.ForeignKeyConstraint(['transaction_id'], ['transactions.id'], ),
     sa.PrimaryKeyConstraint('id')
     )
     # ### end Alembic commands ###
@@ -282,17 +282,17 @@ def downgrade() -> None:
     """Downgrade schema."""
     # ### commands auto generated by Alembic - please adjust! ###
     op.drop_table('release_order_department_approvals')
-    op.drop_index(op.f('ix_release_orders_transaction_id'), table_name='release_orders')
     op.drop_index(op.f('ix_release_orders_release_order_number'), table_name='release_orders')
     op.drop_index(op.f('ix_release_orders_order_type'), table_name='release_orders')
     op.drop_index(op.f('ix_release_orders_insertion_order_number'), table_name='release_orders')
     op.drop_index(op.f('ix_release_orders_id'), table_name='release_orders')
+    op.drop_index(op.f('ix_release_orders_estimate_item_id'), table_name='release_orders')
     op.drop_index(op.f('ix_release_orders_estimate_id'), table_name='release_orders')
     op.drop_table('release_orders')
-    op.drop_index(op.f('ix_transactions_id'), table_name='transactions')
-    op.drop_index(op.f('ix_transactions_estimate_id'), table_name='transactions')
-    op.drop_index(op.f('ix_transactions_agency_service_id'), table_name='transactions')
-    op.drop_table('transactions')
+    op.drop_index(op.f('ix_estimate_items_id'), table_name='estimate_items')
+    op.drop_index(op.f('ix_estimate_items_estimate_id'), table_name='estimate_items')
+    op.drop_index(op.f('ix_estimate_items_agency_service_id'), table_name='estimate_items')
+    op.drop_table('estimate_items')
     op.drop_table('user_agencies')
     op.drop_index(op.f('ix_estimates_id'), table_name='estimates')
     op.drop_table('estimates')

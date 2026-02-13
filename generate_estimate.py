@@ -148,7 +148,7 @@ def generate_pdf(estimate_id):
     db = next(get_db()) 
     estimate = db.query(Estimate).options(
         joinedload(Estimate.advertiser),
-        joinedload(Estimate.transactions)).filter(Estimate.id == estimate_id).first()
+        joinedload(Estimate.estimate_items)).filter(Estimate.id == estimate_id).first()
     print("DEBUG: Estimate fetched =>", estimate)
     if estimate is None:
         return "Estimate not found"
@@ -286,7 +286,7 @@ def generate_pdf(estimate_id):
     # Prepare table data rows
     item_rows = []
    
-    for idx, estimate_item in enumerate(estimate.transactions, 1):
+    for idx, estimate_item in enumerate(estimate.estimate_items, 1):
         total_amount = 0
         if estimate_item.type == "media":
             media_amount = estimate_item.estimate_amount

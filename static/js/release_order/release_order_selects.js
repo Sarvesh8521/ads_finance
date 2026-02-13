@@ -6,7 +6,7 @@ let estimateSelectObj = $("#estimate_select");
 
 
 
-function populateVendors(transactionType) {
+function populateVendors(estimateItemType) {
     vendorSelectObj.empty().append('<option></option>');
 
     vendor_data.forEach(vendor => {
@@ -14,11 +14,11 @@ function populateVendors(transactionType) {
         const isMedia = vendor.type === 'media';
 
 
-        if ((transactionType === 'retainer' || transactionType === 'one_time')
+        if ((estimateItemType === 'retainer' || estimateItemType === 'one_time')
             && (isInternal || isMedia)){
             const option = new Option(vendor.name, vendor.id, false, false);
             vendorSelectObj.append(option);
-        }else if(transactionType === 'media' && isMedia){
+        }else if(estimateItemType === 'media' && isMedia){
             const option = new Option(vendor.name, vendor.id, false, false);
             vendorSelectObj.append(option);
         }
@@ -81,27 +81,27 @@ function update_po_status_box(selectedEstimateId=null){
 
     $("#po_status_span").text(data.po_status);
     const actionBtn = $("#po_status_action_button");
-    populateVendors(data.business_transaction_type);
+    populateVendors(data.business_estimate_item_type);
     if (data.po_status === "uploaded") {
         $('#vendor_select_box').removeClass("hidden");
-        const transactions = data.transactions;
-        if(data.business_transaction_type == 'retainer'){
+        const estimate_items = data.estimate_items;
+        if(data.business_estimate_item_type == 'retainer'){
             retainerSelectObj.find('option:not(:first)').remove();
-            transactions.forEach(transaction => {
-                if(transaction.agency_service_name == 'Other'){
-                    const option = new Option(transaction.retainer_remark, transaction.id, false, false);
+            estimate_items.forEach(estimate_item => {
+                if(estimate_item.agency_service_name == 'Other'){
+                    const option = new Option(estimate_item.retainer_remark, estimate_item.id, false, false);
                     retainerSelectObj.append(option);
                 }else{
-                    const option = new Option(transaction.agency_service_name, transaction.id, false, false);
+                    const option = new Option(estimate_item.agency_service_name, estimate_item.id, false, false);
                     retainerSelectObj.append(option);
                 }
             });
             retainerSelectObj.val('').trigger('change');
             $("#retainer_select_box").removeClass("hidden");
-        } else if(data.business_transaction_type == 'one_time'){
+        } else if(data.business_estimate_item_type == 'one_time'){
             oneTimeSelectObj.find('option:not(:first)').remove();
-            transactions.forEach(transaction => {
-                const option = new Option(transaction.one_time_particular, transaction.id, false, false);
+            estimate_items.forEach(estimate_item => {
+                const option = new Option(estimate_item.one_time_particular, estimate_item.id, false, false);
                 oneTimeSelectObj.append(option);
             });
             oneTimeSelectObj.val('').trigger('change');
@@ -132,8 +132,8 @@ estimateSelectObj.on('change', function () {
     $('#vendor_select_box').removeClass("hidden").addClass("hidden");
     $(".estimate-info-box-item").removeClass("hidden").addClass("hidden");
     $("#po_status_box").removeClass("hidden").addClass("hidden");
-    $("#transaction_id").val(null);
-    $("#transaction_type").val(null);
+    $("#estimate_item_id").val(null);
+    $("#estimate_item_type").val(null);
     const estimateId = estimateSelectObj.val();
     if (!estimateId) return;
     if (estimate_data[estimateId]){
@@ -164,51 +164,51 @@ estimateSelectObj.on('change', function () {
 });
 
 
-function update_estimate_info_box(estimate, vendorId, transaction, third_party_transaction_flag){
+function update_estimate_info_box(estimate, vendorId, estimate_item, third_party_estimate_item_flag){
     $(".estimate-info-box-item").removeClass("hidden").addClass("hidden");
     const updatedEstimateId = estimateSelectObj.val();
     const updatedVendorId = vendorSelectObj.val();
     if(updatedEstimateId == estimate.id && updatedVendorId == vendorId){
-        $("#transaction_id").val(transaction.id);
-        $("#transaction_type").val('media');
-        $("#vendor_estimate_box").val(transaction.agency_service_name);
+        $("#estimate_item_id").val(estimate_item.id);
+        $("#estimate_item_type").val('media');
+        $("#vendor_estimate_box").val(estimate_item.agency_service_name);
         $("#estimate_amount_in_estimate_box").val(formatCurrencyWithoutDigits(estimate.estimate_amount));
         remaining_amount = estimate.estimate_amount - estimate.released_amount;
         $("#remaining_amount").val(remaining_amount);
         $("#remaining_amount_in_estimate_box").val(formatCurrencyWithoutDigits(remaining_amount));
         $(".estimate-info-box-item").removeClass("hidden");
     }else{
-        $("#transaction_id").val(null);
-        $("#transaction_type").val(null);
+        $("#estimate_item_id").val(null);
+        $("#estimate_item_type").val(null);
     }
 }
 
 
-function update_media_estimate_transaction(estimateId, vendorId){
+function update_media_estimate_item(estimateId, vendorId){
     if(vendorId == '0'){
         $(".estimate-info-box-item").removeClass("hidden").addClass("hidden");
         $("#noEstimateItemMessage").removeClass("hidden");
         return;
     }
     data = estimate_data[estimateId];
-    transactions = data.transactions;
+    estimate_items = data.estimate_items;
     if(data.po_status == "pending") return;
-    let third_party_transaction = null;
-    let selected_transaction = null;
-    transactions.forEach((transaction) => {
-        if(transaction.agency_service_id == vendorId){
-            selected_transaction = transaction;
+    let third_party_estimate_item = null;
+    let selected_estimate_item = null;
+    estimate_items.forEach((estimate_item) => {
+        if(estimate_item.agency_service_id == vendorId){
+            selected_estimate_item = estimate_item;
         }
-        if(transaction.media_hidden_platform_estimate_flag == 1){
-            third_party_transaction = transaction;
+        if(estimate_item.media_hidden_platform_estimate_flag == 1){
+            third_party_estimate_item = estimate_item;
         }
     });
-    let resolved_transaction = null;
-    if(selected_transaction != null){
-        update_estimate_info_box(data, vendorId, selected_transaction, 0);
+    let resolved_estimate_item = null;
+    if(selected_estimate_item != null){
+        update_estimate_info_box(data, vendorId, selected_estimate_item, 0);
     }else{
-        if(third_party_transaction != null){
-            update_estimate_info_box(data, vendorId, third_party_transaction, 1);
+        if(third_party_estimate_item != null){
+            update_estimate_info_box(data, vendorId, third_party_estimate_item, 1);
         }else{
             $(".estimate-info-box-item").removeClass("hidden").addClass("hidden");
             $("#noEstimateItemMessage").removeClass("hidden");
@@ -224,23 +224,23 @@ vendorSelectObj.on('change', function () {
     if (!estimateId || !vendorId) return;
     selectedEstimateData = estimate_data[estimateId];
     if (selectedEstimateData){
-        if(selectedEstimateData.business_transaction_type == 'media'){
-            $("#transaction_id").val(null);
-            $("#transaction_type").val(null);
-            update_media_estimate_transaction(estimateId, vendorId);
+        if(selectedEstimateData.business_estimate_item_type == 'media'){
+            $("#estimate_item_id").val(null);
+            $("#estimate_item_type").val(null);
+            update_media_estimate_item(estimateId, vendorId);
         }
         return;
     }
 });
 
 
-function update_non_media_estimate_info_box(estimate, transaction, selectObj){
+function update_non_media_estimate_info_box(estimate, estimate_item, selectObj){
     $(".estimate-info-box-item").removeClass("hidden").addClass("hidden");
     const updatedEstimateId = estimateSelectObj.val();
-    const selectedTransactionId = selectObj.val();
-    if(updatedEstimateId == estimate.id && selectedTransactionId == transaction.id){
-        $("#transaction_id").val(transaction.id);
-        $("#transaction_type").val(transaction.type);
+    const selectedEstimateItemId = selectObj.val();
+    if(updatedEstimateId == estimate.id && selectedEstimateItemId == estimate_item.id){
+        $("#estimate_item_id").val(estimate_item.id);
+        $("#estimate_item_type").val(estimate_item.type);
         $("#estimate_amount_in_estimate_box").val(
             formatCurrencyWithoutDigits(estimate.estimate_amount));
         remaining_amount = estimate.estimate_amount - estimate.released_amount;
@@ -249,29 +249,29 @@ function update_non_media_estimate_info_box(estimate, transaction, selectObj){
         $(".estimate-info-box-item").removeClass("hidden");
         $("#vendor_in_estimate_box").removeClass("hidden").addClass("hidden");
     }else{
-        $("#transaction_id").val(null);
-        $("#transaction_type").val(null);
+        $("#estimate_item_id").val(null);
+        $("#estimate_item_type").val(null);
     }
 }
 
 
 retainerSelectObj.on('change', function () {
     const estimateId = estimateSelectObj.val();
-    const retainerTransactionId = retainerSelectObj.val();
-    if (!estimateId || !retainerTransactionId) return;
-    $("#transaction_id").val(null);
-    $("#transaction_type").val(null);
+    const retainerEstimateItemId = retainerSelectObj.val();
+    if (!estimateId || !retainerEstimateItemId) return;
+    $("#estimate_item_id").val(null);
+    $("#estimate_item_type").val(null);
     selectedEstimateData = estimate_data[estimateId];
     if (selectedEstimateData){
-        transactions = selectedEstimateData.transactions;
-        let selected_transaction = null;
-        transactions.forEach((transaction) => {
-            if(transaction.id == retainerTransactionId){
-                selected_transaction = transaction;
+        estimate_items = selectedEstimateData.estimate_items;
+        let selected_estimate_item = null;
+        estimate_items.forEach((estimate_item) => {
+            if(estimate_item.id == retainerEstimateItemId){
+                selected_estimate_item = estimate_item;
             }
         });
-        if(selected_transaction){
-            update_non_media_estimate_info_box(selectedEstimateData, selected_transaction, retainerSelectObj)
+        if(selected_estimate_item){
+            update_non_media_estimate_info_box(selectedEstimateData, selected_estimate_item, retainerSelectObj)
         }
 
 
@@ -281,21 +281,21 @@ retainerSelectObj.on('change', function () {
 
 oneTimeSelectObj.on('change', function () {
     const estimateId = estimateSelectObj.val();
-    const retainerTransactionId = oneTimeSelectObj.val();
-    if (!estimateId || !retainerTransactionId) return;
-    $("#transaction_id").val(null);
-    $("#transaction_type").val(null);
+    const retainerEstimateItemId = oneTimeSelectObj.val();
+    if (!estimateId || !retainerEstimateItemId) return;
+    $("#estimate_item_id").val(null);
+    $("#estimate_item_type").val(null);
     selectedEstimateData = estimate_data[estimateId];
     if (selectedEstimateData){
-        transactions = selectedEstimateData.transactions;
-        let selected_transaction = null;
-        transactions.forEach((transaction) => {
-            if(transaction.id == retainerTransactionId){
-                selected_transaction = transaction;
+        estimate_items = selectedEstimateData.estimate_items;
+        let selected_estimate_item = null;
+        estimate_items.forEach((estimate_item) => {
+            if(estimate_item.id == retainerEstimateItemId){
+                selected_estimate_item = estimate_item;
             }
         });
-        if(selected_transaction){
-            update_non_media_estimate_info_box(selectedEstimateData, selected_transaction, oneTimeSelectObj)
+        if(selected_estimate_item){
+            update_non_media_estimate_info_box(selectedEstimateData, selected_estimate_item, oneTimeSelectObj)
         }
 
 

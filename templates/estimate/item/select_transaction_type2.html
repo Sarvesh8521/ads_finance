@@ -1,19 +1,19 @@
 <div class="mb-3">
-    <label for="business_transaction_type" class="form-label block mb-1">Business Type</label>
-    <select name="business_transaction_type" id="business_transaction_type"
+    <label for="business_estimate_item_type" class="form-label block mb-1">Business Type</label>
+    <select name="business_estimate_item_type" id="business_estimate_item_type"
             class="w-full h-10 text-sm rounded-lg border border-gray-300" required>
         <option
-                {% if estimate_business_transaction_type == 'media' %}
+                {% if estimate_business_estimate_item_type == 'media' %}
                     selected
                 {% endif %}
                 value="media">Media</option>
         <option
-                {% if estimate_business_transaction_type == 'retainer' %}
+                {% if estimate_business_estimate_item_type == 'retainer' %}
                     selected
                 {% endif %}
                 value="retainer">Retainer</option>
         <option
-                {% if estimate_business_transaction_type == 'one_time' %}
+                {% if estimate_business_estimate_item_type == 'one_time' %}
                     selected
                 {% endif %}
                 value="one_time">One-time</option>

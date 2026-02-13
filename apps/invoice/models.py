@@ -25,11 +25,11 @@ class AgencyService(Base):
     internal_release_to = Column(String, nullable=True)  # email id of the internal delivery person - for internal ro
     estimate_hidden = Column(Integer, default=1)
     media_hidden_platform_estimate_flag = Column(Integer, default=0)
-    transactions = relationship("Transaction", back_populates="agency_service")
+    estimate_items = relationship("EstimateItem", back_populates="agency_service")
 
 
-class Transaction(Base):
-    __tablename__ = "transactions"
+class EstimateItem(Base):
+    __tablename__ = "estimate_items"
     id = Column(Integer, primary_key=True, index=True)
     agency_service_id = Column(Integer, ForeignKey("agency_services.id"), nullable=True, index=True)
     agency_service_name = Column(String, nullable=True)
@@ -45,10 +45,10 @@ class Transaction(Base):
     released_amount = Column(Float, default=0)
     status = Column(String, default="pending")
 
-    release_orders = relationship("ReleaseOrder", back_populates="transaction")
+    release_orders = relationship("ReleaseOrder", back_populates="estimate_item")
     estimate_id = Column(Integer, ForeignKey("estimates.id"), nullable=False, index=True)
-    estimate = relationship("Estimate", back_populates="transactions")
-    agency_service = relationship("AgencyService", back_populates="transactions")
+    estimate = relationship("Estimate", back_populates="estimate_items")
+    agency_service = relationship("AgencyService", back_populates="estimate_items")
 
     def to_dict(self):
         return {
@@ -101,7 +101,7 @@ class Estimate(Base):
     campaign_name = Column(String(255), nullable=False)
     campaign_start_date = Column(DateTime, nullable=False)
     campaign_end_date = Column(DateTime, nullable=False)
-    business_transaction_type = Column(String(255), nullable=False)
+    business_estimate_item_type = Column(String(255), nullable=False)
 
     po_status = Column(String, default="pending")
     po_number = Column(String, nullable=True)
@@ -117,7 +117,7 @@ class Estimate(Base):
     advertiser_id = Column(Integer, ForeignKey("advertisers.id"), nullable=False)
 
     advertiser = relationship("Advertiser", backref="estimates")
-    transactions = relationship("Transaction", back_populates="estimate", cascade="all, delete-orphan")
+    estimate_items = relationship("EstimateItem", back_populates="estimate", cascade="all, delete-orphan")
     release_orders = relationship("ReleaseOrder", back_populates="estimate")
 
     __table_args__ = (
@@ -130,10 +130,10 @@ class Estimate(Base):
             raise ValueError("GST rate must be greater than zero.")
         return value
 
-    @validates('business_transaction_type')
-    def validate_business_transaction_type(self, key, value):
+    @validates('business_estimate_item_type')
+    def validate_business_estimate_item_type(self, key, value):
         if value not in ['media', 'retainer', 'one_time']:
-            raise ValueError("Invalid business_transaction_type.")
+            raise ValueError("Invalid business_estimate_item_type.")
         return value
 
 
@@ -199,12 +199,12 @@ class ReleaseOrder(Base):
     io_approval_by_id = Column(Integer, ForeignKey("users.id"), nullable=False)
     finance_approval_by = Column(Integer, ForeignKey("users.id"), nullable=True)
     payment_status_updated_by = Column(Integer, ForeignKey("users.id"), nullable=True)
-    transaction_id = Column(Integer, ForeignKey("transactions.id"), nullable=False, index=True)
+    estimate_item_id = Column(Integer, ForeignKey("estimate_items.id"), nullable=False, index=True)
     vendor_id = Column(Integer, ForeignKey("agency_services.id"), nullable=False)
     estimate_id = Column(Integer, ForeignKey("estimates.id"), nullable=False, index=True)
 
     vendor = relationship("AgencyService", backref="release_orders")
-    transaction = relationship("Transaction", back_populates="release_orders")
+    estimate_item = relationship("EstimateItem", back_populates="release_orders")
     estimate = relationship("Estimate", back_populates="release_orders")
 
     insertion_items = Column(Text, nullable=True)
@@ -227,7 +227,7 @@ class ReleaseOrderDepartmentApproval(Base):
 
     id = Column(Integer, primary_key=True)
     release_order_id = Column(Integer, ForeignKey("release_orders.id"), nullable=False)
-    transaction_id = Column(Integer, ForeignKey("transactions.id"), nullable=False)
+    estimate_item_id = Column(Integer, ForeignKey("estimate_items.id"), nullable=False)
     estimate_id = Column(Integer, ForeignKey("estimates.id"), nullable=False)
     department_id = Column(Integer, ForeignKey("departments.id"), nullable=False)
     approval_status = Column(String, default="pending")

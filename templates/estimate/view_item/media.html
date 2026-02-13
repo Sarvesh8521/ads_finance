@@ -12,26 +12,26 @@
             </tr>
         </thead>
         <tbody id="estimateMediaItemstableBody" class="divide-y divide-gray-200">
-            {% for transaction in record.transactions %}
+            {% for estimate_item in record.estimate_items %}
                 <tr>
                     <td class="border-l border-gray-300">
-                        <input readonly type="text" value="{{transaction.agency_service.name}}"
+                        <input readonly type="text" value="{{estimate_item.agency_service.name}}"
                                class="w-full p-2 border border-gray-300 rounded bg-gray-100" required>
                     </td>
                     <td class="border-l border-gray-300">
                         <input readonly type="text"
-                               value="{{transaction.media_agency_fee | lac_format}}"
+                               value="{{estimate_item.media_agency_fee | lac_format}}"
                                class="w-full p-2 border border-gray-300 rounded bg-gray-100" required>
                     </td>
                     <td class="border-l border-gray-300">
-                        <input readonly type="text" value="{{transaction.estimate_amount | lac_format}}"
+                        <input readonly type="text" value="{{estimate_item.estimate_amount | lac_format}}"
                                class="w-full p-2 border border-gray-300 rounded bg-gray-100" required>
                     </td>
 
                     <td class="border-l border-gray-300">
                         <div class="flex">
                             <input readonly type="text" placeholder="Enter Release Amount"
-                                   value="{{ transaction.released_amount | lac_format }}"
+                                   value="{{ estimate_item.released_amount | lac_format }}"
                                    class="w-full p-2 border-y border-l border-gray-300 rounded-l bg-gray-100">
                         </div>
                     </td>

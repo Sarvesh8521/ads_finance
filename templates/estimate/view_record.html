@@ -80,15 +80,15 @@
             </div>
             {% endif %}
         </div>
-        {% if record.business_transaction_type == "media"%}
+        {% if record.business_estimate_item_type == "media"%}
         {% include 'estimate/view_item/media.html' %}
         {% endif %}
 
-        {% if record.business_transaction_type == "retainer"%}
+        {% if record.business_estimate_item_type == "retainer"%}
         {% include 'estimate/view_item/retainer.html' %}
         {% endif %}
 
-        {% if record.business_transaction_type == "one_time"%}
+        {% if record.business_estimate_item_type == "one_time"%}
         {% include 'estimate/view_item/one_time.html' %}
         {% endif %}
 
@@ -100,15 +100,15 @@
 
 {% block js_scripts %}
 
-{% if record.business_transaction_type == "media"%}
+{% if record.business_estimate_item_type == "media"%}
 <script src="/static/js/estimate/view_item/media.js"></script>
 {% endif %}
 
-{% if record.business_transaction_type == "retainer"%}
+{% if record.business_estimate_item_type == "retainer"%}
 <script src="/static/js/estimate/view_item/retainer.js"></script>
 {% endif %}
 
-{% if record.business_transaction_type == "one_time"%}
+{% if record.business_estimate_item_type == "one_time"%}
 <script src="/static/js/estimate/view_item/one_time.js"></script>
 {% endif %}
 {% endblock %}

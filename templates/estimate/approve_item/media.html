@@ -9,21 +9,21 @@
             </tr>
         </thead>
         <tbody id="estimateMediaItemstableBody" class="divide-y divide-gray-200">
-            {% for transaction in estimate.transactions %}
+            {% for estimate_item in estimate.estimate_items %}
                 <tr>
                     <td class="border-l border-gray-300">
                         <div class="w-full p-2 border border-gray-300 rounded bg-gray-100">
-                            {{transaction.agency_service.name}}
+                            {{estimate_item.agency_service.name}}
                         </div>
                     </td>
                     <td class="border-l border-gray-300">
                         <div class="w-full p-2 border border-gray-300 rounded bg-gray-100">
-                            {{transaction.media_agency_fee | lac_format}}
+                            {{estimate_item.media_agency_fee | lac_format}}
                         </div>
                     </td>
                     <td class="border-l border-gray-300">
                         <div class="w-full p-2 border border-gray-300 rounded bg-gray-100">
-                            {{transaction.estimate_amount | lac_format}}
+                            {{estimate_item.estimate_amount | lac_format}}
                         </div>
                     </td>
                 </tr>

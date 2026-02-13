@@ -1,7 +1,7 @@
 import datetime, os
 from fastapi import HTTPException
 from apps.helpers.currency_utils import micros, de_micros, de_scale
-from apps.invoice.models import Estimate, AgencyService, Transaction
+from apps.invoice.models import Estimate, AgencyService, EstimateItem
 from server.settings import PDF_DIRECTORY
 
 
@@ -25,12 +25,12 @@ def approve_estimate_object(estimate_obj, user, db):
     return estimate_obj
 
 
-def create_transactions(estimate, advertiser, db):
+def create_estimate_items(estimate, advertiser, db):
     item_list = []
     estimate_total_micros = 0
     fee_total_micros = 0
-    items = estimate.transactions
-    if estimate.business_transaction_type == 'media':
+    items = estimate.estimate_items
+    if estimate.business_estimate_item_type == 'media':
         platform_ids = items["platform_id"]
         platform_objects = db.query(AgencyService).filter(AgencyService.id.in_(platform_ids)).all()
         platform_lookup = {obj.id: obj for obj in platform_objects}
@@ -45,7 +45,7 @@ def create_transactions(estimate, advertiser, db):
             fee_micros = fee_percentage_amount_micros + fee_fixed_micros
             estimate_total_micros += release_amount_micros
             fee_total_micros += fee_micros
-            item = Transaction(
+            item = EstimateItem(
                 agency_service_id=platform_id,
                 agency_service_name=platform_lookup[platform_id].name,
                 advertiser_name=advertiser.name,
@@ -58,7 +58,7 @@ def create_transactions(estimate, advertiser, db):
             )
             item_list.append(item)
 
-    elif estimate.business_transaction_type == 'retainer':
+    elif estimate.business_estimate_item_type == 'retainer':
         row_count = len(items["retainer_id"])
         platform_ids = items["retainer_id"]
         platform_objects = db.query(AgencyService).filter(AgencyService.id.in_(platform_ids)).all()
@@ -67,7 +67,7 @@ def create_transactions(estimate, advertiser, db):
         for i, retainer_id in enumerate(platform_ids):
             retainer_amount = items["release_amount"][i]
             estimate_total_micros += micros(retainer_amount)
-            item = Transaction(
+            item = EstimateItem(
                 agency_service_id=items["retainer_id"][i],
                 agency_service_name=platform_lookup[retainer_id].name,
                 advertiser_name=advertiser.name,
@@ -77,12 +77,12 @@ def create_transactions(estimate, advertiser, db):
             )
             item_list.append(item)
 
-    elif estimate.business_transaction_type == 'one_time':
+    elif estimate.business_estimate_item_type == 'one_time':
         row_count = len(items["release_amount"])
         for i in range(row_count):
             one_time_amount = items["release_amount"][i]
             estimate_total_micros += micros(one_time_amount)
-            item = Transaction(
+            item = EstimateItem(
                 agency_service_id=items["one_time_id"][i],
                 agency_service_name=items["one_time_particular"][i],
                 advertiser_name=advertiser.name,

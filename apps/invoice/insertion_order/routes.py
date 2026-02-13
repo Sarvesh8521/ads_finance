@@ -54,10 +54,10 @@ async def create_insertion_order_form(
 @router.post("/insertion-order/create", dependencies=[Depends(PermissionCheck())])
 async def create_insertion_order(
         request: Request,
-        transaction: InsertionOrderCreationFormData = Depends(InsertionOrderCreationFormData.as_form),
+        io_data: InsertionOrderCreationFormData = Depends(InsertionOrderCreationFormData.as_form),
         db: Session = Depends(get_db)
 ):
-    release_order_obj = io_controllers.create_insertion_order(transaction, request.state.user, db)
+    release_order_obj = io_controllers.create_insertion_order(io_data, request.state.user, db)
     request.session["message"] = (f"Insertion Order Generated <br>IO Number: "
                                   f"{release_order_obj.insertion_order_number_text}")
     return RedirectResponse(url="/home", status_code=303)

@@ -1,12 +1,12 @@
-function release_media_transaction(record_id, transaction_id){
-    console.log(record_id, transaction_id)
-    const form = document.getElementById(`release_form_${record_id}_${transaction_id}`);
+function release_media_estimate_item(record_id, estimate_item_id){
+    console.log(record_id, estimate_item_id)
+    const form = document.getElementById(`release_form_${record_id}_${estimate_item_id}`);
     if (!form) {
         alert("Something went wrong.");
         return;
     }
-    const transactionStatus = form.querySelector('input[name="transaction_status"]');
-    if(transactionStatus.value != 'pending'){
+    const estimateItemStatus = form.querySelector('input[name="estimate_item_status"]');
+    if(estimateItemStatus.value != 'pending'){
         return;
     }
     const releaseInput = form.querySelector('input[name="release_amount"]');
@@ -23,9 +23,9 @@ function release_media_transaction(record_id, transaction_id){
         return;
     }
     console.log('success');
-    const fd = getFormData(`release_form_${record_id}_${transaction_id}`);
+    const fd = getFormData(`release_form_${record_id}_${estimate_item_id}`);
     if(fd == null) return;
-    releaseBtn = $(`#release_media_transaction_btn_${record_id}_${transaction_id}`);
+    releaseBtn = $(`#release_media_estimate_item_btn_${record_id}_${estimate_item_id}`);
     releaseBtn.prop('disabled', true).text('Processing');
     const confirmed = confirm((`Estimated: ${formatCurrencyWithoutDigits(mediaAmount)}` +
         `  &  Release: ${formatCurrencyWithoutDigits(releaseAmount)} ?`));
@@ -34,7 +34,7 @@ function release_media_transaction(record_id, transaction_id){
         return;
     }
 
-    fetch('/transaction/release', {
+    fetch('/estimate-item/release', {
         method: 'POST',
         body: fd,
     })
@@ -44,21 +44,21 @@ function release_media_transaction(record_id, transaction_id){
             }
             return res.json();
         })
-            .then(transaction => {
-                console.log(transaction);
-                if(transaction.status == 'review' && transaction.media_release_amount){
+            .then(estimate_item => {
+                console.log(estimate_item);
+                if(estimate_item.status == 'review' && estimate_item.media_release_amount){
                     releaseBtn.addClass('hidden');
-                    $(`#transaction_status_text_${record_id}_${transaction_id}`).text('In Review');
-                    $(transactionStatus).val('review');
+                    $(`#estimate_item_status_text_${record_id}_${estimate_item_id}`).text('In Review');
+                    $(estimateItemStatus).val('review');
                     $(releaseInput).removeAttr('required')
                         .attr('readonly', true)
                         .attr('type', 'text')
                         .removeClass('rounded')
                         .addClass('rounded-l bg-gray-100')
-                        .val(formatCurrencyWithoutDigits(transaction.media_release_amount)); // releaseAmount from api response
-                    $(`#approval_box_release_media_transaction_${record_id}_${transaction_id}`).removeClass('hidden');
-                    $(`#review_transaction_ro_btn_${record_id}_${transaction_id}`).removeClass('hidden');
-                    $(`#download_transaction_ro_btn_${record_id}_${transaction_id}`).removeClass('hidden');
+                        .val(formatCurrencyWithoutDigits(estimate_item.media_release_amount)); // releaseAmount from api response
+                    $(`#approval_box_release_media_estimate_item_${record_id}_${estimate_item_id}`).removeClass('hidden');
+                    $(`#review_estimate_item_ro_btn_${record_id}_${estimate_item_id}`).removeClass('hidden');
+                    $(`#download_estimate_item_ro_btn_${record_id}_${estimate_item_id}`).removeClass('hidden');
                 }else{
                     $('input[name="release_amount"]').val('');
                     releaseBtn.prop('disabled', false).text('Submit');
@@ -74,17 +74,17 @@ function release_media_transaction(record_id, transaction_id){
 }
 
 
-function approve_release_media_transaction(record_id, transaction_id){
-    const fd = getFormData(`release_form_${record_id}_${transaction_id}`);
+function approve_release_media_estimate_item(record_id, estimate_item_id){
+    const fd = getFormData(`release_form_${record_id}_${estimate_item_id}`);
     if(fd == null) return;
-    approveBtn = $(`#approve_release_media_transaction_btn_${record_id}_${transaction_id}`);
+    approveBtn = $(`#approve_release_media_estimate_item_btn_${record_id}_${estimate_item_id}`);
     approveBtn.prop('disabled', true).text('Processing');
     const confirmed = confirm("Are you sure you want to proceed?");
     if (!confirmed) {
         approveBtn.prop('disabled', false).text('Approve');
         return;
     }
-    fetch('/transaction/release/approval', {
+    fetch('/estimate-item/release/approval', {
         method: 'POST',
         body: fd,
     })
@@ -94,11 +94,11 @@ function approve_release_media_transaction(record_id, transaction_id){
             }
             return res.json();
         })
-            .then(transaction => {
-                console.log(transaction);
-                if(transaction.status == 'released' && transaction.media_release_amount){
-                    $(`#approval_box_release_media_transaction_${record_id}_${transaction_id}`).addClass('hidden');
-                    $(`#transaction_status_text_${record_id}_${transaction_id}`).text('Released');
+            .then(estimate_item => {
+                console.log(estimate_item);
+                if(estimate_item.status == 'released' && estimate_item.media_release_amount){
+                    $(`#approval_box_release_media_estimate_item_${record_id}_${estimate_item_id}`).addClass('hidden');
+                    $(`#estimate_item_status_text_${record_id}_${estimate_item_id}`).text('Released');
                 }else{
                     approveBtn.prop('disabled', false).text('Approve');
                     alert('Something went wrong. Please try again.');

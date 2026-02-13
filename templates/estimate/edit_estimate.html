@@ -8,7 +8,7 @@
     <div class="flex items-center justify-between pl-5 pb-5 pt-2">
         <h1 class="text-2xl font-semibold">
             {% if form_mode == 'edit' %}
-                Edit Estimate: {{estimate_number_text}}
+                Edit Estimate with ID {{estimate_id}}
             {% else %}
                 Create Record
             {% endif %}
@@ -92,7 +92,7 @@
         </div>
 
         {% include 'estimate/item/tab.html' %}
-<!--        <span class="block text-center" id="addTransactionMessage">Add Media Items</span>-->
+<!--        <span class="block text-center" id="addEstimateItemMessage">Add Media Items</span>-->
 
         {% include 'estimate/item/media.html' %}
         {% include 'estimate/item/retainer.html' %}
@@ -195,39 +195,39 @@
 	});
 </script>
 <script>
-    {% if estimate_transactions %}
-        const estimate_transactions = {{ estimate_transactions | tojson }};
+    {% if estimate_items %}
+        const estimate_items = {{ estimate_items | tojson }};
     {% else %}
-        const estimate_transactions = [];
+        const estimate_items = [];
     {% endif %}
 
-    {% if estimate_business_transaction_type == 'media' %}
+    {% if estimate_business_estimate_item_type == 'media' %}
         $(document).ready(function () {
-            for (let item_no = 0; item_no < estimate_transactions.length; item_no++) {
-                item = estimate_transactions[item_no];
+            for (let item_no = 0; item_no < estimate_items.length; item_no++) {
+                item = estimate_items[item_no];
                 addEstimateMediaItem(false, mediaItemRow=item);
             }
             calcMedia();
         });
-    {% elif estimate_business_transaction_type == 'retainer' %}
+    {% elif estimate_business_estimate_item_type == 'retainer' %}
         $(document).ready(function () {
             showTab("retainer");
             $('.estimate-tab').addClass('hidden');
             $(`#retainer_container`).removeClass('hidden');
-            for (let item_no = 0; item_no < estimate_transactions.length; item_no++) {
-                item = estimate_transactions[item_no];
+            for (let item_no = 0; item_no < estimate_items.length; item_no++) {
+                item = estimate_items[item_no];
                 addEstimateRetainerItem(false, retainerItemRow=item);
             }
             calcRetainer();
         });
 
-    {% elif estimate_business_transaction_type == 'one_time' %}
+    {% elif estimate_business_estimate_item_type == 'one_time' %}
         $(document).ready(function () {
             showTab("one_time");
             $('.estimate-tab').addClass('hidden');
             $(`#one_time_container`).removeClass('hidden');
-            for (let item_no = 0; item_no < estimate_transactions.length; item_no++) {
-                item = estimate_transactions[item_no];
+            for (let item_no = 0; item_no < estimate_items.length; item_no++) {
+                item = estimate_items[item_no];
                 addEstimateOneTimeItem(oneTimeItemRow=item);
             }
             calcOneTime();

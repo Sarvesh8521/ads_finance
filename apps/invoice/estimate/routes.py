@@ -186,7 +186,7 @@ async def create_record_form(request: Request, db: Session = Depends(get_db)):
     context['team_lead_ids'] = team_lead_ids
     context['agency_services'] = agency_services
     context['advertiser_ids'] = advertiser_ids
-    context['estimate_business_transaction_type'] = 'media'
+    context['estimate_business_estimate_item_type'] = 'media'
     context['form_action'] = '/estimate/create'
     context['form_mode'] = 'create'
     return templates.TemplateResponse("estimate/create_estimate.html", context)
@@ -223,8 +223,8 @@ async def edit_estimate_form(estimate_id: int, request: Request, db: Session = D
     context['campaign_duration'] = (end_date - start_date).days
     context['estimate_campaign_start_date'] = start_date.strftime("%Y-%m-%d")
     context['estimate_campaign_end_date'] = end_date.strftime("%Y-%m-%d")
-    context['estimate_transactions'] = [t.to_dict() for t in estimate.transactions]
-    context['estimate_business_transaction_type'] = estimate.business_transaction_type
+    context['estimate_items'] = [t.to_dict() for t in estimate.estimate_items]
+    context['estimate_business_estimate_item_type'] = estimate.business_estimate_item_type
     context['form_action'] = '/estimate/edit'
     context['form_mode'] = 'edit'
     return templates.TemplateResponse("estimate/edit_estimate.html", context)
@@ -234,7 +234,7 @@ async def edit_estimate_form(estimate_id: int, request: Request, db: Session = D
 async def edit_estimate(request: Request, estimate_data: EstimateEdit = Depends(EstimateEdit.as_form),
                         db: Session = Depends(get_db)):
     estimate_obj = estimate_controllers.edit_estimate(estimate_data, request.state.user, db)
-    request.session["message"] = f"Estimate Edited <br>Estimate Number: {estimate_obj.estimate_number_text}"
+    request.session["message"] = f"Estimate Edited <br>Estimate ID: {estimate_obj.id}"
     return RedirectResponse(url="/home", status_code=303)
 
 

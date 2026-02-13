@@ -18,9 +18,9 @@
 
 <hr class="my-4">
 
-<h3 class="font-semibold">Transactions</h3>
+<h3 class="font-semibold">Estimate Itemss</h3>
 <ul>
-{% for t in estimate.transactions %}
+{% for t in estimate.estimate_itemss %}
     <li>{{ t.agency_service_name }} — {{ t.estimate_amount }}</li>
 {% endfor %}
 </ul>

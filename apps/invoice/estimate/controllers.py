@@ -5,9 +5,9 @@ from sqlalchemy import func
 from sqlalchemy.future import select
 from sqlalchemy.orm import joinedload
 from datetime import datetime
-from apps.invoice.models import Estimate, Transaction, Advertiser, AgencyService
+from apps.invoice.models import Estimate, EstimateItem, Advertiser, AgencyService
 from apps.helpers.download_helpers import wait_for_file
-from apps.invoice.estimate.services import approve_estimate_object, create_transactions
+from apps.invoice.estimate.services import approve_estimate_object, create_estimate_items
 from server.celery_instance import generate_estimate_task
 from apps.helpers.currency_utils import micros, de_micros, de_scale
 from server.settings import PDF_DIRECTORY, PAGINATION_MODE
@@ -50,7 +50,7 @@ def get_estimates(user, db, advertiser_id=None, mode=None, page_no=None, page_si
 
 def get_estimate(estimate_id, user, db):
     estimates_query = db.query(Estimate).options(
-        joinedload(Estimate.transactions),
+        joinedload(Estimate.estimate_items),
         joinedload(Estimate.advertiser)
     )
 
@@ -73,20 +73,20 @@ def create_estimate(estimate, user, db):
     if not advertiser:
         raise HTTPException(status_code=400, detail="Bad Request")
 
-    create_transactions_response =  create_transactions(estimate, advertiser, db)
-    item_list = create_transactions_response[0]
-    estimate_total_micros = create_transactions_response[1]
-    fee_total_micros = create_transactions_response[2]
+    create_estimate_items_response =  create_estimate_items(estimate, advertiser, db)
+    item_list = create_estimate_items_response[0]
+    estimate_total_micros = create_estimate_items_response[1]
+    fee_total_micros = create_estimate_items_response[2]
 
     estimate_obj = Estimate(created_by=user["id"])
     estimate_obj.status = "pending"
-    estimate_obj.business_transaction_type = estimate.business_transaction_type
+    estimate_obj.business_estimate_item_type = estimate.business_estimate_item_type
     estimate_obj.advertiser = advertiser
     estimate_obj.approval_by_id = estimate.approval_by_id
     estimate_obj.campaign_name = estimate.campaign_name
     estimate_obj.campaign_start_date = estimate.campaign_start_date
     estimate_obj.campaign_end_date = estimate.campaign_end_date
-    estimate_obj.transactions = item_list
+    estimate_obj.estimate_items = item_list
     estimate_total = de_micros(estimate_total_micros)
     fee_total = de_micros(fee_total_micros)
     estimate_obj.estimate_amount = estimate_total
@@ -199,7 +199,7 @@ def edit_estimate(estimate_data, user, db):
 
     estimate_obj = (
         db.query(Estimate)
-            .options(joinedload(Estimate.transactions))
+            .options(joinedload(Estimate.estimate_items))
             .filter(
                 Estimate.id == estimate_data.estimate_id,
                 Estimate.created_by == user["id"],
@@ -208,18 +208,18 @@ def edit_estimate(estimate_data, user, db):
     )
     if not estimate_obj:
         raise HTTPException(status_code=404, detail="Estimate cannot be edited as PO is already uploaded.")
-    estimate_obj.transactions.clear()
-    create_transactions_response = create_transactions(estimate_data, advertiser, db)
-    item_list = create_transactions_response[0]
-    estimate_total_micros = create_transactions_response[1]
-    fee_total_micros = create_transactions_response[2]
+    estimate_obj.estimate_items.clear()
+    create_estimate_items_response = create_estimate_items(estimate_data, advertiser, db)
+    item_list = create_estimate_items_response[0]
+    estimate_total_micros = create_estimate_items_response[1]
+    fee_total_micros = create_estimate_items_response[2]
 
-    estimate_obj.business_transaction_type = estimate_data.business_transaction_type
+    estimate_obj.business_estimate_item_type = estimate_data.business_estimate_item_type
     estimate_obj.advertiser = advertiser
     estimate_obj.campaign_name = estimate_data.campaign_name
     estimate_obj.campaign_start_date = estimate_data.campaign_start_date
     estimate_obj.campaign_end_date = estimate_data.campaign_end_date
-    estimate_obj.transactions = item_list
+    estimate_obj.estimate_items = item_list
     estimate_total = de_micros(estimate_total_micros)
     fee_total = de_micros(fee_total_micros)
     estimate_obj.estimate_amount = estimate_total

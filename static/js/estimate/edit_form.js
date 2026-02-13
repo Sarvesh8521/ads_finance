@@ -12,9 +12,9 @@ async function on_edit_estimate_submit(event){
         return false;
     }
 
-    const business_transaction_type = $("#business_transaction_type").val();
+    const business_estimate_item_type = $("#business_estimate_item_type").val();
     let totalEstimateAmount = 0;
-    if(business_transaction_type == 'media'){
+    if(business_estimate_item_type == 'media'){
         let mediaEstimateTotal = 0;
         let mediaAgencyFeeTotal = 0;
         const rows = document.querySelectorAll('#estimateMediaItemstableBody tr');
@@ -45,7 +45,7 @@ async function on_edit_estimate_submit(event){
             mediaAgencyFeeTotal += agency_fee;
         }
         totalEstimateAmount = mediaEstimateTotal + mediaAgencyFeeTotal;
-    }else if(business_transaction_type == 'retainer'){
+    }else if(business_estimate_item_type == 'retainer'){
         let retainerGrossTotal = 0;
         const rows = document.querySelectorAll('#estimateRetainerItemsTableBody tr');
         for (const row of rows) {
@@ -59,7 +59,7 @@ async function on_edit_estimate_submit(event){
             retainerGrossTotal += retainer_amount;
         }
         totalEstimateAmount = retainerGrossTotal;
-    }else if(business_transaction_type == 'one_time'){
+    }else if(business_estimate_item_type == 'one_time'){
         let oneTimeGrossTotal = 0;
         const rows = document.querySelectorAll('#estimateOneTimeItemsTableBody tr');
         for (const row of rows) {

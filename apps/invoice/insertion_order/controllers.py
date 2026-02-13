@@ -4,7 +4,7 @@ import datetime
 from sqlalchemy.orm import joinedload
 from sqlalchemy import or_, and_
 from fastapi import HTTPException
-from apps.invoice.models import (Estimate, Transaction, ReleaseOrder, AgencyService,
+from apps.invoice.models import (Estimate, EstimateItem, ReleaseOrder, AgencyService,
                                  ReleaseOrderDepartmentApproval)
 from apps.user.models import User, Department
 from apps.helpers.order_numbers import get_order_number_txt
@@ -42,10 +42,10 @@ def create_insertion_order(io_data, user, db):
     if not vendor_obj:
         raise HTTPException(status_code=400, detail="Invalid Vendor")
 
-    query = db.query(Estimate).join(Transaction).filter(
+    query = db.query(Estimate).join(EstimateItem).filter(
         Estimate.id == io_data.estimate_id,
-        Transaction.id == io_data.transaction_id,
-        Transaction.type == io_data.transaction_type
+        EstimateItem.id == io_data.estimate_item_id,
+        EstimateItem.type == io_data.estimate_item_type
     )
     if 'read_agency_records' in user["permissions"]:
         pass
@@ -54,23 +54,23 @@ def create_insertion_order(io_data, user, db):
     elif 'read_records' in user["permissions"]:
         query = query.filter(Estimate.created_by == user["id"])
 
-    estimate_obj = query.options(joinedload(Estimate.transactions)).first()
+    estimate_obj = query.options(joinedload(Estimate.estimate_items)).first()
     if not estimate_obj:
         raise HTTPException(status_code=400, detail="Estimated Not Found!!")
 
     if estimate_obj.po_status == "pending":
         raise HTTPException(status_code=400, detail="Po is not uploaded!!")
 
-    transaction_obj = next(
-        (t for t in estimate_obj.transactions
-         if t.id == io_data.transaction_id and t.type == io_data.transaction_type),
+    estimate_item_obj = next(
+        (t for t in estimate_obj.estimate_items
+         if t.id == io_data.estimate_item_id and t.type == io_data.estimate_item_type),
         None
     )
 
-    if not transaction_obj:
+    if not estimate_item_obj:
         raise HTTPException(status_code=400, detail=f"Invalid Estimate Item")
 
-    if transaction_obj.type not in ['one_time', 'retainer', 'media']:
+    if estimate_item_obj.type not in ['one_time', 'retainer', 'media']:
         raise HTTPException(status_code=400, detail="Invalid type for estimate")
 
     item_list = []
@@ -92,29 +92,29 @@ def create_insertion_order(io_data, user, db):
         raise HTTPException(status_code=400, detail="Release amount is greater than estimated amount")
 
     agency_service_name = "N/A"
-    if transaction_obj.type == 'media':
+    if estimate_item_obj.type == 'media':
         agency_service_name = vendor_obj.name
-    elif transaction_obj.type == 'retainer':
-        if transaction_obj.agency_service_name == 'Other':
-            agency_service_name = transaction_obj.retainer_remark
+    elif estimate_item_obj.type == 'retainer':
+        if estimate_item_obj.agency_service_name == 'Other':
+            agency_service_name = estimate_item_obj.retainer_remark
         else:
-            agency_service_name = transaction_obj.agency_service_name
-    elif transaction_obj.type == 'one_time':
-        agency_service_name = transaction_obj.agency_service_name
+            agency_service_name = estimate_item_obj.agency_service_name
+    elif estimate_item_obj.type == 'one_time':
+        agency_service_name = estimate_item_obj.agency_service_name
     else:
         raise HTTPException(status_code=400, detail="Bad Request..Invalid Business Type")
 
     estimate_obj.released_amount = estimate_obj.released_amount + media_amount_total
-    transaction_obj.status = 'review'
-    transaction_obj.released_by = user['id']
+    estimate_item_obj.status = 'review'
+    estimate_item_obj.released_by = user['id']
 
     release_order_obj = ReleaseOrder(
         order_type="insertion_order",
         vendor_id=vendor_obj.id,
         vendor_name=vendor_obj.name,
         agency_service_name=agency_service_name,
-        advertiser_name=transaction_obj.advertiser_name,
-        transaction_id=transaction_obj.id,
+        advertiser_name=estimate_item_obj.advertiser_name,
+        estimate_item_id=estimate_item_obj.id,
         estimate_id=estimate_obj.id,
         created_by=user["id"],
         insertion_items=json.dumps(item_list),
@@ -125,7 +125,7 @@ def create_insertion_order(io_data, user, db):
         pdf_path=os.path.join(PDF_DIRECTORY, "ReleaseOrders"),
     )
 
-    transaction_obj.release_orders.append(release_order_obj)
+    estimate_item_obj.release_orders.append(release_order_obj)
     dt_now = datetime.datetime.now()
     timestamp = dt_now.strftime("%d%m%y_%H%M%S")
     last_ro = (db.query(ReleaseOrder.insertion_order_number).order_by(
@@ -139,7 +139,7 @@ def create_insertion_order(io_data, user, db):
     release_order_obj.insertion_order_number_text =  get_order_number_txt('insertion_order',
                                                                         insertion_order_number, dt_now)
     db.commit()
-    db.refresh(transaction_obj)
+    db.refresh(estimate_item_obj)
     db.refresh(release_order_obj)
 
     return release_order_obj
@@ -149,7 +149,7 @@ def get_io_for_modify(release_order_id, user, db):
     release_order_query = (
         db.query(ReleaseOrder)
             .options(
-                joinedload(ReleaseOrder.transaction),
+                joinedload(ReleaseOrder.estimate_item),
                 joinedload(ReleaseOrder.estimate))
                 .filter(
                     ReleaseOrder.id == release_order_id,
@@ -166,7 +166,7 @@ def edit_insertion_order_amount(release_order_data, user, db):
     release_order_query = (
         db.query(ReleaseOrder)
         .options(
-            joinedload(ReleaseOrder.transaction),
+            joinedload(ReleaseOrder.estimate_item),
             joinedload(ReleaseOrder.estimate))
         .filter(
             ReleaseOrder.id == release_order_data.release_order_id,

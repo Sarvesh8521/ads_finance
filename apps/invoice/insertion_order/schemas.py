@@ -6,21 +6,21 @@ from fastapi import Form, HTTPException
 class InsertionOrderCreationFormData(BaseModel):
     vendor_id: int
     estimate_id: int
-    transaction_id: int
-    transaction_type: str
+    estimate_item_id: int
+    estimate_item_type: str
     items: Dict[str, List[str | int]]
     io_approval_by_id: int
 
     @classmethod
-    def as_form(cls, vendor_id: int = Form(...), estimate_id: int = Form(...), transaction_id: int = Form(...),
-                transaction_type: str = Form(...), io_approval_by_id: int | str = Form(...),
+    def as_form(cls, vendor_id: int = Form(...), estimate_id: int = Form(...), estimate_item_id: int = Form(...),
+                estimate_item_type: str = Form(...), io_approval_by_id: int | str = Form(...),
                 site_name: List[str] = Form(..., alias="site_name[]"),
                 ad_unit: List[str] = Form(..., alias="ad_unit[]"),
                 buying_type: List[str] = Form(..., alias="buying_type[]"),
                 release_amount: List[int] = Form(..., alias="release_amount[]")):
         items = {'site_name': site_name, 'ad_unit': ad_unit, 'buying_type': buying_type, 'media_cost': release_amount}
-        return cls(vendor_id=vendor_id, estimate_id=estimate_id, transaction_id=transaction_id,
-                   io_approval_by_id=io_approval_by_id, transaction_type=transaction_type, items=items)
+        return cls(vendor_id=vendor_id, estimate_id=estimate_id, estimate_item_id=estimate_item_id,
+                   io_approval_by_id=io_approval_by_id, estimate_item_type=estimate_item_type, items=items)
 
 
 class InsertionOrderModifyFormData(BaseModel):
