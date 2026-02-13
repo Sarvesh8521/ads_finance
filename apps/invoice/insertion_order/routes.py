@@ -105,6 +105,7 @@ async def cs_approve_insertion_order(request: Request, db: Session = Depends(get
 async def get_edit_insertion_order_form(insertion_order_id: int, request: Request, db: Session = Depends(get_db)):
     insertion_order = io_controllers.get_io_for_modify(
         insertion_order_id, request.state.user, db)
+    team_lead_ids = team_controllers.get_team_leads(db)
     edit_insertion_order_items = json.loads(insertion_order.insertion_items)
     remaining_amount = insertion_order.estimate.estimate_amount - insertion_order.estimate.released_amount
 
@@ -118,6 +119,7 @@ async def get_edit_insertion_order_form(insertion_order_id: int, request: Reques
         "edit_insertion_order_items": edit_insertion_order_items,
         "remaining_amount": remaining_amount,
         "estimate_number_text": estimate_number_text,
+        "team_lead_ids": team_lead_ids,
     }
     return templates.TemplateResponse("insertion_order/insertion_order_edit_form.html", context)
 
