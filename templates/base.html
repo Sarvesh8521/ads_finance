@@ -112,6 +112,10 @@
                         {% include 'sidebar/team_lead.html' %}
                     {% elif user.role == 'Finance' %}
                         {% include 'sidebar/finance.html' %}
+                    {% elif user.role == 'Admin' %}
+                        {% include 'sidebar/admin.html' %}
+                    {% elif user.role == 'Super Admin' %}
+                        {% include 'sidebar/superadmin.html' %}
                     {% endif %}
 
                 </ul>

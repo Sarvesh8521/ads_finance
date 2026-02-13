@@ -1,52 +1,14 @@
-
-<!-- Dashboard -->
-<li class="hidden border-t border-gray-300 {% if active_page == 'home' %}
-    bg-[#b57b61] text-white font-bold{% else %}text-gray-700 hover:bg-[#FCC115]
-    hover:text-white{% endif %}">
-    <a href="/home" class="ml-5 block p-2 rounded ">
-        Home
-    </a>
-</li>
-
+{% include 'sidebar/items/home.html' %}
 <hr class="border-t-2 border-[#CBC3E3]"/>
 
-<!-- Estimates -->
-<li class="border-t border-gray-300 {% if active_page == 'estimates' %}
-    bg-[#b57b61] text-white font-bold{% else %}text-gray-700 hover:bg-[#FCC115]
-    hover:text-white{% endif %}">
-    <a href="/records" class="ml-5 block p-2 rounded ">
-        Estimates
-    </a>
-</li>
-
-<li class="border-t border-gray-300 {% if active_page == 'upload_purchase_orders' %}
-    bg-[#b57b61] text-white font-bold{% else %}text-gray-700 hover:bg-[#FCC115]
-    hover:text-white{% endif %}">
-    <a href="/upload-purchase-orders" class="ml-5 block p-2 rounded">
-        Upload PO
-    </a>
-</li>
-
+{% include 'sidebar/items/estimates.html' %}
 <hr class="border-t-2 border-[#CBC3E3]"/>
 
-<!-- Insertion Orders -->
-<li class="border-t border-gray-300 {% if active_page == 'insertion_orders' %}
-    bg-[#b57b61] text-white font-bold{% else %}text-gray-700 hover:bg-[#FCC115]
-    hover:text-white{% endif %}">
-    <a href="/insertion-orders" class="ml-5 block p-2 rounded">
-        Insertion Orders
-    </a>
-</li>
-
+{% include 'sidebar/items/upload_po.html' %}
 <hr class="border-t-2 border-[#CBC3E3]"/>
 
-<!-- Release Orders -->
-<li class="border-t border-gray-300 {% if active_page == 'release_orders' %}
-    bg-[#b57b61] text-white font-bold{% else %}text-gray-700 hover:bg-[#FCC115]
-    hover:text-white{% endif %}">
-    <a href="/release-orders" class="ml-5 block p-2 rounded">
-        Release Orders
-    </a>
-</li>
+{% include 'sidebar/items/insertion_order.html' %}
+<hr class="border-t-2 border-[#CBC3E3]"/>
 
+{% include 'sidebar/items/release_order.html' %}
 <hr class="border-t-2 border-[#CBC3E3]"/>
