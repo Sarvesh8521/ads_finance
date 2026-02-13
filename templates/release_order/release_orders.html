@@ -78,25 +78,21 @@
                            class="bg-orange-500 text-white px-3 py-1 rounded hover:bg-orange-600 text-sm">
                                 Check Approval
                         </a>
-                    {% else %}
-                        {% if (
-                            release_order.finance_approval_status == 'pending' and
-                            "edit_release_order" in user.permissions and
-                            release_order.team_approval_by == user.id
-                        ) %}
-                        <a href="/release-order/modify/{{ release_order.id }}"
-                           class="bg-indigo-500 text-white px-3 py-1 rounded hover:bg-indigo-600 text-sm">
-                            Edit RO</a>
-                        {% else %}
-                            {% if release_order.finance_approval_status == 'approved' %}
-                                <a href="/release-order/download/{{release_order.id}}"
-                                   target="_blank" rel="noopener"
-                                   class="bg-green-500 text-white px-3 py-1 rounded hover:bg-green-600 text-sm">
-                                   Download RO </a>
-                            {% else %}
-                                -
-                            {% endif %}
-                        {% endif %}
+                    {% endif %}
+                    {% if (
+                        release_order.team_approval_status == 'pending' and
+                        "edit_release_order" in user.permissions and
+                        release_order.created_by == user.id
+                    ) %}
+                    <a href="/release-order/modify/{{ release_order.id }}"
+                       class="bg-indigo-500 text-white px-3 py-1 rounded hover:bg-indigo-600 text-sm">
+                        Edit RO</a>
+                    {% endif %}
+                    {% if release_order.finance_approval_status == 'approved' %}
+                        <a href="/release-order/download/{{release_order.id}}"
+                           target="_blank" rel="noopener"
+                           class="bg-green-500 text-white px-3 py-1 rounded hover:bg-green-600 text-sm">
+                           Download RO </a>
                     {% endif %}
                 </td>
 
