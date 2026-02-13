@@ -1,3 +1,5 @@
+import datetime
+
 def get_financial_year(dt):
     year = dt.year
     month = dt.month
@@ -8,3 +10,7 @@ def get_financial_year(dt):
         start = (year - 1) % 100
         end = year % 100
     return f"{start:02d}-{end:02d}"
+
+
+def get_dt_now():
+    return datetime.datetime.now()

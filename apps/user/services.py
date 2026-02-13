@@ -45,17 +45,6 @@ def get_user_permissions(request, user):
         if role:
             user_permissions = list(request.app.state.roles[role])
             print(user_department_name, role)
-            if user_department_name == 'Customer Service' and role == 'Team Lead':
-                if 'approve_release_amount' in user_permissions:
-                    user_permissions.remove('approve_release_amount')
-                if not 'approve_insertion_order' in user_permissions:
-                    user_permissions.append('approve_insertion_order')
-            elif role == 'Admin' or role == 'Finance':
-                if not 'approve_release_amount' in user_permissions:
-                    user_permissions.append('approve_release_amount')
-                if not 'approve_insertion_order' in user_permissions:
-                    user_permissions.append('approve_insertion_order')
-
             print(user_permissions)
             return user_permissions
         else:

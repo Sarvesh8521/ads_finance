@@ -8,6 +8,7 @@ from apps.invoice.models import (Estimate, Transaction, ReleaseOrder, AgencyServ
                                  ReleaseOrderDepartmentApproval)
 from apps.user.models import User, Department
 from apps.helpers.order_numbers import get_order_number_txt
+from apps.helpers.date_utils import get_dt_now
 from server.celery_instance import generate_ro_task
 from server.settings import PDF_DIRECTORY
 
@@ -120,6 +121,7 @@ def create_insertion_order(io_data, user, db):
         insertion_amount_total = media_amount_total,
         media_amount_total = 0,
         gst_rate=18,
+        io_approval_by_id=io_data.io_approval_by_id,
         pdf_path=os.path.join(PDF_DIRECTORY, "ReleaseOrders"),
     )
 
@@ -212,13 +214,18 @@ def edit_insertion_order_amount(release_order_data, user, db):
 
 
 def get_pending_cs_approval_insertion_orders(user, db):
-    insertion_orders = db.query(ReleaseOrder).filter(ReleaseOrder.io_approval_status == 'pending').all()
+    insertion_order_query = db.query(ReleaseOrder).filter(ReleaseOrder.io_approval_status == 'pending')
+    insertion_order_query = insertion_order_query.filter(ReleaseOrder.order_type == 'insertion_order')
+    insertion_order_query = insertion_order_query.filter(ReleaseOrder.io_approval_by_id == user['id'])
+    insertion_orders = insertion_order_query.all()
     return insertion_orders
 
 
-def get_pending_cs_approval_insertion_order(insertion_order_id, db):
+def get_pending_cs_approval_insertion_order(insertion_order_id, user, db):
     insertion_order = db.query(ReleaseOrder).filter(
         ReleaseOrder.id == insertion_order_id,
+        ReleaseOrder.io_approval_by_id == user['id'],
+        ReleaseOrder.order_type == 'insertion_order',
         ReleaseOrder.io_approval_status == 'pending').first()
     if not insertion_order:
         raise HTTPException(status_code=404, detail="Insertion Order Not Found")
@@ -240,6 +247,7 @@ def cs_approve_release_order(approval_data, user, db):
         insertion_order.estimate.released_amount = (insertion_order.estimate.released_amount
                                                         - insertion_order.insertion_amount_total)
     insertion_order.io_approval_by_id = user['id']
+    insertion_order.io_approval_date = get_dt_now()
     db.commit()
     db.refresh(insertion_order)
     return insertion_order

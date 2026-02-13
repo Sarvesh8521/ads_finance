@@ -9,18 +9,18 @@ class InsertionOrderCreationFormData(BaseModel):
     transaction_id: int
     transaction_type: str
     items: Dict[str, List[str | int]]
-    team_lead_id: int
+    io_approval_by_id: int
 
     @classmethod
     def as_form(cls, vendor_id: int = Form(...), estimate_id: int = Form(...), transaction_id: int = Form(...),
-                transaction_type: str = Form(...), team_lead_id: int | str = Form(...),
+                transaction_type: str = Form(...), io_approval_by_id: int | str = Form(...),
                 site_name: List[str] = Form(..., alias="site_name[]"),
                 ad_unit: List[str] = Form(..., alias="ad_unit[]"),
                 buying_type: List[str] = Form(..., alias="buying_type[]"),
                 release_amount: List[int] = Form(..., alias="release_amount[]")):
         items = {'site_name': site_name, 'ad_unit': ad_unit, 'buying_type': buying_type, 'media_cost': release_amount}
         return cls(vendor_id=vendor_id, estimate_id=estimate_id, transaction_id=transaction_id,
-                   team_lead_id=team_lead_id, transaction_type=transaction_type, items=items)
+                   io_approval_by_id=io_approval_by_id, transaction_type=transaction_type, items=items)
 
 
 class InsertionOrderModifyFormData(BaseModel):

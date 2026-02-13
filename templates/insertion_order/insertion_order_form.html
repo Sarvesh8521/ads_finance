@@ -99,7 +99,7 @@
                 </div>
                 <div class="mb-3 estimate-info-box-item hidden">
                     <label class="form-label block mb-1">IO Approval By</label>
-                    <select id="team_lead_select" name="team_lead_id"
+                    <select id="io_approval_by_select" name="io_approval_by_id"
                             class="w-full h-10 text-sm rounded-lg border border-gray-300 select2"
                             required>
                         <option>Select Team Lead</option>
@@ -163,7 +163,7 @@
 <script src="/static/js/release_order/release_order_selects.js"></script>
 <script src="/static/js/release_order/item/media.js"></script>
 <script>
-    let teamLeadSelectObj = $("#team_lead_select");
+    let teamLeadSelectObj = $("#io_approval_by_select2");
     $(document).ready(function () {
         teamLeadSelectObj.select2(
         {
