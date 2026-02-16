@@ -256,9 +256,9 @@ def get_ro_for_modify(release_order_id, user, db):
                 .filter(
                     ReleaseOrder.id == release_order_id,
                     ReleaseOrder.order_type == 'release_order',
-                    ReleaseOrder.team_approval_status == 'approved',
+                    ReleaseOrder.team_approval_status == 'pending',
                     ReleaseOrder.finance_approval_status == "pending"))
-    release_order_query = release_order_query.filter(ReleaseOrder.team_approval_by_id == user["id"])
+    release_order_query = release_order_query.filter(ReleaseOrder.created_by == user["id"])
     release_order = release_order_query.first()
     if not release_order:
         raise HTTPException(400, "RO cannot be edited.. "
@@ -275,9 +275,9 @@ def edit_release_order_amount(release_order_data, user, db):
         .filter(
             ReleaseOrder.id == release_order_data.release_order_id,
             ReleaseOrder.order_type == 'release_order',
-            ReleaseOrder.team_approval_status == 'approved',
+            ReleaseOrder.team_approval_status == 'pending',
             ReleaseOrder.finance_approval_status == "pending"))
-    release_order_query = release_order_query.filter(ReleaseOrder.team_approval_by_id == user["id"])
+    release_order_query = release_order_query.filter(ReleaseOrder.created_by == user["id"])
     release_order = release_order_query.first()
     if not release_order:
         raise HTTPException(400, "RO cannot be edited.. "
@@ -312,6 +312,7 @@ def edit_release_order_amount(release_order_data, user, db):
     release_order.estimate.released_amount = (release_order.estimate.released_amount
                                                        - existing_media_amount_total
                                                        + new_media_amount_total)
+    release_order.team_approval_by_id = release_order_data.team_approval_by_id
     release_order.media_amount_total = new_media_amount_total
     release_order.release_items = json.dumps(item_list)
     db.commit()

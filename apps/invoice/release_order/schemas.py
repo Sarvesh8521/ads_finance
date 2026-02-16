@@ -58,11 +58,13 @@ class ReleaseOrderUpdatePaymentData(BaseModel):
 class ReleaseOrderEditAmount(BaseModel):
     release_order_id: int
     items: Dict[str, List[str | int]]
+    team_approval_by_id: int
 
     @classmethod
-    def as_form(cls, release_order_id: int = Form(...), site_name: List[str] = Form(..., alias="site_name[]"),
+    def as_form(cls, release_order_id: int = Form(...), team_approval_by_id: int = Form(...),
+                site_name: List[str] = Form(..., alias="site_name[]"),
                 ad_unit: List[str] = Form(..., alias="ad_unit[]"),
                 buying_type: List[str] = Form(..., alias="buying_type[]"),
                 release_amount: List[int] = Form(..., alias="release_amount[]")):
         items = {'site_name': site_name, 'ad_unit': ad_unit, 'buying_type': buying_type, 'media_cost': release_amount}
-        return cls(release_order_id=release_order_id, items=items)
+        return cls(release_order_id=release_order_id, team_approval_by_id=team_approval_by_id, items=items)

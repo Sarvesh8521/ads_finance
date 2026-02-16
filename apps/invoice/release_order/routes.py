@@ -6,6 +6,7 @@ from server.settings import templates
 from server.db import get_db
 from apps.user.admin.permission.services import PermissionCheck
 from apps.invoice.release_order import controllers as ro_controllers
+from apps.user.team import controllers as team_controllers
 from apps.invoice.release_order.schemas import (
     ReleaseOrderApprovalData, ReleaseOrderUpdatePaymentData, ReleaseOrderEditAmount, ReleaseOrderCreateData,
 )
@@ -128,7 +129,7 @@ async def get_edit_release_order_form(release_order_id: int, request: Request, d
         release_order_id, request.state.user, db)
     edit_release_order_items = json.loads(release_order.release_items)
     remaining_amount = release_order.insertion_amount_total - release_order.media_amount_total
-
+    team_lead_ids = team_controllers.get_team_leads(db)
     estimate_number_text = f"ADS/EST/2025/{release_order.estimate_id:04d}"
     context = {
         "request": request,
@@ -139,6 +140,7 @@ async def get_edit_release_order_form(release_order_id: int, request: Request, d
         "edit_release_order_items": edit_release_order_items,
         "remaining_amount": remaining_amount,
         "estimate_number_text": estimate_number_text,
+        "team_lead_ids": team_lead_ids,
     }
     return templates.TemplateResponse("release_order/release_order_edit_form.html", context)
 
@@ -149,7 +151,7 @@ async def edit_release_order_amount(request: Request,
                           db: Session = Depends(get_db)):
     release_order_obj = ro_controllers.edit_release_order_amount(release_order_data, request.state.user, db)
     request.session[
-        "message"] = f"Modified Release Order  <br>RO Number: {release_order_obj.release_order_number_text}"
+        "message"] = f"Modified Release Order  <br>Release Order ID: {release_order_obj.id}"
     return RedirectResponse(url="/home", status_code=303)
 
 

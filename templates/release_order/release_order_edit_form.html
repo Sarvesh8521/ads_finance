@@ -6,7 +6,7 @@
 <div>
     <div class="flex items-center justify-between pl-5 pb-5 pt-2">
         <h1 class="text-2xl font-semibold">
-            Edit Release Order: {{release_order.release_order_number_text}}
+            Edit Release Order with ID: {{release_order.id}}
         </h1>
     </div>
     <hr>
@@ -66,7 +66,9 @@
                            class="input w-full border border-gray-300 rounded-lg px-3 py-2 mb-4 bg-gray-100
                                 focus:outline-none focus:ring-0">
                 </div>
+            </div>
 
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div class="mb-3">
                     <label class="form-label mb-1 mr-2">Estimate PDF</label>
                     <a href="/estimate/download/{{ release_order.estimate_id }}"
@@ -97,6 +99,23 @@
                         {% endif %}
                 </div>
             </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                <div class="mb-3 approval-mode-approve-box">
+                    <label class="form-label mb-1">RO Approval By</label>
+                    <select id="team_approval_by_id" name="team_approval_by_id"
+                            class="w-full h-10 text-sm rounded-lg border border-gray-300 select2
+                                   required-toggleable-inp"
+                            required>
+                        <option>Select Team Lead</option>
+                        {% for team_lead_id in  team_lead_ids %}
+                        <option {% if release_order.team_approval_by_id == team_lead_id.id %} selected {% endif %}
+                                value="{{ team_lead_id.id }}">{{ team_lead_id.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
             {% include 'release_order/edit_item/media.html' %}
             <div class="flex justify-between items-start">
                 <button type="submit" id="modify_release_order_submit_btn"
