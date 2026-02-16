@@ -17,7 +17,7 @@
                 <th class="py-2 text-center border-r border-gray-300">Vendor</th>
                 <th class="py-2 text-center border-r border-gray-300">Business Description</th>
                 <th class="py-2 px-4 text-center border-r border-gray-300">Advertiser</th>
-                <th class="py-2 px-4 text-left border-r border-gray-300">Budget</th>
+                <th class="py-2 px-4 text-left border-r border-gray-300">Release Amount</th>
                 <th class="py-2 text-center border-r border-gray-300">Action</th>
             </tr>
         </thead>
@@ -31,7 +31,7 @@
                     {{ release_order.agency_service_name }}</td>
                 <td class="py-2 px-4 border-r border-gray-300 text-center">{{ release_order.advertiser_name }}</td>
                 <td class="py-2 px-4 border-r border-gray-300">
-                    {{ release_order.insertion_amount_total | lac_format }}</td>
+                    {{ release_order.media_amount_total | lac_format }}</td>
                 <td class="py-2 px-2 border-r border-gray-300 text-center">
                     <a href="/release-order/team-approval/{{ release_order.id }}"
                        class="bg-orange-500 text-white px-3 py-1 rounded hover:bg-orange-600 text-sm">
