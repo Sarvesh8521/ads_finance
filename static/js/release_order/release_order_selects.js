@@ -114,6 +114,8 @@ function update_po_status_box(selectedEstimateId=null){
         actionBtn.attr('target', '_blank');
         actionBtn.attr('rel', 'noopener');
         actionBtn.attr("href", `/purchase-order/download/${ data.id }`);
+        actionBtn.attr('onclick', `mark_po_as_viewed_by_estimate(${selectedEstimateId})`);
+        localStorage.setItem(`viewed_purchase-order_download_${selectedEstimateId}`, "0");
     } else {
         actionBtn.removeClass("bg-indigo-400 hover:bg-indigo-500")
                  .addClass("bg-yellow-500 hover:bg-yellow-600");

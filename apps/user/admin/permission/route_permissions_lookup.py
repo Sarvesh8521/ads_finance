@@ -47,4 +47,8 @@ ROUTE_PERMISSIONS_LOOKUP = {
     "/release-order/create/{release_order_id}": "create_release_order",
 
     "/release-order/create": "create_release_order",
+
+    "/release-order/create-wo-io/{estimate_id}": "create_release_order",
+
+    "/release-order/create-wo-io": "create_release_order",
 }

@@ -7,6 +7,8 @@ from server.db import get_db
 from apps.user.admin.permission.services import PermissionCheck
 from apps.invoice.release_order import controllers as ro_controllers
 from apps.user.team import controllers as team_controllers
+from apps.invoice.estimate import controllers as estimate_controllers
+from apps.invoice.publisher import controllers as publisher_controllers
 from apps.invoice.release_order.schemas import (
     ReleaseOrderApprovalData, ReleaseOrderUpdatePaymentData, ReleaseOrderEditAmount, ReleaseOrderCreateData,
 )
@@ -192,3 +194,25 @@ async def team_approve_release_order(request: Request, db: Session = Depends(get
     request.session["message"] = (f"RO Generated for"
                                   f"<br>IO Number: {release_order.insertion_order_number_text}")
     return RedirectResponse(url="/home", status_code=303)
+
+
+@router.get("/release-order/create-wo-io", response_class=HTMLResponse,
+            dependencies=[Depends(PermissionCheck())])
+@router.get("/release-order/create-wo-io/{estimate_id}", response_class=HTMLResponse,
+            dependencies=[Depends(PermissionCheck())])
+async def create_ro_wo_io_form(
+        request: Request, estimate_id: int = None, db: Session = Depends(get_db)):
+    vendor_ids = publisher_controllers.get_ro_vendors(db)
+    estimate_ids = estimate_controllers.get_estimate_ids(request.state.user, db)
+    team_lead_ids = team_controllers.get_team_leads(db)
+    context = {
+        "request": request,
+        "active_page": "release_orders",
+        "role": request.state.user["role"],
+        "user": request.state.user,
+        "vendor_ids": vendor_ids,
+        "estimate_ids": estimate_ids,
+        "team_lead_ids": team_lead_ids,
+        "pre_selected_estimate_id": estimate_id,
+    }
+    return templates.TemplateResponse("release_order/ro_wo_io_create_form.html", context)

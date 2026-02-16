@@ -80,7 +80,7 @@
                                 Create IO</a>
                         {% endif %}
                         {% if estimate.po_status == 'uploaded' and "create_release_order" in user.permissions %}
-                            <a href="#"
+                            <a href="release-order/create-wo-io/{{ estimate.id }}"
                                class="bg-orange-500 text-white px-[1.65rem] py-1 rounded hover:bg-orange-600 text-sm">
                                 Create RO</a>
                         {% endif %}
