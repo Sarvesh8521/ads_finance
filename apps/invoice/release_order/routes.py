@@ -11,6 +11,7 @@ from apps.invoice.estimate import controllers as estimate_controllers
 from apps.invoice.publisher import controllers as publisher_controllers
 from apps.invoice.release_order.schemas import (
     ReleaseOrderApprovalData, ReleaseOrderUpdatePaymentData, ReleaseOrderEditAmount, ReleaseOrderCreateData,
+    ReleaseOrderWithoutIOCreateData
 )
 from apps.helpers.number_formating import lac_format
 
@@ -216,3 +217,18 @@ async def create_ro_wo_io_form(
         "pre_selected_estimate_id": estimate_id,
     }
     return templates.TemplateResponse("release_order/ro_wo_io_create_form.html", context)
+
+
+from apps.invoice.insertion_order import controllers as io_controllers
+@router.post("/release-order/create-wo-io", dependencies=[Depends(PermissionCheck())])
+async def team_approve_release_order(
+        request: Request,
+        db: Session = Depends(get_db),
+        ro_data: ReleaseOrderWithoutIOCreateData = Depends(ReleaseOrderWithoutIOCreateData.as_form)):
+    print(ro_data)
+    release_order_obj = io_controllers.create_insertion_order(ro_data, request.state.user, db)
+    ro_data.release_order_id = release_order_obj.id
+    release_order_obj = ro_controllers.generate_release_order(ro_data, request.state.user, db)
+    request.session["message"] = (f"RO Generated"
+                                  f"<br>Release Order ID: {release_order_obj.id} ")
+    return RedirectResponse(url="/home", status_code=303)
