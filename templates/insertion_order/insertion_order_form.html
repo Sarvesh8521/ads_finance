@@ -116,7 +116,7 @@
 
             <div class="flex justify-between items-start estimate-info-box-item hidden">
                 <button type="submit" id="create_release_order_submit_btn"
-                        onclick="return on_release_order_create_submit(event);"
+                        onclick="return on_insertion_order_create_submit(event);"
                         class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded shadow">
                     Submit Insertion Order
                 </button>
@@ -161,6 +161,7 @@
 </script>
 <script src="/static/js/release_order/release_order_selects.js"></script>
 <script src="/static/js/release_order/item/media.js"></script>
+<script src="/static/js/insertion_order/submit_io_creation.js"></script>
 <script>
     let teamLeadSelectObj = $("#io_approval_by_select2");
     $(document).ready(function () {
