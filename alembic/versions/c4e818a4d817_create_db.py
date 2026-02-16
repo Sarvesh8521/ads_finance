@@ -1,8 +1,8 @@
 """create db
 
-Revision ID: 751add20c104
+Revision ID: c4e818a4d817
 Revises: 
-Create Date: 2026-02-13 15:13:19.762250
+Create Date: 2026-02-16 15:30:52.926276
 
 """
 from typing import Sequence, Union
@@ -12,7 +12,7 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision: str = '751add20c104'
+revision: str = 'c4e818a4d817'
 down_revision: Union[str, None] = None
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
@@ -225,6 +225,7 @@ def upgrade() -> None:
     sa.Column('team_approval_date', sa.DateTime(), nullable=True),
     sa.Column('finance_approval_date', sa.DateTime(), nullable=True),
     sa.Column('io_approval_status', sa.String(), nullable=True),
+    sa.Column('io_auto_approved', sa.Integer(), nullable=True),
     sa.Column('team_approval_status', sa.String(), nullable=True),
     sa.Column('finance_approval_status', sa.String(), nullable=True),
     sa.Column('vendor_payment_status', sa.String(), nullable=True),
@@ -232,7 +233,7 @@ def upgrade() -> None:
     sa.Column('team_approved_by_id', sa.Integer(), nullable=True),
     sa.Column('deliverable_by', sa.Integer(), nullable=True),
     sa.Column('created_by', sa.Integer(), nullable=False),
-    sa.Column('io_approval_by_id', sa.Integer(), nullable=False),
+    sa.Column('io_approval_by_id', sa.Integer(), nullable=True),
     sa.Column('finance_approval_by', sa.Integer(), nullable=True),
     sa.Column('payment_status_updated_by', sa.Integer(), nullable=True),
     sa.Column('estimate_item_id', sa.Integer(), nullable=False),

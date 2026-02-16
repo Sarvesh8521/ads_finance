@@ -1,5 +1,5 @@
 from pydantic import BaseModel
-from typing import List, Dict, Union
+from typing import List, Dict, Optional
 from fastapi import Form, HTTPException
 
 
@@ -9,11 +9,12 @@ class InsertionOrderCreationFormData(BaseModel):
     estimate_item_id: int
     estimate_item_type: str
     items: Dict[str, List[str | int]]
-    io_approval_by_id: int
+    io_approval_by_id: Optional[int] = None
 
     @classmethod
     def as_form(cls, vendor_id: int = Form(...), estimate_id: int = Form(...), estimate_item_id: int = Form(...),
-                estimate_item_type: str = Form(...), io_approval_by_id: int | str = Form(...),
+                estimate_item_type: str = Form(...),
+                io_approval_by_id: int | None = Form(None),
                 site_name: List[str] = Form(..., alias="site_name[]"),
                 ad_unit: List[str] = Form(..., alias="ad_unit[]"),
                 buying_type: List[str] = Form(..., alias="buying_type[]"),

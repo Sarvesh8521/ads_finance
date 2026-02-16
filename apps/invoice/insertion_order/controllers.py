@@ -121,9 +121,14 @@ def create_insertion_order(io_data, user, db):
         insertion_amount_total = media_amount_total,
         media_amount_total = 0,
         gst_rate=18,
-        io_approval_by_id=io_data.io_approval_by_id,
         pdf_path=os.path.join(PDF_DIRECTORY, "ReleaseOrders"),
     )
+    if not io_data.io_approval_by_id is None:
+        release_order_obj.io_approval_by_id = io_data.io_approval_by_id
+    else:
+        release_order_obj.io_approval_status = 'approved'
+        release_order_obj.io_approval_date = get_dt_now()
+        release_order_obj.io_auto_approved = 1
 
     estimate_item_obj.release_orders.append(release_order_obj)
     dt_now = datetime.datetime.now()

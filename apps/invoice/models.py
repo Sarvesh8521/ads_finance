@@ -188,6 +188,7 @@ class ReleaseOrder(Base):
     finance_approval_date = Column(DateTime, nullable=True)
 
     io_approval_status = Column(String, default="pending")
+    io_auto_approved = Column(Integer, default=0)
     team_approval_status = Column(String, default="pending")
     finance_approval_status = Column(String, default="pending")
     vendor_payment_status = Column(String, default="NA")
@@ -196,7 +197,7 @@ class ReleaseOrder(Base):
     team_approved_by_id = Column(Integer, ForeignKey("users.id"), nullable=True)
     deliverable_by = Column(Integer, ForeignKey("users.id"), nullable=True)
     created_by = Column(Integer, ForeignKey("users.id"), nullable=False)
-    io_approval_by_id = Column(Integer, ForeignKey("users.id"), nullable=False)
+    io_approval_by_id = Column(Integer, ForeignKey("users.id"), nullable=True)
     finance_approval_by = Column(Integer, ForeignKey("users.id"), nullable=True)
     payment_status_updated_by = Column(Integer, ForeignKey("users.id"), nullable=True)
     estimate_item_id = Column(Integer, ForeignKey("estimate_items.id"), nullable=False, index=True)
