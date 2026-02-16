@@ -1,0 +1,39 @@
+<div class="flex items-center space-x-3 mb-4">
+    <label for="advertiser_id" class="font-medium text-sm">Search Advertiser</label>
+    <select id="advertiser_id" name="advertiser_id"
+        class="select2 rounded px-2 py-1 w-[200px]"
+        data-placeholder="All Advertisers"
+        data-allow-clear="true"
+        hx-get="/records"
+        hx-trigger="change"
+        hx-include="#advertiser_id, #page_size"
+        hx-target="#records-container"
+        hx-select="#records-container"
+        hx-swap="outerHTML"
+        hx-push-url="true"
+    >
+        <option value="">All Advertisers</option>
+        {% for adv in advertiser_ids %}
+        <option value="{{ adv.id }}" {% if adv.id == selected_advertiser_id %}selected{% endif %}>
+            {{ adv.name }}
+        </option>
+        {% endfor %}
+    </select>
+    <label for="page_size" class="font-medium text-sm">Rows per page</label>
+    <select
+        id="page_size"
+        name="page_size"
+        class="px-2 py-1 border rounded text-sm"
+        hx-trigger="change"
+        hx-get="/records"
+        hx-include="#advertiser_id, #page_size"
+        hx-target="#records-container"
+        hx-select="#records-container"
+        hx-swap="outerHTML"
+        hx-push-url="true"
+    >
+        {% for size in [5,10,15,20,25,30] %}
+        <option value="{{ size }}" {% if size == page_size %}selected{% endif %}>{{ size }}</option>
+        {% endfor %}
+    </select>
+</div>
