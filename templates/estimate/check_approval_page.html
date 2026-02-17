@@ -65,7 +65,7 @@
             <div>
                 <form method="post"
                     action="/estimate/approve/{{ estimate.id }}">
-                    <button id="approve_estimate_submit_btn"
+                    <button type="button" onclick="estimate_approval_btn_clicked(1, this)"
                         class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded shadow">
                         Approve
                     </button>
@@ -75,7 +75,7 @@
                 <form method="post"
                     action="/estimate/reject/{{ estimate.id }}"
                     class="inline">
-                    <button id="reject_estimate_submit_btn"
+                    <button type="button" onclick="estimate_approval_btn_clicked(0, this)"
                         class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded shadow">
                         Reject
                     </button>
@@ -90,7 +90,32 @@
 
 {% block js_scripts %}
 
-{% if estimate.business_estimate_item_type == "media"%}
+<script>
+async function estimate_approval_btn_clicked(value, button) {
+
+    const form = button.closest("form");  
+    const action = value === 1 ? "Approve" : "Reject";
+
+    button.disabled = true;
+
+    const result = await Swal.fire({
+        icon: "question",
+        text: `Are you sure you want to ${action} this Estimate?`,
+        showCancelButton: true,
+        confirmButtonText: "Yes",
+        cancelButtonText: "Cancel",
+    });
+
+    if (result.isConfirmed) {
+        form.submit();
+    } else {
+        button.disabled = false;
+    }
+}
+
+</script>
+
+{% if estimate.business_transaction_type == "media"%}
 <script src="/static/js/estimate/view_item/media.js"></script>
 {% endif %}
 

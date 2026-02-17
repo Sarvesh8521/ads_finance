@@ -17,6 +17,20 @@
                name="estimate_id" class="hidden" value={{record.id}} required>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div class="mb-3">
+                <label class="form-label block mb-1">Estimate Number</label>
+                <input type="text"
+                value="{{ record.estimate_number_text or record.estimate_number }}"
+                class="form-control w-full p-2 border border-gray-300 rounded bg-gray-100"readonly>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label block mb-1">Advertiser Name</label>
+                <input type="text"
+                value="{{ record.advertiser.name }}"
+                class="form-control w-full p-2 border border-gray-300 rounded bg-gray-100"readonly>
+            </div>
+
+            <div class="mb-3">
                 <label class="form-label block mb-1">Purchase Order Date</label>
                 <div class="flex items-center gap-2">
                     <input type="date" id="po_date" name="po_date" placeholder="PO Date"
@@ -37,7 +51,7 @@
                     <input type="number" id="po_amount" name="po_amount" min="{{ record.gross_total }}"
                            max="{{ record.gross_total }}"
                            placeholder="Enter Amount" value="{{ record.gross_total }}"
-                           class="form-control block w-full p-2 border border-gray-300 rounded" required>
+                           class="form-control block w-full p-2 border border-gray-300 rounded" readonly>
                     <span id="po_amount_error" class="text-red-600 text-sm hidden">
                         Estimate total ₹ {{ record.gross_total }} (Excl. GST)</span>
                     <span id="gross_total_span" class="text-green-600 text-sm">

@@ -272,15 +272,19 @@ def generate_pdf(estimate_id):
     c.setFont("Helvetica", 8)
     details_y -= 12
     for line in advertiser['address']:
-        print(line.lstrip())
-        c.drawString(left_margin, details_y, line.lstrip())
-        details_y -= 12
+        clean_line = line.strip()
+        if clean_line:
+            wrapped_lines = textwrap.wrap(clean_line, width=80)
+            for wrapped in wrapped_lines:
+                c.drawString(left_margin, details_y, wrapped)
+                details_y -= 12
 
-        c.setFont("Helvetica-Bold", 8)
-        c.drawString(left_margin, details_y, "GSTIN")
-        c.setFont("Helvetica-Bold", 8)
-        c.drawString(left_margin + 100, details_y, f":  {advertiser['gstin']}")
-        details_y -= 15
+    details_y -= 5
+    c.setFont("Helvetica-Bold", 8)
+    c.drawString(left_margin, details_y, "GSTIN")
+    c.setFont("Helvetica-Bold", 8)
+    c.drawString(left_margin + 100, details_y, f":  {advertiser['gstin']}")
+    details_y -= 15
 
 
     # Prepare table data rows

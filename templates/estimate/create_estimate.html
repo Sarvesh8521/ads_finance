@@ -78,7 +78,7 @@
                 <select id="approval_by_id" name="approval_by_id"
                         class="w-full h-10 text-sm rounded-lg border border-gray-300 select2"
                         required>
-                    <option>Select Team Lead</option>
+                    <option value="" disabled selected hidden>Select Team Lead</option>
                     {% for team_lead in team_lead_ids %}
                     <option value="{{ team_lead.id }}">{{ team_lead.name }}</option>
                     {% endfor %}
