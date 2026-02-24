@@ -6,7 +6,7 @@
 <div>
     <div class="flex items-center justify-between pl-5 pb-5 pt-2">
         <h1 class="text-2xl font-semibold">
-            Edit Release Order with ID: {{release_order.id}}
+                <span>Edit Release Order with ID: {{release_order.id}}</span>
         </h1>
     </div>
     <hr>
@@ -23,21 +23,27 @@
         <div class="space-y-4 bg-white p-6 rounded shadow-md mt-5">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div class="mb-3">
-                    <label class="form-label block mb-1">Estimate number</label>
+                    <label class="form-label block mb-1">
+                        <span>Estimate number</span>
+                    </label>
                     <input type="text" readonly value="{{estimate_number_text}}"
                            class="input w-full border border-gray-300 rounded-lg px-3 py-2 mb-4 bg-gray-100
                                 focus:outline-none focus:ring-0">
                 </div>
 
                 <div class="mb-3">
-                    <label class="form-label block mb-1">Vendor</label>
+                    <label class="form-label block mb-1">
+                        <span>Vendor</span>
+                    </label>
                     <input type="text" readonly value="{{release_order.agency_service_name}}"
                            class="input w-full border border-gray-300 rounded-lg px-3 py-2 mb-4 bg-gray-100
                                 focus:outline-none focus:ring-0">
                 </div>
 
                 <div class="mb-3">
-                    <label class="form-label block mb-1">Vendor in Estimate</label>
+                    <label class="form-label block mb-1">
+                        <span>Vendor in Estimate</span>
+                    </label>
                     <input type="text" readonly
                            value="{{ release_order.estimate_item.agency_service_name }}"
                            class="input w-full border border-gray-300 rounded-lg px-3 py-2 mb-4 bg-gray-100
@@ -45,7 +51,9 @@
                 </div>
 
                 <div class="mb-3">
-                    <label class="form-label block mb-1">Insertion Budget</label>
+                    <label class="form-label block mb-1">
+                        <span>Insertion Budget</span>
+                    </label>
                     <input type="text" readonly
                            value="{{ release_order.insertion_amount_total | lac_format }}"
                            class="input w-full border border-gray-300 rounded-lg px-3 py-2 mb-4 bg-gray-100
@@ -53,14 +61,18 @@
                 </div>
 
                 <div class="mb-3">
-                    <label class="form-label block mb-1">Release Amount</label>
+                    <label class="form-label block mb-1">
+                        <span>Release Amount</span>
+                    </label>
                     <input type="text" readonly value="{{release_order.media_amount_total | lac_format }}"
                            class="input w-full border border-gray-300 rounded-lg px-3 py-2 mb-4 bg-gray-100
                                 focus:outline-none focus:ring-0">
                 </div>
 
                 <div class="mb-3">
-                    <label class="form-label block mb-1">Remaining Amount</label>
+                    <label class="form-label block mb-1">
+                        <span>Remaining Amount</span>
+                    </label>
                     <input type="text" readonly
                            value="{{ remaining_amount | lac_format }}"
                            class="input w-full border border-gray-300 rounded-lg px-3 py-2 mb-4 bg-gray-100
@@ -70,39 +82,52 @@
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div class="mb-3">
-                    <label class="form-label mb-1 mr-2">Estimate PDF</label>
+                    <label class="form-label mb-1 mr-2">
+                        <span>Estimate PDF</span>
+                    </label>
+                    <div class="flex justify-items-center">
                     <a href="/estimate/download/{{ release_order.estimate_id }}"
                        target="_blank" rel="noopener"
                        class="bg-indigo-500 text-white text-xs font-medium px-3 py-1 rounded hover:bg-indigo-600
                        transition">
-                        Download Estimate
+                            <span>Download Estimate</span>
                     </a>
+                    </div>
                 </div>
                 <div class="mb-3">
-                    <label class="form-label mb-1 mr-2">Purchase Order PDF</label>
+                    <label class="form-label mb-1 mr-2">
+                        <span>Purchase Order PDF</span>
+                    </label>
+                    <div class="flex Justify-items-center">
                     <a href="/purchase-order/download/{{ release_order.estimate_id }}"
                        target="_blank" rel="noopener"
                        class="bg-indigo-500 text-white text-xs font-medium px-3 py-1 rounded hover:bg-indigo-600
                        transition">
-                        Download PO
+                            <span>Download PO</span>
                     </a>
+                    </div>
                 </div>
                 <div class="mb-3">
-                        {% if release_order.team_approval_status == 'pending' and "approve_release_amount" not in user.permissions%}
-                            <span></span>
-                        {% else %}
-                            <label class="form-label mb-1 mr-2">Release Order PDF</label>
-                            <a href="/release-order/download/{{release_order.id}}"
-                               target="_blank" rel="noopener"
-                               class="bg-green-500 text-white px-3 py-1 rounded hover:bg-green-600 text-sm">
-                                Download RO </a>
-                        {% endif %}
+                    {% if release_order.team_approval_status == 'pending' and "approve_release_amount" not in user.permissions %}
+                        <span></span>
+                    {% else %}
+                        <label class="form-label mb-1 mr-2">
+                            <span>Release Order PDF</span>
+                        </label>
+                        <a href="/release-order/download/{{release_order.id}}"
+                           target="_blank" rel="noopener"
+                           class="bg-green-500 text-white px-3 py-1 rounded hover:bg-green-600 text-sm">
+                                <span>Download RO</span>
+                        </a>
+                    {% endif %}
                 </div>
             </div>
 
             <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
                 <div class="mb-3 approval-mode-approve-box">
-                    <label class="form-label mb-1">RO Approval By</label>
+                    <label class="form-label mb-1">
+                        <span>RO Approval By</span>
+                    </label>
                     <select id="team_approval_by_id" name="team_approval_by_id"
                             class="w-full h-10 text-sm rounded-lg border border-gray-300 select2
                                    required-toggleable-inp"
@@ -121,11 +146,10 @@
                 <button type="submit" id="modify_release_order_submit_btn"
                         onclick="return on_release_order_edit_submit(event);"
                         class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded shadow">
-                    Submit Release Order
+                        <span>Submit Release Order</span>
                 </button>
             </div>
         </div>
-
     </form>
 </div>
 

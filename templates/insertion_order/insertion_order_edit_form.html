@@ -69,21 +69,25 @@
 
                 <div class="mb-3">
                     <label class="form-label mb-1 mr-2">Estimate PDF</label>
+                    <div class="flex justify-start">
                     <a href="/estimate/download/{{ insertion_order.estimate_id }}"
                        target="_blank" rel="noopener"
                        class="bg-indigo-500 text-white text-xs font-medium px-3 py-1 rounded hover:bg-indigo-600
                        transition">
-                        Download Estimate
+                        <span>Download Estimate</span>
                     </a>
+                    </div>
                 </div>
                 <div class="mb-3">
                     <label class="form-label mb-1 mr-2">Purchase Order PDF</label>
+                    <div class="flex justify-start">
                     <a href="/purchase-order/download/{{ insertion_order.estimate_id }}"
                        target="_blank" rel="noopener"
                        class="bg-indigo-500 text-white text-xs font-medium px-3 py-1 rounded hover:bg-indigo-600
                        transition">
-                        Download PO
+                        <span>Download PO</span>
                     </a>
+                    </div>
                 </div>
                 <div class="mb-3">
                         {% if insertion_order.team_approval_status == 'pending' and "approve_release_amount" not in user.permissions%}

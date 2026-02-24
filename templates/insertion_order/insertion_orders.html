@@ -5,13 +5,15 @@
 <div class="flex-1 p-1 w-full overflow-x-auto">
     <div class="flex items-center justify-between pb-5 pt-2">
         <h1 class="text-2xl font-semibold">
-            Insertion Orders
+            <span>Insertion Orders</span>
         </h1>
         {% if 'create_record' in user.permissions %}
-        <a href="/insertion-order/create"
-           class="bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700">
-            Create Insertion Order
-        </a>
+        <div class="flex flex-wrap justify-center gap-2">
+            <a href="/insertion-order/create"
+               class="bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700">
+                <span>Create Insertion Order</span>
+            </a>
+        </div>
         {% endif %}
     </div>
 </div>
@@ -19,79 +21,99 @@
     <table class="min-w-full bg-white shadow rounded">
         <thead class="bg-gray-200 text-gray-700">
             <tr>
-                <th class="py-2 px-4 text-center border-r border-gray-300">IO Number</th>
-                <th class="py-2 text-center border-r border-gray-300">Vendor</th>
-                <th class="py-2 text-center border-r border-gray-300">Business Description</th>
-                <th class="py-2 px-4 text-center border-r border-gray-300">Advertiser</th>
-                <th class="py-2 px-4 text-center border-r border-gray-300">Amounts</th>
                 <th class="py-2 px-4 text-center border-r border-gray-300">
-                    IO Approval Status
+                    <span>IO Number</span>
+                </th>
+                <th class="py-2 text-center border-r border-gray-300">
+                    <span>Vendor</span>
+                </th>
+                <th class="py-2 text-center border-r border-gray-300">
+                    <span>Business Description</span>
                 </th>
                 <th class="py-2 px-4 text-center border-r border-gray-300">
-                    RO Approval Status
+                    <span>Advertiser</span>
                 </th>
-                <th class="py-2 px-4 text-center border-r border-gray-300 w-[14%]">Actions</th>
+                <th class="py-2 px-4 text-center border-r border-gray-300">
+                    <span>Amounts</span>
+                </th>
+                <th class="py-2 px-4 text-center border-r border-gray-300">
+                    <span>IO Approval Status</span>
+                </th>
+                <th class="py-2 px-4 text-center border-r border-gray-300">
+                    <span>RO Approval Status</span>
+                </th>
+                <th class="py-2 px-4 text-center border-r border-gray-300 w-[14%]">
+                    <span>Actions</span>
+                </th>
             </tr>
         </thead>
         <tbody>
         {% for insertion_order in insertion_orders %}
             <tr class="border border-gray-300 hover:bg-gray-50">
                 <td class="py-6 px-4 border-r border-gray-300 text-center">
-                    {{ insertion_order.insertion_order_number_text }}</td>
+                    <span>{{ insertion_order.insertion_order_number_text }}</span>
+                </td>
                 <td class="py-2 border-r border-gray-300 text-center">
-                    {{ insertion_order.vendor_name }}</td>
+                    <span>{{ insertion_order.vendor_name }}</span>
+                </td>
                 <td class="py-2 border-r border-gray-300 text-center">
-                    {{ insertion_order.agency_service_name }}</td>
+                    <span>{{ insertion_order.agency_service_name }}</span>
+                </td>
                 <td class="py-2 px-4 border-r border-gray-300 text-center">
-                    {{ insertion_order.advertiser_name }}</td>
+                    <span>{{ insertion_order.advertiser_name }}</span>
+                .</td>
                 <td class="py-2 px-4 border-r border-gray-300">
-                    <div>Budget {{ insertion_order.insertion_amount_total | lac_format }}</div>
+                    <div><span>Budget {{ insertion_order.insertion_amount_total | lac_format }}</span></div>
                     {% if insertion_order.order_type == 'release_order' %}
-                        <div>Release {{ insertion_order.media_amount_total | lac_format }}</div>
+                        <div><span>Release {{ insertion_order.media_amount_total | lac_format }}</span></div>
                     {% else %}
-                    <div>RO generation Pending</div>
+                        <div><span>RO generation Pending</span></div>
                     {% endif %}
                 </td>
                 <td class="border-r border-gray-300 text-center px-4">
-                    {{insertion_order.io_approval_status|capitalize}}
+                    <div class="flex flex-wrap justify-center gap-2">
+                        <span>{{ insertion_order.io_approval_status|capitalize }}</span>
+                    </div>
                 </td>
                 <td class="border-r border-gray-300 text-center px-4">
-                    <div>Team Lead {{insertion_order.team_approval_status|capitalize}}</div>
-                    <div>Finance {{insertion_order.finance_approval_status|capitalize}}</div>
+                    <div class="flex flex-wrap justify-center gap-2">
+                        <span>Team Lead {{ insertion_order.team_approval_status|capitalize }}</span>
+                        <span>Finance {{ insertion_order.finance_approval_status|capitalize }}</span>
+                    </div>
                 </td>
                 <td class="py-2 px-4 border-r border-gray-300 text-center">
-                    {% if (
+                    <div class="flex flex-wrap justify-center gap-2">
+                        {% if (
                         "approve_insertion_order" in user.permissions
                         and insertion_order.io_approval_status == 'pending') %}
                         <a href="/insertion-order/cs-approval/{{ insertion_order.id }}"
                             class="bg-orange-500 text-white px-3 py-1 rounded hover:bg-orange-600 text-sm">
-                            Check Approval
+                            <span>Check Approval</span>
                         </a>
-                    {% endif %}
-                    {% if (
-                        insertion_order.io_approval_status == 'pending' and
-                        "edit_insertion_order" in user.permissions
-                    ) %}
+                        {% endif %}
+                        {% if (
+                            insertion_order.io_approval_status == 'pending' and
+                            "edit_insertion_order" in user.permissions
+                        ) %}
                         <a href="/insertion-order/modify/{{ insertion_order.id }}"
                            class="bg-indigo-500 text-white px-3 py-1 rounded hover:bg-indigo-600 text-sm">
-                            Edit IO</a>
-                    {% endif %}
+                            <span>Edit IO</span>
+                        </a>
+                        {% endif %}
 
-                    {% if (
-                        insertion_order.io_approval_status == 'approved' and
-                        insertion_order.order_type == 'insertion_order' and
-                        "create_release_order" in user.permissions
-                    ) %}
+                        {% if insertion_order.io_approval_status == 'approved'
+                              and insertion_order.order_type == 'insertion_order'
+                              and "create_release_order" in user.permissions %}
                         <a href="/release-order/create/{{ insertion_order.id }}"
-                               class="bg-indigo-500 text-white px-3 py-1 rounded hover:bg-indigo-600 text-sm">
-                                Create RO</a>
-                    {% endif %}
+                           class="bg-indigo-500 text-white px-3 py-1 rounded hover:bg-indigo-600 text-sm">
+                            <span>Create RO</span>
+                        </a>
+                        {% endif %}
 
-                    {% if (
-                        insertion_order.order_type == 'release_order'
-                    ) %}
-                        RO generated
-                    {% endif %}
+                        {% if insertion_order.order_type == 'release_order' %}
+                            <span>RO Generated</span>
+                        {% endif %}
+                    </div>
                 </td>
 
             </tr>
@@ -100,7 +122,9 @@
     </table>
     {% if insertion_orders|length == 0 %}
     <div class="flex items-center justify-center bg-gray-100 border border-gray-300">
-        <span class="my-5 text-2xl font-bold">No Insertion Orders</span>
+        <div>
+            <span class="my-5 text-2xl font-bold">No Insertion Orders</span>
+        </div>
     </div>
     {% endif %}
 </div>

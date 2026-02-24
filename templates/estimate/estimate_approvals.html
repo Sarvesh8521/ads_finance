@@ -3,40 +3,49 @@
 {% block title %}Estimate Approval{% endblock %}
 
 {% block content %}
-<h1 class="text-2xl font-bold mb-4">Estimate Approval</h1>
-
-{% if estimates %}
-<table class="w-full border border-gray-300">
-    <thead class="bg-gray-100">
-        <tr>
-            <th class="border p-2">ID</th>
-            <th class="border p-2">Advertiser</th>
-            <th class="border p-2">Amount</th>
-            <th class="border p-2">Action</th>
-        </tr>
-    </thead>
-    <tbody>
+<div class="flex-1 p-1">
+    <div class="flex items-center justify-between pb-5 pt-2">
+        <h1 class="text-2xl font-semibold">
+           <span>Estimate Approval</span>
+        </h1>
+    </div>
+</div>
+<div class="flex-1 p-1 w-full overflow-x-auto">
+    <table class="min-w-full bg-white shadow rounded">
+        <thead class="bg-gray-200 text-gray-700">
+            <tr>
+                <th class="py-2 px-4 text-center border-r border-gray-300"><span>ID</span></th>
+                <th class="py-2 px-4 text-center border-r border-gray-300"><span>Advertiser</span></th>
+                <th class="py-2 px-4 text-center border-r border-gray-300"><span>Amount</span></th>
+                <th class="py-2 px-4 text-center border-r border-gray-300"><span>Action</span></th>
+            </tr>
+        </thead>
+        <tbody>
         {% for estimate in estimates %}
-        <tr class="border">
-            <td class="p-2 text-center">
-                {{ estimate.id }}
-            </td>
-            <td class="p-2 text-center">
-                {{ estimate.advertiser.name }}
-            </td>
-            <td class="p-2 text-center">
-                {{ estimate.gross_total | lac_format }}
-            </td>
-            <td class="p-2 text-center">
-                <a href="/estimate/approve/{{ estimate.id }}"
+            <tr class="border border-gray-300 hover:bg-gray-50">
+                <td class="py-2 px-4 border-r border-gray-300 text-center">
+                    <span>{{ estimate.id }}</span>
+                </td>
+                <td class="py-2 px-4 border-r border-gray-300 text-center">
+                    <span>{{ estimate.advertiser.name }}</span>
+                </td>
+                <td class="py-2 px-4 border-r border-gray-300 text-center">
+                    <span>{{ estimate.gross_total | lac_format }}</span>
+                </td>
+                <td class="py-2 px-2 border-r border-gray-300 text-center">
+                    <a href="/estimate/approve/{{ estimate.id }}"
                        class="bg-orange-500 text-white px-3 py-1 rounded hover:bg-orange-600 text-sm">
-                        Check Approval</a>
-            </td>
-        </tr>
+                        <span>Check Approval</span>
+                    </a>
+                </td>
+            </tr>
         {% endfor %}
-    </tbody>
-</table>
-{% else %}
-<p class="text-gray-500">No estimates pending approval.</p>
-{% endif %}
+        </tbody>
+    </table>
+    {% if estimates|length == 0 %}
+    <div class="flex items-center justify-center bg-gray-100 border border-gray-300">
+        <span class="my-5 text-2xl font-bold">No Pending Approval</span>
+    </div>
+    {% endif %}
+</div>
 {% endblock %}

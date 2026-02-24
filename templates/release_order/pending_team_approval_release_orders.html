@@ -5,7 +5,7 @@
 <div class="flex-1 p-1">
     <div class="flex items-center justify-between pb-5 pt-2">
         <h1 class="text-2xl font-semibold">
-            Insertion Order Approvals Pending
+                <span>Insertion Order Approvals Pending</span>
         </h1>
     </div>
 </div>
@@ -13,29 +13,51 @@
     <table class="min-w-full bg-white shadow rounded">
         <thead class="bg-gray-200 text-gray-700">
             <tr>
-                <th class="py-2 px-4 text-center border-r border-gray-300">IO Number</th>
-                <th class="py-2 text-center border-r border-gray-300">Vendor</th>
-                <th class="py-2 text-center border-r border-gray-300">Business Description</th>
-                <th class="py-2 px-4 text-center border-r border-gray-300">Advertiser</th>
-                <th class="py-2 px-4 text-left border-r border-gray-300">Release Amount</th>
-                <th class="py-2 text-center border-r border-gray-300">Action</th>
+                <th class="py-2 px-4 text-center border-r border-gray-300">
+                    <span>IO Number</span>
+                </th>
+                <th class="py-2 text-center border-r border-gray-300">
+                    <span>Vendor</span>
+                </th>
+                <th class="py-2 text-center border-r border-gray-300">
+                    <span>Business Description</span>
+                </th>
+                <th class="py-2 px-4 text-center border-r border-gray-300">
+                    <span>Advertiser</span>
+                </th>
+                <th class="py-2 px-4 text-left border-r border-gray-300">
+                    <span>Release Amount</span>
+                </th>
+                <th class="py-2 text-center border-r border-gray-300">
+                    <span>Action</span>
+                </th>
             </tr>
         </thead>
         <tbody>
         {% for release_order in release_orders %}
             <tr class="border border-gray-300 hover:bg-gray-50">
                 <td class="py-2 px-4 border-r border-gray-300 text-center">
-                    {{ release_order.insertion_order_number_text }}</td>
-                <td class="py-2 border-r border-gray-300 text-center">{{ release_order.vendor_name }}</td>
+                        <span>{{ release_order.insertion_order_number_text }}</span>
+                </td>
                 <td class="py-2 border-r border-gray-300 text-center">
-                    {{ release_order.agency_service_name }}</td>
-                <td class="py-2 px-4 border-r border-gray-300 text-center">{{ release_order.advertiser_name }}</td>
+                        <span>{{ release_order.vendor_name }}</span>
+                </td>
+                <td class="py-2 border-r border-gray-300 text-center">
+                        <span>{{ release_order.agency_service_name }}</span>
+                </td>
+                <td class="py-2 px-4 border-r border-gray-300 text-center">
+                        <span>{{ release_order.advertiser_name }}</span>
+                </td>
                 <td class="py-2 px-4 border-r border-gray-300">
-                    {{ release_order.media_amount_total | lac_format }}</td>
+                        <span>{{ release_order.media_amount_total | lac_format }}</span>
+                </td>
                 <td class="py-2 px-2 border-r border-gray-300 text-center">
-                    <a href="/release-order/team-approval/{{ release_order.id }}"
-                       class="bg-orange-500 text-white px-3 py-1 rounded hover:bg-orange-600 text-sm">
-                        Check Approval</a>
+                    <div class="flex flex-wrap justify-center gap-2">
+                        <a href="/release-order/team-approval/{{ release_order.id }}"
+                           class="bg-orange-500 text-white px-3 py-1 rounded hover:bg-orange-600 text-sm">
+                                <span>Check Approval</span>
+                        </a>
+                    </div>
                 </td>
             </tr>
         {% endfor %}
@@ -43,7 +65,9 @@
     </table>
     {% if release_orders|length == 0 %}
     <div class="flex items-center justify-center bg-gray-100 border border-gray-300">
-        <span class="my-5 text-2xl font-bold">No Pending Approvals</span>
+        <div>
+            <span class="my-5 text-2xl font-bold">No Pending Approvals</span>
+        </div>
     </div>
     {% endif %}
 </div>

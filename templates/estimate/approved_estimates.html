@@ -1,35 +1,67 @@
 {% extends "base.html" %}
 
 {% block content %}
-<h2 class="text-xl font-bold mb-4">Approved Estimates</h2>
+<div class="flex-1 p-1 w-full overflow-x-auto">
+    <div class="flex items-center justify-between pb-5 pt-2">
+        <h1 class="text-2xl font-semibold">
+            Approved Estimates
+        </h1>
+    </div>
+</div>
 
-<table class="w-full border">
-    <thead class="bg-gray-100">
-        <tr>
-            <th>Estimate No</th>
-            <th>Advertiser</th>
-            <th>Campaign</th>
-            <th>Net Total</th>
-            <th>Approved On</th>
-            <th>Action</th>
-        </tr>
-    </thead>
-    <tbody>
-        {% for e in estimates %}
-        <tr class="border-t">
-            <td>{{ e.estimate_number_text }}</td>
-            <td>{{ e.advertiser.name }}</td>
-            <td>{{ e.campaign_name }}</td>
-            <td>{{ e.net_total | lac_format }}</td>
-            <td>{{ e.approval_date.strftime("%d-%m-%Y") }}</td>
-            <td>
-                <a href="/estimate/{{ e.id }}/view"
-                   class="text-blue-600 underline">
-                   View
-                </a>
-            </td>
-        </tr>
-        {% endfor %}
-    </tbody>
-</table>
+<div class="flex-1 p-1 w-full overflow-x-auto">
+    <table class="min-w-full bg-white shadow rounded">
+        <thead class="bg-gray-200 text-gray-700">
+            <tr>
+                <th class="py-2 px-4 text-center border-r border-gray-300"><span>Estimate No</span></th>
+                <th class="py-2 px-4 text-center border-r border-gray-300"><span>Advertiser</span></th>
+                <th class="py-2 px-4 text-center border-r border-gray-300"><span>Campaign</span></th>
+                <th class="py-2 px-4 text-center border-r border-gray-300"><span>Net Total</span></th>
+                <th class="py-2 px-4 text-center border-r border-gray-300"><span>Approved On</span></th>
+                <th class="py-2 px-4 text-center border-r border-gray-300"><span>Action</span></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for e in estimates %}
+            <tr class="border border-gray-300 hover:bg-gray-50">
+                <td class="py-2 px-4 border-r border-gray-300 text-center">
+                    <span>{{ e.estimate_number_text }}</span>
+                </td>
+
+                <td class="py-2 px-4 border-r border-gray-300 text-center">
+                    <span>{{ e.advertiser.name }}</span>
+                </td>
+
+                <td class="py-2 px-4 border-r border-gray-300 text-center">
+                    <span>{{ e.campaign_name }}</span>
+                </td>
+
+                <td class="py-2 px-4 border-r border-gray-300 text-center">
+                    <span>{{ e.net_total | lac_format }}</span>
+                </td>
+
+                <td class="py-2 px-4 border-r border-gray-300 text-center">
+                    <span>{{ e.approval_date.strftime("%d-%m-%Y") }}</span>
+                </td>
+
+                <td class="py-2 px-4 border-r border-gray-300 text-center">
+                    <div class="flex justify-center">
+                        <button type="button"
+                                onclick="window.location.href='/estimate/{{ e.id }}/view'"
+                                class="bg-indigo-500 text-white px-3 py-1 rounded hover:bg-indigo-600 text-sm">
+                            <span>View</span>
+                        </button>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% if estimates|length == 0 %}
+    <div class="flex items-center justify-center bg-gray-100 border border-gray-300">
+        <span class="my-5 text-2xl font-bold">No Approved Estimates</span>
+    </div>
+    {% endif %}
+</div>
 {% endblock %}
