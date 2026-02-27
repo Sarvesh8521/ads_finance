@@ -70,12 +70,10 @@
                 </div>
 
                 <div class="mb-3">
-                    <label class="form-label block mb-1">
-                        <span>Remaining Amount</span>
-                    </label>
+                    <label class="form-label block mb-1">Maximum Amount Acceptable</label>
                     <input type="text" readonly
-                           value="{{ remaining_amount | lac_format }}"
-                           class="input w-full border border-gray-300 rounded-lg px-3 py-2 mb-4 bg-gray-100
+                           value="{{ release_order.insertion_amount_total | lac_format }}"
+                           class="input w-full border border-gray-300 rounded-lg px-3 py-2 mb-4 bg-yellow-100
                                 focus:outline-none focus:ring-0">
                 </div>
             </div>
