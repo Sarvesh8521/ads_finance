@@ -299,19 +299,9 @@ def edit_release_order_amount(release_order_data, user, db):
         }
         item_list.append(item)
 
-    existing_media_amount_total = release_order.media_amount_total
-    remaining_amount = release_order.insertion_amount_total - release_order.media_amount_total
-    remaining_amount = remaining_amount + existing_media_amount_total
-
-    if remaining_amount > release_order.insertion_amount_total:
+    if new_media_amount_total > release_order.insertion_amount_total:
         raise HTTPException(status_code=400, detail="Bad Request. Release amount is greater than insertion budget")
 
-    if new_media_amount_total > remaining_amount:
-        raise HTTPException(status_code=400, detail="Release amount is greater than insertion budget")
-
-    release_order.estimate.released_amount = (release_order.estimate.released_amount
-                                                       - existing_media_amount_total
-                                                       + new_media_amount_total)
     release_order.team_approval_by_id = release_order_data.team_approval_by_id
     release_order.media_amount_total = new_media_amount_total
     release_order.release_items = json.dumps(item_list)
