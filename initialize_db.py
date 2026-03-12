@@ -191,6 +191,7 @@ def create_dummy_advertisers():
 def create_from_client_list_1():
     filepath = "files/client_list_1_cleaned.xlsx"
     if not Path(filepath).exists():
+        print('path does not exist')
         return
     df = pd.read_excel(filepath)
     df = df[~df['GSTIN/UIN'].isin(['EXPORT', 'Unregistered Dealer']) & df['GSTIN/UIN'].notna()]
