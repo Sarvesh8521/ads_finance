@@ -7,7 +7,7 @@
     <h1 class="text-2xl font-bold mb-6">Users</h1>
 
     <div class="mb-4 text-right">
-        <a href="/users/create" class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600">
+        <a href="/ads-finance/users/create" class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600">
             + Create User
         </a>
     </div>
@@ -30,7 +30,7 @@
                         <td class="py-2 px-4 text-center border-r border-gray-300">{{ user.email }}</td>
                         <td class="py-2 px-4 text-center border-r border-gray-300">{{ user.role_id }}</td>
                         <td class="py-2 px-4 text-center border-r border-gray-300">
-                            <a href="/users/edit/{{ user.id }}" class="text-blue-600 hover:text-blue-800 font-medium">Modify</a>
+                            <a href="/ads-finance/users/edit/{{ user.id }}" class="text-blue-600 hover:text-blue-800 font-medium">Modify</a>
                         </td>
                     </tr>
                 {% endif %}

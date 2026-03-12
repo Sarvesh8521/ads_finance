@@ -6,7 +6,7 @@
     <div class="flex justify-between items-center mb-4">
         <h2 class="text-2xl font-bold">All Advertisers</h2>
         {#{% if 'can_create_or_modify_advertiser' in current_user.permissions}#}
-            <a href="/advertiser/create"
+            <a href="/ads-finance/advertiser/create"
                class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Create New Advertiser</a>
         {#{% endif %}#}
     </div>
@@ -27,7 +27,7 @@
                 <td class="py-2 px-4">{{ advertiser.contact_info }}</td>
                 <td class="py-2 px-4">
                     {#{% if 'can_create_or_modify_advertiser' in current_user.permissions or True %}#}
-                        <a href="/advertiser/edit/{{ advertiser.id }}"
+                        <a href="/ads-finance/advertiser/edit/{{ advertiser.id }}"
                            class="text-blue-600 hover:underline">Edit</a>
                     {#{% endif %}#}
                 </td>

@@ -40,7 +40,7 @@ async def create_purchase_order(request: Request,
                                  db: Session = Depends(get_db)):
     po_obj = po_controllers.upload_purchase_order(purchase_order, request.state.user, db)
     request.session["message"] = f"Purchase Order Uploaded <br>PO Number: {po_obj.po_number}"
-    return RedirectResponse(url="/home", status_code=303)
+    return RedirectResponse(url="/ads-finance/home", status_code=303)
 
 
 @router.get("/purchase-order/download/{estimate_id}")

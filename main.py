@@ -20,7 +20,7 @@ from apps.user.department.routes import router as department_router
 
 
 check_migration_for_create_db()
-app = FastAPI(debug=DEBUG)
+app = FastAPI(debug=DEBUG, root_path="/ads-finance")
 app.mount("/static", StaticFiles(directory="static"), name="static")
 app.add_middleware(
     CORSMiddleware,

@@ -134,7 +134,7 @@ async def approve_estimate_web(
     estimate_obj = estimate_controllers.approve_estimate(estimate_id, user, db)
     request.session["message"] = ("Estimate approved successfully "
                                   f"<br>Estimate Number: {estimate_obj.estimate_number_text}")
-    return RedirectResponse(url="/home", status_code=303)
+    return RedirectResponse(url="/ads-finance/home", status_code=303)
 
 @router.get("/estimate/approved", response_class=HTMLResponse)
 async def approved_estimates_page(
@@ -172,7 +172,7 @@ async def reject_estimate_web(
 
     estimate_controllers.reject_estimate(estimate_id, user, db)
     request.session["message"] = "Estimate rejected successfully"
-    return RedirectResponse(url="/home", status_code=303)
+    return RedirectResponse(url="/ads-finance/home", status_code=303)
 
 
 
@@ -187,7 +187,7 @@ async def create_record_form(request: Request, db: Session = Depends(get_db)):
     context['agency_services'] = agency_services
     context['advertiser_ids'] = advertiser_ids
     context['estimate_business_estimate_item_type'] = 'media'
-    context['form_action'] = '/estimate/create'
+    context['form_action'] = '/ads-finance/estimate/create'
     context['form_mode'] = 'create'
     return templates.TemplateResponse("estimate/create_estimate.html", context)
 
@@ -197,7 +197,7 @@ async def create_record(request: Request, estimate: EstimateCreate = Depends(Est
                         db: Session = Depends(get_db)):
     estimate_obj = estimate_controllers.create_estimate(estimate, request.state.user, db)
     request.session["message"] = f"Estimate Created <br>Estimate ID: {estimate_obj.id}"
-    return RedirectResponse(url="/home", status_code=303)
+    return RedirectResponse(url="/ads-finance/home", status_code=303)
 
 
 @router.get("/estimate/download/{estimate_id}")
@@ -225,7 +225,7 @@ async def edit_estimate_form(estimate_id: int, request: Request, db: Session = D
     context['estimate_campaign_end_date'] = end_date.strftime("%Y-%m-%d")
     context['estimate_items'] = [t.to_dict() for t in estimate.estimate_items]
     context['estimate_business_estimate_item_type'] = estimate.business_estimate_item_type
-    context['form_action'] = '/estimate/edit'
+    context['form_action'] = '/ads-finance/estimate/edit'
     context['form_mode'] = 'edit'
     return templates.TemplateResponse("estimate/edit_estimate.html", context)
 
@@ -235,7 +235,7 @@ async def edit_estimate(request: Request, estimate_data: EstimateEdit = Depends(
                         db: Session = Depends(get_db)):
     estimate_obj = estimate_controllers.edit_estimate(estimate_data, request.state.user, db)
     request.session["message"] = f"Estimate Edited <br>Estimate ID: {estimate_obj.id}"
-    return RedirectResponse(url="/home", status_code=303)
+    return RedirectResponse(url="/ads-finance/home", status_code=303)
 
 
 

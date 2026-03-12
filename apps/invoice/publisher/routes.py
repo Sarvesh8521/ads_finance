@@ -32,7 +32,7 @@ async def create_publisher_form(request: Request):
 @router.post("/publisher/create", tags=["Publisher"])
 def add_publisher(publisher: PublisherCreate = Depends(PublisherCreate.as_form), db: Session = Depends(get_db)):
     publisher_controllers.create_publisher(publisher, db)
-    return RedirectResponse(url="/publishers", status_code=303)
+    return RedirectResponse(url="/ads-finance/publishers", status_code=303)
 
 
 @router.post("/publisher/modify/{publisher_id}", tags=["Publisher"])

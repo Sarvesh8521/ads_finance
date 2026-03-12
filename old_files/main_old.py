@@ -69,7 +69,7 @@ def create_access_token(data: dict, expires_delta: Optional[timedelta] = None):
 @app.get("/", response_class=HTMLResponse)
 async def root(request: Request):
     token = request.cookies.get("access_token")
-    return RedirectResponse(url="/login" if not token else "/dashboard")
+    return RedirectResponse(url="/ads-finance/login" if not token else "/dashboard")
 
 @app.get("/login", response_class=HTMLResponse)
 async def login_get(request: Request):
@@ -83,14 +83,14 @@ async def login_post(request: Request, email: str = Form(...), password: str = F
     if not user or not pwd_context.verify(password, user.password_hash):
         return templates.TemplateResponse("login.html", {"request": request, "error": "Invalid credentials"})
     token = create_access_token(data={"sub": email, "role": user.role})
-    response = RedirectResponse(url="/dashboard", status_code=303)
+    response = RedirectResponse(url="/ads-finance/dashboard", status_code=303)
     response.set_cookie(key="access_token", value=token, httponly=True, samesite="Lax")
     response.set_cookie(key="user_role", value=user.role, httponly=False, samesite="Lax")
     return response
 
 @app.get("/logout")
 async def logout():
-    response = RedirectResponse(url="/login", status_code=303)
+    response = RedirectResponse(url="/ads-finance/login", status_code=303)
     response.delete_cookie("access_token")
     return response
 
@@ -181,7 +181,7 @@ async def create_estimate(
     if status == "approved":
         generate_pdf_task.delay(new_estimate.id)
 
-    return RedirectResponse(url="/estimates", status_code=303)
+    return RedirectResponse(url="/ads-finance/estimates", status_code=303)
 
 
 @app.post("/estimates/approve/{estimate_id}")

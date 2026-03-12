@@ -8,7 +8,7 @@
         <h1 class="text-2xl font-semibold">
             Estimate number: {{ record.estimate_number_text }}
         </h1>
-        <a href="/estimate/download/{{ record.id }}"
+        <a href="/ads-finance/estimate/download/{{ record.id }}"
            target="_blank" rel="noopener"
            class="bg-indigo-600 text-white text-sm font-medium px-3 py-1.5 rounded
                               hover:bg-indigo-500 transition">
@@ -55,14 +55,14 @@
                             bg-gray-100">
                     <span class="font-medium">{{ record.po_status | capitalize }}</span>
                     {% if record.po_status == "uploaded" %}
-                        <a href="/purchase-order/download/{{ record.id }}"
+                        <a href="/ads-finance/purchase-order/download/{{ record.id }}"
                            target="_blank" rel="noopener"
                            class="bg-indigo-500 text-white text-xs font-medium px-3 py-1 rounded hover:bg-indigo-600
                            transition ml-4">
                             Download PO
                         </a>
                     {% elif record.po_status == "pending" and 'upload_purchase_order' in user.permissions %}
-                        <a href="/purchase-order/create/{{ record.id }}"
+                        <a href="/ads-finance/purchase-order/create/{{ record.id }}"
                            class="bg-blue-400 text-white text-xs font-medium px-3 py-1 rounded hover:bg-blue-500
                            transition ml-4">
                             Upload PO
@@ -101,14 +101,14 @@
 {% block js_scripts %}
 
 {% if record.business_estimate_item_type == "media"%}
-<script src="/static/js/estimate/view_item/media.js"></script>
+<script src="/ads-finance/static/js/estimate/view_item/media.js"></script>
 {% endif %}
 
 {% if record.business_estimate_item_type == "retainer"%}
-<script src="/static/js/estimate/view_item/retainer.js"></script>
+<script src="/ads-finance/static/js/estimate/view_item/retainer.js"></script>
 {% endif %}
 
 {% if record.business_estimate_item_type == "one_time"%}
-<script src="/static/js/estimate/view_item/one_time.js"></script>
+<script src="/ads-finance/static/js/estimate/view_item/one_time.js"></script>
 {% endif %}
 {% endblock %}

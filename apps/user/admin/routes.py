@@ -41,7 +41,7 @@ async def update_permission(permission_id: int, request: Request, db: Session = 
         "name": form.get("name"),
     }
     admin_controllers.update_permission_by_id(permission_id, PermissionCreate(**update_data), db)
-    return RedirectResponse(url="/admin/permissions", status_code=303)
+    return RedirectResponse(url="/ads-finance/admin/permissions", status_code=303)
 
 
 
@@ -62,7 +62,7 @@ async def create_permission(request: Request, db: Session = Depends(get_db)):
         "name": form.get("name"),
     }
     admin_controllers.create_permission(PermissionCreate(**permission_data), db)
-    return RedirectResponse(url="/admin/permissions", status_code=303)
+    return RedirectResponse(url="/ads-finance/admin/permissions", status_code=303)
 
 
 @router.get("/roles", response_class=HTMLResponse)
@@ -96,7 +96,7 @@ async def create_role(request: Request, db: Session = Depends(get_db)):
     role = Role(name=name, permissions=permissions)
     db.add(role)
     db.commit()
-    return RedirectResponse(url="/roles", status_code=303)
+    return RedirectResponse(url="/ads-finance/roles", status_code=303)
 
 
 @router.get("/roles/edit/{role_id}", response_class=HTMLResponse)
@@ -138,4 +138,4 @@ async def update_role(role_id: int, request: Request, db: Session = Depends(get_
     role.permissions = db.query(Permission).filter(Permission.id.in_(permission_ids)).all()
 
     db.commit()
-    return RedirectResponse(url="/roles", status_code=303)
+    return RedirectResponse(url="/ads-finance/roles", status_code=303)

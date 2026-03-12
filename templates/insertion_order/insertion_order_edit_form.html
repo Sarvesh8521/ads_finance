@@ -11,7 +11,7 @@
     </div>
     <hr>
 
-    <form action="/insertion-order/modify" method="POST" id="release_order_edit_form">
+    <form action="/ads-finance/insertion-order/modify" method="POST" id="release_order_edit_form">
         <input type="number" name="release_order_id" value="{{insertion_order.id}}" class="hidden" required/>
         <input type="number" id="estimate_media_amount" value="{{ insertion_order.estimate.estimate_amount}}"
                class="hidden"/>
@@ -70,7 +70,7 @@
                 <div class="mb-3">
                     <label class="form-label mb-1 mr-2">Estimate PDF</label>
                     <div class="flex justify-start">
-                    <a href="/estimate/download/{{ insertion_order.estimate_id }}"
+                    <a href="/ads-finance/estimate/download/{{ insertion_order.estimate_id }}"
                        target="_blank" rel="noopener"
                        class="bg-indigo-500 text-white text-xs font-medium px-3 py-1 rounded hover:bg-indigo-600
                        transition">
@@ -81,7 +81,7 @@
                 <div class="mb-3">
                     <label class="form-label mb-1 mr-2">Purchase Order PDF</label>
                     <div class="flex justify-start">
-                    <a href="/purchase-order/download/{{ insertion_order.estimate_id }}"
+                    <a href="/ads-finance/purchase-order/download/{{ insertion_order.estimate_id }}"
                        target="_blank" rel="noopener"
                        class="bg-indigo-500 text-white text-xs font-medium px-3 py-1 rounded hover:bg-indigo-600
                        transition">
@@ -94,7 +94,7 @@
                             <span></span>
                         {% else %}
                             <label class="form-label mb-1 mr-2">Release Order PDF</label>
-                            <a href="/release-order/download/{{insertion_order.id}}"
+                            <a href="/ads-finance/release-order/download/{{insertion_order.id}}"
                                target="_blank" rel="noopener"
                                class="bg-green-500 text-white px-3 py-1 rounded hover:bg-green-600 text-sm">
                                 Download RO </a>
@@ -136,8 +136,8 @@
 {% endblock %}
 
 {% block js_scripts %}
-<script src="/static/js/release_order/item/media.js"></script>
-<script src="/static/js/insertion_order/insertion_order_edit.js"></script>
+<script src="/ads-finance/static/js/release_order/item/media.js"></script>
+<script src="/ads-finance/static/js/insertion_order/insertion_order_edit.js"></script>
 <script>
     io_items_lst_txt = {{ insertion_order.insertion_items | tojson }};
     io_items_lst = JSON.parse(io_items_lst_txt)

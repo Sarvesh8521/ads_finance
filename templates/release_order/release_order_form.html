@@ -11,7 +11,7 @@
     </div>
     <hr>
 
-    <form action="/release-order/create" method="POST" id="ro_generation_form">
+    <form action="/ads-finance/release-order/create" method="POST" id="ro_generation_form">
         <input type="number" id="pre_selected_estimate_id"
                {% if pre_selected_estimate_id %} value="{{pre_selected_estimate_id}}" {% endif %}
                class="hidden"/>
@@ -162,8 +162,8 @@
 <script>
     vendor_data = {{ vendor_ids | tojson }};
 </script>
-<script src="/static/js/release_order/release_order_selects.js"></script>
-<script src="/static/js/release_order/item/media.js"></script>
+<script src="/ads-finance/static/js/release_order/release_order_selects.js"></script>
+<script src="/ads-finance/static/js/release_order/item/media.js"></script>
 <script>
     $(document).ready(function () {
         addReleaseOrderMediaItem();

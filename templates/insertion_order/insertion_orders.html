@@ -9,7 +9,7 @@
         </h1>
         {% if 'create_record' in user.permissions %}
         <div class="flex flex-wrap justify-center gap-2">
-            <a href="/insertion-order/create"
+            <a href="/ads-finance/insertion-order/create"
                class="bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700">
                 <span>Create Insertion Order</span>
             </a>
@@ -86,7 +86,7 @@
                         {% if (
                         "approve_insertion_order" in user.permissions
                         and insertion_order.io_approval_status == 'pending') %}
-                        <a href="/insertion-order/cs-approval/{{ insertion_order.id }}"
+                        <a href="/ads-finance/insertion-order/cs-approval/{{ insertion_order.id }}"
                             class="bg-orange-500 text-white px-3 py-1 rounded hover:bg-orange-600 text-sm">
                             <span>Check Approval</span>
                         </a>
@@ -95,7 +95,7 @@
                             insertion_order.io_approval_status == 'pending' and
                             "edit_insertion_order" in user.permissions
                         ) %}
-                        <a href="/insertion-order/modify/{{ insertion_order.id }}"
+                        <a href="/ads-finance/insertion-order/modify/{{ insertion_order.id }}"
                            class="bg-indigo-500 text-white px-3 py-1 rounded hover:bg-indigo-600 text-sm">
                             <span>Edit IO</span>
                         </a>
@@ -104,7 +104,7 @@
                         {% if insertion_order.io_approval_status == 'approved'
                               and insertion_order.order_type == 'insertion_order'
                               and "create_release_order" in user.permissions %}
-                        <a href="/release-order/create/{{ insertion_order.id }}"
+                        <a href="/ads-finance/release-order/create/{{ insertion_order.id }}"
                            class="bg-indigo-500 text-white px-3 py-1 rounded hover:bg-indigo-600 text-sm">
                             <span>Create RO</span>
                         </a>

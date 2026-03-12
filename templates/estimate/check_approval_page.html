@@ -8,7 +8,7 @@
         <h1 class="text-2xl font-semibold">
                 <span>Estimate ID: {{ estimate.id }}</span>
         </h1>
-        <a href="/estimate/download/{{ estimate.id }}"
+        <a href="/ads-finance/estimate/download/{{ estimate.id }}"
            target="_blank" rel="noopener"
            class="bg-indigo-600 text-white text-sm font-medium px-3 py-1.5 rounded
                   hover:bg-indigo-500 transition">
@@ -76,7 +76,7 @@
         <div class="flex">
             <div class =  "flex justify-item center">
                 <form method="post"
-                      action="/estimate/approve/{{ estimate.id }}">
+                      action="/ads-finance/estimate/approve/{{ estimate.id }}">
                     <button type="button" onclick="estimate_approval_btn_clicked(1, this)"
                         class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded shadow">
                         <span>Approve</span>
@@ -85,7 +85,7 @@
             </div>
             <div class="ml-4">
                 <form method="post"
-                    action="/estimate/reject/{{ estimate.id }}"
+                    action="/ads-finance/estimate/reject/{{ estimate.id }}"
                     class="inline">
                     <button type="button" onclick="estimate_approval_btn_clicked(0, this)"
                         class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded shadow">
@@ -126,14 +126,14 @@ async function estimate_approval_btn_clicked(value, button) {
 </script>
 
 {% if estimate.business_transaction_type == "media"%}
-<script src="/static/js/estimate/view_item/media.js"></script>
+<script src="/ads-finance/static/js/estimate/view_item/media.js"></script>
 {% endif %}
 
 {% if estimate.business_estimate_item_type == "retainer"%}
-<script src="/static/js/estimate/view_item/retainer.js"></script>
+<script src="/ads-finance/static/js/estimate/view_item/retainer.js"></script>
 {% endif %}
 
 {% if estimate.business_estimate_item_type == "one_time"%}
-<script src="/static/js/estimate/view_item/one_time.js"></script>
+<script src="/ads-finance/static/js/estimate/view_item/one_time.js"></script>
 {% endif %}
 {% endblock %}

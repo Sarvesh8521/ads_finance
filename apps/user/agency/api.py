@@ -55,4 +55,4 @@ async def create_agency(request: Request, db: Session = Depends(get_db)):
 
     agency_data = AgencyCreate(name=name, gstin=gstin)
     agency_controllers.create_agency(agency_data, db)
-    return RedirectResponse(url="/agency", status_code=303)
+    return RedirectResponse(url="/ads-finance/agency", status_code=303)

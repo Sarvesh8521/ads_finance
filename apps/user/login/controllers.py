@@ -29,9 +29,9 @@ def login(response, login_data, db, admin_only):
     response.set_cookie(key="refresh_token", value=refresh_token, httponly=True, secure=True, samesite="Strict")
     user_data = {"email": user.email, "access_token": access_token, "refresh_token": refresh_token}
     if user.name is None:
-        response.headers["Location"] = "/complete-profile"
+        response.headers["Location"] = "/ads-finance/complete-profile"
     else:
-        response.headers["Location"] = "/home"
+        response.headers["Location"] = "/ads-finance/home"
     response.status_code = 303
     
     data = {"response": response, "user_data": user_data, "failed": False}
@@ -72,7 +72,7 @@ def forgot_password(email: str, request, db):
     reset_link = f"{request.base_url}reset-password?token={token}"
 
     subject = "Reset Your Password"
-    body = f"<p>Click the link to reset your password:</p><a href='{reset_link}'>{reset_link}</a>"
+    body = f"<p>Click the link to reset your password:</p><a href='/ads-finance/{reset_link}'>{reset_link}</a>"
 
     print(f"[DEBUG] Preparing to send password reset to {user.email}") 
     send_email_async(user.email, subject, body)

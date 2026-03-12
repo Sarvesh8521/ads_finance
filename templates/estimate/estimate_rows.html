@@ -39,7 +39,7 @@
                         {% if estimate.po_status == 'pending' %}
                             <span>-</span>
                         {% elif estimate.po_status == 'uploaded' %}
-                            <a href="purchase-order/download/{{ estimate.id }}"
+                            <a href="/ads-finance/purchase-order/download/{{ estimate.id }}"
                                target="_blank" rel="noopener"
                                class="bg-green-500 text-white px-[0.9rem] py-1 rounded hover:bg-green-600 text-sm">
                                <span>Download PO</span>
@@ -52,7 +52,7 @@
                 <td class="py-2 px-2 border-r border-gray-300 text-center">
                     <div class="flex flex-wrap justify-center gap-2">
                         {% if estimate.status == "approved" %}
-                            <a href="/estimate/download/{{estimate.id}}"
+                            <a href="/ads-finance/estimate/download/{{estimate.id}}"
                                target="_blank" rel="noopener"
                                class="bg-green-500 text-white px-3 py-1 rounded hover:bg-green-600 text-sm">
                                <span>Download Est.</span>
@@ -66,7 +66,7 @@
                     <div class="flex flex-wrap justify-center gap-2">
                         {% if estimate.status == "pending" and estimate.po_status == 'pending' and
                             'edit_estimate' in user.permissions %}
-                            <a href="/estimate/edit/{{estimate.id}}"
+                            <a href="/ads-finance/estimate/edit/{{estimate.id}}"
                             class="inline-flex items-center gap-2 text-white bg-blue-600 hover:bg-blue-700 px-1
                                    px-[1.525rem] py-1 rounded-md text-sm font-medium">
                             <span>Edit</span>
@@ -80,19 +80,19 @@
                         {% endif %}
                         {% if estimate.status == "approved" and estimate.po_status == "pending" and
                             "upload_purchase_order" in user.permissions %}
-                            <a href="/purchase-order/create/{{ estimate.id }}"
+                            <a href="/ads-finance/purchase-order/create/{{ estimate.id }}"
                             class="bg-red-500 text-white px-[1.525rem] py-1 rounded hover:bg-red-600 text-sm">
                             <span>Upload PO</span>
                             </a>
                         {% endif %}
                         {% if estimate.po_status == 'uploaded' and "create_insertion_order" in user.permissions %}
-                            <a href="insertion-order/create/{{ estimate.id }}"
+                            <a href="/ads-finance/insertion-order/create/{{ estimate.id }}"
                             class="bg-orange-500 text-white px-[1.65rem] py-1 rounded hover:bg-orange-600 text-sm">
                             <span>Create IO</span>
                             </a>
                         {% endif %}
                         {% if estimate.po_status == 'uploaded' and "create_release_order" in user.permissions %}
-                            <a href="release-order/create-wo-io/{{ estimate.id }}"
+                            <a href="/ads-finance/release-order/create-wo-io/{{ estimate.id }}"
                             class="bg-orange-500 text-white px-[1.65rem] py-1 rounded hover:bg-orange-600 text-sm">
                             <span>Create RO</span>
                             </a>

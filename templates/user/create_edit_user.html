@@ -7,7 +7,7 @@
   </h2>
 
   <form method="post"
-        action="{% if edit_user %}/users/edit/{{ edit_user.id }}{% else %}/users/create{% endif %}"
+        action="{% if edit_user %}/ads-finance/users/edit/{{ edit_user.id }}{% else %}/ads-finance/users/create{% endif %}"
         class="bg-white p-6 rounded-lg space-y-6">
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -97,6 +97,6 @@
 {% endblock %}
 
 {% block js_scripts %}
-<script src="/static/js/user/agency_multiselect.js"></script>
-<script src="/static/js/user/role_department_toggle.js"></script>
+<script src="/ads-finance/static/js/user/agency_multiselect.js"></script>
+<script src="/ads-finance/static/js/user/role_department_toggle.js"></script>
 {% endblock %}

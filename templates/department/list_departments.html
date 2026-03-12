@@ -3,7 +3,7 @@
 <div class="p-0">
     <div class="flex justify-between items-center mb-6">
     <h2 class="text-2xl font-semibold">Departments</h2>
-    <a href="/departments/create"
+    <a href="/ads-finance/departments/create"
         class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 px-6 shadow rounded mb-4 inline-block">
         + Add Department
     </a>
@@ -24,7 +24,7 @@
             <td class="py-2 px-4 border-b border-gray-300 text-center">{{ department.id }}</td>
             <td class="py-2 px-4 border-b border-gray-300">{{ department.name }}</td>
             <td class="py-2 px-4 border-b border-gray-300 text-center">
-            <a href="/departments/edit/{{ department.id }}" class="text-indigo-600 hover:underline">Edit</a>
+            <a href="/ads-finance/departments/edit/{{ department.id }}" class="text-indigo-600 hover:underline">Edit</a>
             </td>
         </tr>
         {% endfor %}

@@ -21,7 +21,7 @@ def hash_password(password: str) -> str:
 
 @router.get("/")
 async def home(request: Request):
-    return RedirectResponse(url="/login", status_code=303)
+    return RedirectResponse(url="/ads-finance/login", status_code=303)
 
 
 @router.get("/login", response_class=HTMLResponse)
@@ -61,7 +61,7 @@ async def admin_login_post(request: Request, response: Response,
 
 @router.get("/logout")
 async def logout():
-    response = RedirectResponse(url="/login", status_code=303)
+    response = RedirectResponse(url="/ads-finance/login", status_code=303)
     response.delete_cookie("access_token")
     response.delete_cookie("refresh_token") 
     return response
@@ -88,7 +88,7 @@ async def change_password(request: Request, password_data: ChangePassword = Depe
             "error": response["error_detail"]
         })
 
-    return RedirectResponse(url="/records", status_code=303)
+    return RedirectResponse(url="/ads-finance/records", status_code=303)
 
 
 @router.get("/forgot-password", response_class=HTMLResponse)
@@ -157,7 +157,7 @@ async def complete_profile_post(
     user = db.query(User).filter(User.id == current_user["id"]).first()
     user.name = name
     db.commit()
-    return RedirectResponse(url="/records", status_code=303)
+    return RedirectResponse(url="/ads-finance/records", status_code=303)
 
 @router.get("/profile", response_class=HTMLResponse)
 async def user_profile(request: Request, db: Session = Depends(get_db), current_user=Depends(get_current_user)):

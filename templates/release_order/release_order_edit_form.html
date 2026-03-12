@@ -11,7 +11,7 @@
     </div>
     <hr>
 
-    <form action="/release-order/modify" method="POST" id="release_order_edit_form">
+    <form action="/ads-finance/release-order/modify" method="POST" id="release_order_edit_form">
         <input type="number" name="release_order_id" value="{{release_order.id}}" class="hidden" required/>
         <input type="number" id="estimate_media_amount" value="{{ release_order.insertion_amount_total}}"
                class="hidden"/>
@@ -84,7 +84,7 @@
                         <span>Estimate PDF</span>
                     </label>
                     <div class="flex justify-items-center">
-                    <a href="/estimate/download/{{ release_order.estimate_id }}"
+                    <a href="/ads-finance/estimate/download/{{ release_order.estimate_id }}"
                        target="_blank" rel="noopener"
                        class="bg-indigo-500 text-white text-xs font-medium px-3 py-1 rounded hover:bg-indigo-600
                        transition">
@@ -97,7 +97,7 @@
                         <span>Purchase Order PDF</span>
                     </label>
                     <div class="flex Justify-items-center">
-                    <a href="/purchase-order/download/{{ release_order.estimate_id }}"
+                    <a href="/ads-finance/purchase-order/download/{{ release_order.estimate_id }}"
                        target="_blank" rel="noopener"
                        class="bg-indigo-500 text-white text-xs font-medium px-3 py-1 rounded hover:bg-indigo-600
                        transition">
@@ -112,7 +112,7 @@
                         <label class="form-label mb-1 mr-2">
                             <span>Release Order PDF</span>
                         </label>
-                        <a href="/release-order/download/{{release_order.id}}"
+                        <a href="/ads-finance/release-order/download/{{release_order.id}}"
                            target="_blank" rel="noopener"
                            class="bg-green-500 text-white px-3 py-1 rounded hover:bg-green-600 text-sm">
                                 <span>Download RO</span>
@@ -154,6 +154,6 @@
 {% endblock %}
 
 {% block js_scripts %}
-<script src="/static/js/release_order/item/media.js"></script>
-<script src="/static/js/release_order/release_order_edit.js"></script>
+<script src="/ads-finance/static/js/release_order/item/media.js"></script>
+<script src="/ads-finance/static/js/release_order/release_order_edit.js"></script>
 {% endblock %}

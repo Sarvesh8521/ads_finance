@@ -60,7 +60,7 @@ async def create_insertion_order(
     release_order_obj = io_controllers.create_insertion_order(io_data, request.state.user, db)
     request.session["message"] = (f"Insertion Order Generated <br>IO Number: "
                                   f"{release_order_obj.insertion_order_number_text}")
-    return RedirectResponse(url="/home", status_code=303)
+    return RedirectResponse(url="/ads-finance/home", status_code=303)
 
 
 @router.get("/insertion-order/pending-cs-approvals", response_class=HTMLResponse,
@@ -87,7 +87,7 @@ async def get_pending_team_approval_insertion_order(insertion_order_id: int, req
         "role": request.state.user["role"],
         "user": request.state.user,
         "insertion_order": insertion_order,
-        "form_action": "/insertion-order/cs-approve",
+        "form_action": "/ads-finance/insertion-order/cs-approve",
     }
     return templates.TemplateResponse("insertion_order/insertion_order_cs_approval_form.html",
                                       context)
@@ -98,7 +98,7 @@ async def cs_approve_insertion_order(request: Request, db: Session = Depends(get
     insertion_order = io_controllers.cs_approve_release_order(approval_data, request.state.user, db)
     request.session["message"] = (f"Insertion Order {insertion_order.io_approval_status.capitalize()} by CS Head"
                                   f"<br>IO Number: {insertion_order.insertion_order_number_text}")
-    return RedirectResponse(url="/home", status_code=303)
+    return RedirectResponse(url="/ads-finance/home", status_code=303)
 
 
 @router.get("/insertion-order/modify/{insertion_order_id}")
@@ -133,6 +133,6 @@ async def edit_insertion_order_amount(
     insertion_order_obj = io_controllers.edit_insertion_order_amount(insertion_order_data, request.state.user, db)
     request.session[
         "message"] = f"Modified Insertion Order  <br>IO Number: {insertion_order_obj.insertion_order_number_text}"
-    return RedirectResponse(url="/home", status_code=303)
+    return RedirectResponse(url="/ads-finance/home", status_code=303)
 
 

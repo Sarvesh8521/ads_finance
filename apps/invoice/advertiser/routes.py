@@ -32,7 +32,7 @@ async def get_advertisers_page(request: Request, db: Session = Depends(get_db)):
 @router.post("/advertiser/create", tags=["Advertiser"])
 def add_advertiser(advertiser: AdvertiserCreate = Depends(AdvertiserCreate.as_form), db: Session = Depends(get_db)):
     advertiser_controllers.create_advertiser(advertiser, db)
-    return RedirectResponse(url="/advertisers", status_code=303)
+    return RedirectResponse(url="/ads-finance/advertisers", status_code=303)
 
 
 @router.post("/advertiser/modify/{advertiser_id}", tags=["Advertiser"])

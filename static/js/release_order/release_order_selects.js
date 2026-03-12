@@ -113,7 +113,7 @@ function update_po_status_box(selectedEstimateId=null){
         actionBtn.text("Download PO");
         actionBtn.attr('target', '_blank');
         actionBtn.attr('rel', 'noopener');
-        actionBtn.attr("href", `/purchase-order/download/${ data.id }`);
+        actionBtn.attr("href", `/ads-finance/purchase-order/download/${ data.id }`);
         actionBtn.attr('onclick', `mark_po_as_viewed_by_estimate(${selectedEstimateId})`);
         localStorage.setItem(`viewed_purchase-order_download_${selectedEstimateId}`, "0");
     } else {
@@ -121,7 +121,7 @@ function update_po_status_box(selectedEstimateId=null){
                  .addClass("bg-yellow-500 hover:bg-yellow-600");
         actionBtn.text("Upload PO");
         actionBtn.removeAttr('target').removeAttr('rel');
-        actionBtn.attr("href", `/purchase-order/create/${ data.id }`);
+        actionBtn.attr("href", `/ads-finance/purchase-order/create/${ data.id }`);
     }
     $("#po_status_box").removeClass("hidden");
 }

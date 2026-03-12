@@ -68,7 +68,7 @@ async def get_pending_team_approval_release_order(release_order_id: int, request
         "active_page": "release_order_approvals",
         "role": request.state.user["role"],
         "user": request.state.user,
-        "form_action": "/release-order/team-approve",
+        "form_action": "/ads-finance/release-order/team-approve",
     }
     ctx = ro_controllers.get_pending_team_approval_release_order(
         release_order_id, request.app.state.team_member_role_id, request.state.user, db)
@@ -87,7 +87,7 @@ async def get_pending_finance_approval_release_order(release_order_id: int, requ
         "role": request.state.user["role"],
         "user": request.state.user,
         "release_order": release_order,
-        "form_action": "/release-order/finance-approve",
+        "form_action": "/ads-finance/release-order/finance-approve",
     }
     return templates.TemplateResponse("release_order/release_order_approval_form.html", context)
 
@@ -99,7 +99,7 @@ async def team_approve_release_order(request: Request, db: Session = Depends(get
     request.session["message"] = (f"Insertion Order {release_order.team_approval_status.capitalize()} "
                                   f"for RO generation"
                                   f"<br>IO Number: {release_order.insertion_order_number_text}")
-    return RedirectResponse(url="/home", status_code=303)
+    return RedirectResponse(url="/ads-finance/home", status_code=303)
 
 
 @router.post("/release-order/finance-approve", dependencies=[Depends(PermissionCheck())])
@@ -108,7 +108,7 @@ async def finance_approve_release_order(request: Request, db: Session = Depends(
     release_order = ro_controllers.finance_approve_release_order(approval_data, request.state.user, db)
     request.session["message"] = (f"Release Order {release_order.team_approval_status.capitalize()} by Finance"
                                   f"<br>RO Number: {release_order.release_order_number_text}")
-    return RedirectResponse(url="/home", status_code=303)
+    return RedirectResponse(url="/ads-finance/home", status_code=303)
 
 
 @router.post("/release-order/update-payment", dependencies=[Depends(PermissionCheck())])
@@ -155,7 +155,7 @@ async def edit_release_order_amount(request: Request,
     release_order_obj = ro_controllers.edit_release_order_amount(release_order_data, request.state.user, db)
     request.session[
         "message"] = f"Modified Release Order  <br>Release Order ID: {release_order_obj.id}"
-    return RedirectResponse(url="/home", status_code=303)
+    return RedirectResponse(url="/ads-finance/home", status_code=303)
 
 
 @router.get("/release-order/pending-payments", response_class=HTMLResponse,
@@ -180,7 +180,7 @@ async def create_release_order_form(release_order_id: int, request: Request,
         "active_page": "release_orders",
         "role": request.state.user["role"],
         "user": request.state.user,
-        "form_action": "/release-order/create",
+        "form_action": "/ads-finance/release-order/create",
     }
     ctx = ro_controllers.create_release_order_form(
         release_order_id, request.app.state.team_member_role_id, request.state.user, db)
@@ -194,7 +194,7 @@ async def team_approve_release_order(request: Request, db: Session = Depends(get
     release_order = ro_controllers.generate_release_order(ro_data, request.state.user, db)
     request.session["message"] = (f"RO Generated for"
                                   f"<br>IO Number: {release_order.insertion_order_number_text}")
-    return RedirectResponse(url="/home", status_code=303)
+    return RedirectResponse(url="/ads-finance/home", status_code=303)
 
 
 @router.get("/release-order/create-wo-io", response_class=HTMLResponse,
@@ -231,4 +231,4 @@ async def team_approve_release_order(
     release_order_obj = ro_controllers.generate_release_order(ro_data, request.state.user, db)
     request.session["message"] = (f"RO Generated"
                                   f"<br>Release Order ID: {release_order_obj.id} ")
-    return RedirectResponse(url="/home", status_code=303)
+    return RedirectResponse(url="/ads-finance/home", status_code=303)

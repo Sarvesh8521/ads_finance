@@ -55,7 +55,7 @@ async def create_department(request: Request, db: Session = Depends(get_db)):
             "active_page": "departments"
         }
         return templates.TemplateResponse("department/create_edit_departments.html", context)
-    return RedirectResponse(url="/departments", status_code=303)
+    return RedirectResponse(url="/ads-finance/departments", status_code=303)
 
 
 @router.get("/departments/edit/{department_id}", response_class=HTMLResponse)
@@ -104,4 +104,4 @@ async def edit_department(department_id: int, request: Request, db: Session = De
             "active_page": "departments"
         }
         return templates.TemplateResponse("department/create_edit_departments.html", context)
-    return RedirectResponse(url="/departments", status_code=303)
+    return RedirectResponse(url="/ads-finance/departments", status_code=303)

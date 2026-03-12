@@ -8,7 +8,7 @@
             Records
         </h1>
         {% if 'create_record' in user.permissions %}
-        <a href="/estimate/create"
+        <a href="/ads-finance/estimate/create"
            class="bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700">
             Create Estimate
         </a>
@@ -29,8 +29,8 @@
 {% endblock %}
 
 {% block js_scripts %}
-<script src="/static/js/estimate/estimates_view.js"></script>
-<script src="/static/js/estimate/records_select_init.js"></script>
+<script src="/ads-finance/static/js/estimate/estimates_view.js"></script>
+<script src="/ads-finance/static/js/estimate/records_select_init.js"></script>
 {% endblock %}
 
 

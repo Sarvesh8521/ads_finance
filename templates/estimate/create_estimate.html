@@ -11,7 +11,7 @@
     </div>
     <hr>
 
-    <form action="/estimate/create" method="post" class="space-y-4 bg-white p-6 rounded shadow-md"
+    <form action="/ads-finance/estimate/create" method="post" class="space-y-4 bg-white p-6 rounded shadow-md"
         id="estimate_creation_form">
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="mb-3">
@@ -147,9 +147,9 @@
     const estimate_campaign_start_date = "";
     const estimate_campaign_end_date = "";
 </script>
-<script src="/static/js/estimate/estimate_selects.js"></script>
-<script src="/static/js/estimate/campaign_dates.js"></script>
-<script src="/static/js/estimate/item/init_select.js"></script>
+<script src="/ads-finance/static/js/estimate/estimate_selects.js"></script>
+<script src="/ads-finance/static/js/estimate/campaign_dates.js"></script>
+<script src="/ads-finance/static/js/estimate/item/init_select.js"></script>
 
 <script>
     function showRemoveRowIcon(onclick_text){
@@ -170,12 +170,12 @@
         return removeRowIcon;
     }
 </script>
-<script src="/static/js/estimate/item/media.js"></script>
-<script src="/static/js/estimate/item/retainer.js"></script>
-<script src="/static/js/estimate/item/one_time.js"></script>
-<script src="/static/js/estimate/item/calc.js"></script>
-<script src="/static/js/estimate/tab.js"></script>
-<script src="/static/js/estimate/create_form.js"></script>
+<script src="/ads-finance/static/js/estimate/item/media.js"></script>
+<script src="/ads-finance/static/js/estimate/item/retainer.js"></script>
+<script src="/ads-finance/static/js/estimate/item/one_time.js"></script>
+<script src="/ads-finance/static/js/estimate/item/calc.js"></script>
+<script src="/ads-finance/static/js/estimate/tab.js"></script>
+<script src="/ads-finance/static/js/estimate/create_form.js"></script>
 <script>
     $('input.int_val').on('input', function() {
 		this.value = this.value.replace(/[^0-9]/g, '').replace(/(\..?)\../g, '$1');

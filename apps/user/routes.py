@@ -49,7 +49,7 @@ async def create_user(
     db: Session = Depends(get_db)
 ):
     user_controllers.create_user_from_schema(user_data, db, request)
-    return RedirectResponse(url="/users", status_code=303)
+    return RedirectResponse(url="/ads-finance/users", status_code=303)
 
 
 
@@ -82,4 +82,4 @@ async def edit_user(user_id: int, request: Request, db: Session = Depends(get_db
     if not user:
         raise HTTPException(status_code=404, detail="User not found")
     user_controllers.update_user_from_form(user, form, db)
-    return RedirectResponse("/users", status_code=303)
+    return RedirectResponse("/ads-finance/users", status_code=303)

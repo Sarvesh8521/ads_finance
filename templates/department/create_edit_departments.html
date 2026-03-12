@@ -7,7 +7,7 @@
   </h2>
 
   <form method="post"
-        action="{% if department %}/departments/edit/{{ department.id }}{% else %}/departments/create{% endif %}"
+        action="{% if department %}/ads-finance/departments/edit/{{ department.id }}{% else %}/ads-finance/departments/create{% endif %}"
         class="bg-white p-6 rounded-lg space-y-6">
 
     <div>
@@ -45,5 +45,5 @@
 {% endblock %}
 
 {% block js_scripts %}
-<script src="/static/js/user/departments/team_lead_multiselect.js"></script>
+<script src="/ads-finance/static/js/user/departments/team_lead_multiselect.js"></script>
 {% endblock %}

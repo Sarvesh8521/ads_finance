@@ -39,7 +39,7 @@
 
                 <div class="mb-3">
                     <label class="form-label mb-1 mr-2">Purchase Order PDF</label>
-                    <a href="/purchase-order/download/{{ insertion_order.estimate_id }}"
+                    <a href="/ads-finance/purchase-order/download/{{ insertion_order.estimate_id }}"
                        target="_blank" rel="noopener"
                        onclick="mark_po_as_viewed()"
                        class="bg-indigo-500 text-white text-xs font-medium px-3 py-1 rounded
@@ -91,7 +91,7 @@
                 text: "Please open and review the Purchase Order PDF before approving.",
             });
 
-            footer = `<a href="/purchase-order/download/${estimate_id}"
+            footer = `<a href="/ads-finance/purchase-order/download/${estimate_id}"
                        target="_blank" rel="noopener"
                        onclick="mark_po_as_viewed()"
                        class="bg-indigo-500 text-white font-medium px-5 py-3 rounded hover:bg-indigo-600
