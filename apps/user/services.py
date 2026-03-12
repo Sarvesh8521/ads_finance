@@ -52,8 +52,8 @@ def get_user_permissions(request, user):
 
 
 def get_current_user(request: Request, response: Response):
-    access_token = request.cookies.get("access_token")
-    refresh_token = request.cookies.get("refresh_token")
+    access_token = request.cookies.get("ads_finance_access_token")
+    refresh_token = request.cookies.get("ads_finance_refresh_token")
 
     if not access_token:
         raise HTTPException(status_code=401, detail="Access token missing")
@@ -71,7 +71,7 @@ def get_current_user(request: Request, response: Response):
             refresh_expiry = current_user['exp']
             new_access_token = create_access_token(current_user)
             response.set_cookie(
-                key="access_token", value=new_access_token, httponly=True, secure=True, samesite="Strict"
+                key="ads_finance_access_token", value=new_access_token, httponly=True, secure=True, samesite="Strict"
             )
             current_user["permissions"] = get_user_permissions(request, current_user)
             request.state.user = current_user

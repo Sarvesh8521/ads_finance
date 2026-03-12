@@ -25,8 +25,10 @@ def login(response, login_data, db, admin_only):
         payload['admin'] = SECRET_ADMIN_KEY
     access_token = create_access_token(payload)
     refresh_token = create_refresh_token(payload)
-    response.set_cookie(key="access_token", value=access_token, httponly=True, secure=True, samesite="Strict")
-    response.set_cookie(key="refresh_token", value=refresh_token, httponly=True, secure=True, samesite="Strict")
+    response.set_cookie(key="ads_finance_access_token", value=access_token, httponly=True, secure=True,
+                        samesite="Strict")
+    response.set_cookie(key="ads_finance_refresh_token", value=refresh_token, httponly=True, secure=True,
+                        samesite="Strict")
     user_data = {"email": user.email, "access_token": access_token, "refresh_token": refresh_token}
     if user.name is None:
         response.headers["Location"] = "/ads-finance/complete-profile"

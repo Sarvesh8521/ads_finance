@@ -62,8 +62,8 @@ async def admin_login_post(request: Request, response: Response,
 @router.get("/logout")
 async def logout():
     response = RedirectResponse(url="/ads-finance/login", status_code=303)
-    response.delete_cookie("access_token")
-    response.delete_cookie("refresh_token") 
+    response.delete_cookie("ads_finance_access_token")
+    response.delete_cookie("ads_finance_refresh_token")
     return response
 
 
