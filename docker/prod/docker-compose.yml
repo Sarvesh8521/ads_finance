@@ -15,8 +15,8 @@ services:
       - ../../../ads_finance/pdf/files/ReleaseOrders:/ads_finance/pdf/files/ReleaseOrders
     env_file:
       - ../../../ads_finance/docker/prod/.env.web
-    expose:
-      - 8002
+    ports:
+      - "8001:8001"
     depends_on:
       - redis
 
