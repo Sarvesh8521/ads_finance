@@ -34,7 +34,7 @@ function release_media_estimate_item(record_id, estimate_item_id){
         return;
     }
 
-    fetch('/estimate-item/release', {
+    fetch('/ads-finance/estimate-item/release', {
         method: 'POST',
         body: fd,
     })
@@ -84,7 +84,7 @@ function approve_release_media_estimate_item(record_id, estimate_item_id){
         approveBtn.prop('disabled', false).text('Approve');
         return;
     }
-    fetch('/estimate-item/release/approval', {
+    fetch('/ads-finance/estimate-item/release/approval', {
         method: 'POST',
         body: fd,
     })

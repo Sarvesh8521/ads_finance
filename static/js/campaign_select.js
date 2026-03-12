@@ -3,7 +3,7 @@ const campaignSelectObj = $('#campaign-select');
 
 function loadCampaignOptions(selectedAdvertiserId=null){
     urlSuffix = selectedAdvertiserId ? `/${selectedAdvertiserId}` : "";
-    fetch(`/api/campaigns${urlSuffix}`)
+    fetch(`/ads-finance/api/campaigns${urlSuffix}`)
         .then( res => {
             if (res.ok) {
                 return res.json();
@@ -145,7 +145,7 @@ $('#submit-campaign-modal-btn').on('click', function () {
     const campaignId = $('#create-campaign-form input[name="campaign_id"]').val()
     const urlSuffix = (campaignId && campaignId !== '-1' ? `modify/${campaignId}` : `create`);
 
-    fetch(`/campaign/${urlSuffix}`, {
+    fetch(`/ads-finance/campaign/${urlSuffix}`, {
         method: 'POST',
         body: fd,
     })

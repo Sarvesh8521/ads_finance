@@ -2,7 +2,7 @@ let estimateSelectObj = $('#estimate-select');
 
 
 function loadEstimateOptions(){
-    fetch('/api/estimates')
+    fetch('/ads-finance/api/estimates')
         .then(res => {
             if (res.ok) {
                 return res.json();

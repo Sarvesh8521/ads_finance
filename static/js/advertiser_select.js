@@ -2,7 +2,7 @@ let advertiserSelectObj = $('#advertiser-select');
 
 
 function loadAdvertiserOptions(){
-    fetch('/api/advertisers')
+    fetch('/ads-finance/api/advertisers')
         .then(res => {
             if (res.ok) {
                 return res.json();
@@ -121,7 +121,7 @@ $('#submit-advertiser-modal-btn').on('click', function () {
     const advertiserId = $('#create-advertiser-form input[name="advertiser_id"]').val()
     const urlSuffix = (advertiserId && advertiserId !== '-1' ? `modify/${advertiserId}` : `create`);
 
-    fetch(`/advertiser/${urlSuffix}`, {
+    fetch(`/ads-finance/advertiser/${urlSuffix}`, {
         method: 'POST',
         body: fd,
     })
