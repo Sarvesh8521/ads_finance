@@ -20,6 +20,18 @@ services:
     depends_on:
       - redis
 
+  db:
+    image: postgres:15
+    env_file:
+      - ../../../ads_finance/docker/prod/.env.prod.db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}" ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
   redis:
     image: redis:alpine
     volumes:
@@ -41,4 +53,5 @@ services:
       - redis
 
 volumes:
+  postgres_data:
   redis_data:
