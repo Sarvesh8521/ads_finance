@@ -16,7 +16,7 @@ services:
     env_file:
       - ../../../ads_finance/docker/prod/.env.web
     ports:
-      - "8001:8001"
+      - "8002:8002"
     depends_on:
       - redis
 
