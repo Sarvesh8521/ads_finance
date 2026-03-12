@@ -204,6 +204,7 @@ if __name__ == "__main__":
     init_role_sync()
     init_agency_service_sync()
     create_superuser()
+    create_from_client_list_1()
     if DEBUG:
         create_dummy_users()
-        create_from_client_list_1()
+
