@@ -76,6 +76,7 @@
 {% endblock %}
 
 {% block js_scripts %}
+<script src="/static/js/purchase_order/purchse_order_date.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
     const poAmountInput = document.getElementById('po_amount');
@@ -84,6 +85,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const submitBtn = document.getElementById('create-purchase-order-submit-btn');
     const form = document.getElementById('purchase-order-form');
     const minAmount = parseFloat({{ record.gross_total|float }});
+
 
     function validateAmount() {
         const enteredAmount = parseFloat(poAmountInput.value);
