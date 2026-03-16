@@ -14,10 +14,7 @@
         <thead class="bg-gray-200 text-gray-700">
             <tr>
                 <th class="py-2 px-4 text-center border-r border-gray-300">
-                    <span>IO Number</span>
-                </th>
-                <th class="py-2 px-4 text-center border-r border-gray-300">
-                    <span>RO Number</span>
+                    <span>Order Numbers</span>
                 </th>
                 <th class="py-2 text-center border-r border-gray-300">
                     <span>Vendor</span>
@@ -42,18 +39,17 @@
         <tbody>
         {% for release_order in release_orders %}
             <tr class="border border-gray-300 hover:bg-gray-50">
-                <td class="py-2 border-r border-gray-300 text-center">
-                    <span>{{ release_order.insertion_order_number_text }}</span>
-                </td>
-                <td class="py-6 px-4 border-r border-gray-300 text-center">
-                    <div class="flex items-center justify-center">
+                <td class="py-2 border-r border-gray-300 text-center px-2">
+                    <div class="flex flex-col items-center gap-1">
                         <span>
-                        {% if release_order.finance_approval_status == 'approved' %}
-                            {{ release_order.release_order_number_text or "N/A" }}
-                        {% else %}
-                            Not Released
-                        {% endif %}
+                            {% if release_order.finance_approval_status == 'approved' %}
+                                {{ release_order.release_order_number_text or "N/A" }}
+                            {% else %}
+                                RO Release Pending
+                            {% endif %}
                         </span>
+                        <span>{{ release_order.insertion_order_number_text }}</span>
+                        <span>{{ release_order.estimate.estimate_number_text }}</span>
                     </div>
                 </td>
                 <td class="py-2 border-r border-gray-300 text-center">
