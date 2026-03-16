@@ -107,7 +107,7 @@
                     <select id="team_lead_select" name="team_lead_id"
                             class="w-full h-10 text-sm rounded-lg border border-gray-300 select2"
                             required>
-                        <option value="" disabled selected hidden>Select Team Lead</option>
+                        <option value="">Select Team Lead</option>
                         {% for team_lead in team_lead_ids %}
                         <option value="{{ team_lead.id }}"
                                 {% if insertion_order.io_approval_by_id == team_lead.id %}selected{% endif %}

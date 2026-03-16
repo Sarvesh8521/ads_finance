@@ -101,7 +101,7 @@
                     <label class="form-label block mb-1">IO Approval By (optional)</label>
                     <select id="io_approval_by_select" name="io_approval_by_id"
                             class="w-full h-10 text-sm rounded-lg border border-gray-300 select2" required >
-                        <option value="" disabled selected hidden>Select Team Lead</option>
+                        <option value="">Select Team Lead</option>
                         {% for team_lead in team_lead_ids %}
                             <option value="{{ team_lead.id }}">{{ team_lead.name }}</option>
                         {% endfor %}
