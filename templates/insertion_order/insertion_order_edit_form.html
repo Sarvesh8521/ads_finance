@@ -105,8 +105,7 @@
                 <div class="mb-3">
                     <label class="form-label block mb-1">IO Approval By</label>
                     <select id="team_lead_select" name="team_lead_id"
-                            class="w-full h-10 text-sm rounded-lg border border-gray-300 select2"
-                            required>
+                            class="w-full h-10 text-sm rounded-lg border border-gray-300 select2">
                         <option value="">Select Team Lead</option>
                         {% for team_lead in team_lead_ids %}
                         <option value="{{ team_lead.id }}"
