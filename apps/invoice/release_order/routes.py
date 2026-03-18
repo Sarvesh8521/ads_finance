@@ -32,7 +32,7 @@ async def get_release_orders(request: Request, db: Session = Depends(get_db)):
     return templates.TemplateResponse("release_order/release_orders.html", context)
 
 
-@router.get("/release-order/pending-team-approvals", response_class=HTMLResponse,
+@router.get("/release-order/department-approvals", response_class=HTMLResponse,
             dependencies=[Depends(PermissionCheck())])
 async def get_pending_team_approval_release_orders(request: Request, db: Session = Depends(get_db)):
     release_orders = ro_controllers.get_pending_team_approval_release_orders(request.state.user, db)
@@ -46,7 +46,7 @@ async def get_pending_team_approval_release_orders(request: Request, db: Session
     return templates.TemplateResponse("release_order/pending_team_approval_release_orders.html", context)
 
 
-@router.get("/release-order/pending-finance-approvals", response_class=HTMLResponse,
+@router.get("/release-order/finance-approvals", response_class=HTMLResponse,
             dependencies=[Depends(PermissionCheck())])
 async def get_pending_finance_approval_release_orders(request: Request, db: Session = Depends(get_db)):
     release_orders = ro_controllers.get_pending_finance_approval_release_orders(request.state.user, db)

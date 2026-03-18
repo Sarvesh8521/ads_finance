@@ -143,7 +143,7 @@ estimateSelectObj.on('change', function () {
         return;
     }
 
-    fetch(`/ads-finance/api/estimate/${estimateId}`)
+    fetch(`/ads-finance/api/estimate/view/${estimateId}`)
         .then(res => {
             if (res.ok) {
                 return res.json();
