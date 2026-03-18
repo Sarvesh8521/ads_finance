@@ -16,14 +16,14 @@ router = APIRouter(tags=["Estimate"])
 templates.env.filters['lac_format'] = lac_format
 
 
-@router.get("/record/{estimate_id}", response_class=HTMLResponse)
+@router.get("/estimate/view/{estimate_id}", response_class=HTMLResponse)
 async def read_record(estimate_id: int, request: Request, db: Session = Depends(get_db)):
     record = estimate_controllers.get_estimate(estimate_id, request.state.user, db)
     context = {"request": request, "record": record, "user": request.state.user,}
     return templates.TemplateResponse("estimate/view_record.html", context)
 
 
-@router.get("/records", response_class=HTMLResponse)
+@router.get("/estimates", response_class=HTMLResponse)
 async def read_records(
     request: Request,
     db: Session = Depends(get_db),
@@ -237,28 +237,3 @@ async def edit_estimate(request: Request, estimate_data: EstimateEdit = Depends(
     request.session["message"] = f"Estimate Edited <br>Estimate ID: {estimate_obj.id}"
     return RedirectResponse(url="/ads-finance/home", status_code=303)
 
-
-
-@router.get("/estimate/{estimate_id}/view", response_class=HTMLResponse)
-async def view_estimate_detail(
-    estimate_id: int,
-    request: Request,
-    db: Session = Depends(get_db),
-):
-    estimate = estimate_controllers.get_estimate(
-        estimate_id,
-        request.state.user,
-        db,
-    )
-
-    if estimate.status != "approved":
-        raise HTTPException(status_code=403, detail="Estimate not approved")
-
-    return templates.TemplateResponse(
-        "estimate/estimate_detail.html",
-        {
-            "request": request,
-            "user": request.state.user,
-            "estimate": estimate,
-        }
-    )

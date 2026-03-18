@@ -1,7 +1,7 @@
 ROUTE_PERMISSIONS_LOOKUP = {
-    "/records": [["read_agency_records", "read_team_records", "read_records"]],
+    "/estimates": [["read_agency_records", "read_team_records", "read_records"]],
 
-    "/record/{estimate_id}": [["read_agency_records", "read_team_records", "read_records"]],
+    "/estimate/view/{estimate_id}": [["read_agency_records", "read_team_records", "read_records"]],
 
     "/upload-purchase-orders": ["upload_purchase_order", ["read_agency_records", "read_team_records", "read_records"]],
 

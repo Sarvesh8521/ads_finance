@@ -20,7 +20,7 @@ def get_estimates(request: Request, db: Session = Depends(get_db)):
     return estimates
 
 
-@router.get("/estimate/{estimate_id}")
+@router.get("/estimate/view/{estimate_id}")
 def get_estimate(estimate_id: int, request: Request, db: Session = Depends(get_db)):
     estimate = estimate_controllers.get_estimate(estimate_id, request.state.user, db)
     return estimate
@@ -89,7 +89,7 @@ def get_release_orders(request: Request, db: Session = Depends(get_db)):
     return ro_controllers.get_release_orders(request.state.user, db)
 
 
-@router.get("/record/{estimate_id}")
+@router.get("/estimate/view/{estimate_id}")
 async def get_record(estimate_id: int, request: Request, db: Session = Depends(get_db)):
     record = estimate_controllers.get_estimate(estimate_id, request.state.user, db)
     return record
