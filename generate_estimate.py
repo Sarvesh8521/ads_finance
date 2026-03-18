@@ -180,7 +180,8 @@ def generate_pdf(estimate_id):
         'website': 'www.auburnsolutions.com',
         'email': 'accounts@auburnsolutions.com',
         'logo_path': 'pdf/files/Agency/Auburn/auburn_logo.jpg',
-        'stamp_path': 'pdf/files/Agency/Auburn/auburn_stamp.jpg'
+        'stamp_path': 'pdf/files/Agency/Auburn/auburn_stamp.jpg',
+        'GSTIN': '27AALCA5168M1Z3'
     }                   
 
     c = Canvas(pdf_filename, pagesize=A4)
@@ -316,7 +317,7 @@ def generate_pdf(estimate_id):
 
     #Table data construction using helper function
     table_data1 = get_pdf_table_data(
-        [["Sr. no.", "Particulars", "Amount"]],
+        [["Sl. no.", "Particulars", "Amount"]],
         ["center", "center", "center"],
         [True]  
     )
@@ -338,7 +339,7 @@ def generate_pdf(estimate_id):
 
 
     # Create full data (header + item rows)
-    header_data = get_pdf_table_data([["Sr. no.", "Particulars", "Amount"]], ["center"] * 3, [True])
+    header_data = get_pdf_table_data([["Sl. no.", "Particulars", "Amount"]], ["center"] * 3, [True])
     item_data = get_pdf_table_data(item_rows, ["center", "left", "left"], [False] * len(item_rows))
     table_data_all = header_data + item_data
 
@@ -483,7 +484,7 @@ def generate_pdf(estimate_id):
     final_info_top = [
         "Credit Period : 30 Days",
         "SAC Code : 998361",
-        f"GST No. : {advertiser['gstin']}",
+        f"GST No. : {agency['GSTIN']}",
         "Advertiser Signature and Stamp"
     ]
 

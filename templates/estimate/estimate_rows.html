@@ -73,7 +73,7 @@
                             </a>
                         {% endif %}
                         {% if estimate.status == "pending" and "approve_estimate" in user.permissions %}
-                            <a href="#"
+                            <a href="/ads-finance/estimate/approve/{{ estimate.id }}"
                             class="bg-orange-500 text-white px-[1.65rem] py-1 rounded hover:bg-orange-600 text-sm">
                             <span>Check Approval</span>
                             </a>
