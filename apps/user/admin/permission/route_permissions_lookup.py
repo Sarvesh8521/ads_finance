@@ -24,11 +24,11 @@ ROUTE_PERMISSIONS_LOOKUP = {
 
     "/release-order/team-approve": [["approve_release_amount", "admin_approve_release_amount"]],
 
-    "/release-order/pending-team-approvals": [["approve_release_amount", "admin_approve_release_amount"]],
+    "/release-order/department-approvals": [["approve_release_amount", "admin_approve_release_amount"]],
 
     "/release-order/team-approval/{release_order_id}": [["approve_release_amount", "admin_approve_release_amount"]],
 
-    "/insertion-order/pending-cs-approvals": "approve_insertion_order",
+    "/insertion-order/approvals": "approve_insertion_order",
 
     "/insertion-order/cs-approval/{insertion_order_id}": "approve_insertion_order",
 
@@ -40,7 +40,7 @@ ROUTE_PERMISSIONS_LOOKUP = {
 
     "/release-order/finance-approve": "finance_approve_release_order",
 
-    "/release-order/pending-finance-approvals": "finance_approve_release_order",
+    "/release-order/finance-approvals": "finance_approve_release_order",
 
     "/release-order/finance-approval/{release_order_id}": "finance_approve_release_order",
 

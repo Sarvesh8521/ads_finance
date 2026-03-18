@@ -63,7 +63,7 @@ async def create_insertion_order(
     return RedirectResponse(url="/ads-finance/home", status_code=303)
 
 
-@router.get("/insertion-order/pending-cs-approvals", response_class=HTMLResponse,
+@router.get("/insertion-order/approvals", response_class=HTMLResponse,
             dependencies=[Depends(PermissionCheck())])
 async def get_pending_cs_approval_insertion_orders(request: Request, db: Session = Depends(get_db)):
     insertion_orders = io_controllers.get_pending_cs_approval_insertion_orders(request.state.user, db)

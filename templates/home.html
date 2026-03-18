@@ -31,7 +31,7 @@
             {% endif %}
 
             {% if 'approve_insertion_order' in user.permissions %}
-            <a href="/ads-finance/insertion-order/pending-cs-approvals"
+            <a href="/ads-finance/insertion-order/approvals"
                class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
                 Check Team IO Approvals
             </a>
@@ -40,14 +40,14 @@
         <hr class="mb-4 border-t border-[#D3D3D3]">
         <div class="flex justify-center gap-4 mb-4">
             {% if 'approve_release_amount' in user.permissions %}
-            <a href="/ads-finance/release-order/pending-team-approvals"
+            <a href="/ads-finance/release-order/department-approvals"
                class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
                 Check Team RO Approvals
             </a>
             {% endif %}
 
             {% if 'finance_approve_release_order' in user.permissions %}
-            <a href="/ads-finance/release-order/pending-finance-approvals"
+            <a href="/ads-finance/release-order/finance-approvals"
                class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
                 Check Finance RO Approvals
             </a>
