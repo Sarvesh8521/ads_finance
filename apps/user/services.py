@@ -36,16 +36,8 @@ def get_user_permissions(request, user):
         return request.app.state.permissions
     else:
         role = user.get('role', None)
-        user_department_id = user.get('department_id', None)
-        user_department_name = None
-        if not user_department_id is None:
-            user_department = request.app.state.cs_departments.get(user_department_id, None)
-            if not user_department is None:
-                user_department_name = user_department['name']
         if role:
             user_permissions = list(request.app.state.roles[role])
-            print(user_department_name, role)
-            print(user_permissions)
             return user_permissions
         else:
             return []

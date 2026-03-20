@@ -69,5 +69,6 @@ class Department(Base):
     __tablename__ = "departments"
     id = Column(Integer, primary_key=True, index=True)
     name = Column(String, index=True, nullable=False)
-    users = relationship("User", back_populates="department")
+    members = relationship("User", back_populates="department")
+    team_leads = relationship("User", back_populates="department")
 

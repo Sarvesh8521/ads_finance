@@ -1,11 +1,11 @@
 {% extends "base.html" %}
-{% block title %}Records{% endblock %}
+{% block title %}Estimates{% endblock %}
 
 {% block content %}
 <div class="flex-1">
     <div class="flex items-center justify-between mb-4">
         <h1 class="text-2xl font-semibold">
-            Records
+            Estimates
         </h1>
         {% if 'create_record' in user.permissions %}
         <a href="/ads-finance/estimate/create"
