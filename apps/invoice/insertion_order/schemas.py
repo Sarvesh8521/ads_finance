@@ -9,7 +9,7 @@ class InsertionOrderCreationFormData(BaseModel):
     estimate_item_id: int
     estimate_item_type: str
     items: Dict[str, List[str | int]]
-    io_approval_by_id: Optional[int] = None
+    io_approval_by_id: int
 
     @classmethod
     def as_form(cls, vendor_id: int = Form(...), estimate_id: int = Form(...), estimate_item_id: int = Form(...),
