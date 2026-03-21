@@ -34,7 +34,7 @@ class User(Base):
     registered_by = Column(Integer, ForeignKey('users.id'), nullable=True)
     registered_user = relationship("User", remote_side="[User.id]", backref="registered_users")
     department_id = Column(Integer, ForeignKey("departments.id"), nullable=True)
-    department = relationship("Department", back_populates="users")
+    department = relationship("Department", back_populates="members")
 
 
 class Role(Base):
