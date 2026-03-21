@@ -106,11 +106,20 @@ def create_superuser():
                              'role': 'Super Admin',
                              'is_superuser': 1})
 
-def create_department(department_name):
+
+def create_department(department_data):
     db = next(get_db())
+    department_name = department_data.get('name')
+    team_lead_emails = department_data.get('team_lead_emails')
+    team_leads = []
+    for user_email in team_lead_emails:
+        user_obj = db.query(user_models.User).filter_by(email=user_email).first()
+        if user_obj:
+            team_leads.append(user_obj)
+
     department_obj = db.query(user_models.Department).filter_by(name=department_name).first()
     if not department_obj:
-        department_obj = user_models.Department(name=department_name)
+        department_obj = user_models.Department(name=department_name, team_leads=team_leads)
         db.add(department_obj)
         db.commit()
         db.refresh(department_obj)
@@ -122,7 +131,6 @@ def create_department(department_name):
 def create_dummy_users():
     from server.super_user_config import SUPER_ADMIN_NAME
     dummy_users = [
-        {"name": "Test User", "role": "User", "email": "user@auburnsolutions.com"},
         {"name": "Apurv", "role": "User", "email": "apurv@auburnsolutions.com"},
         {"name": "Divya", "role": "User", "email": "divya@auburnsolutions.com"},
         {"name": "Keshav", "role": "User", "email": "keshav@auburnsolutions.com"},
@@ -131,32 +139,62 @@ def create_dummy_users():
         {"name": "Joe", "role": "User", "email": "joe@auburnsolutions.com"},
         {"name": "Vivek", "role": "User", "email": "vivek@auburnsolutions.com"},
 
-        {"name": "Mohit", "role": "Team Lead", "email": "mohit@auburnsolutions.com", "department": "Tech"},
-        {"name": "Aditya", "role": "Team Lead", "email": "aditya@auburnsolutions.com", "department": "Media"},
-        {"name": "Vikrant", "role": "Team Lead", "email": "vikrant@auburnsolutions.com", "department": "Media"},
-        {"name": "Roomana", "role": "Team Lead", "email": "roomana@auburnsolutions.com",
-            "department": "Customer Service"},
+        {"name": "Mohit", "role": "Team Lead", "email": "mohit@auburnsolutions.com",},
+        {"name": "Aditya", "role": "Team Lead", "email": "aditya@auburnsolutions.com"},
+        {"name": "Vikrant", "role": "Team Lead", "email": "vikrant@auburnsolutions.com"},
+        {"name": "Arshad", "role": "Team Lead", "email": "arshad@auburnsolutions.com", },
+        {"name": "Roomana", "role": "Team Lead", "email": "roomana@auburnsolutions.com",},
+        {"name": "Anish", "role": "Team Lead", "email": "anish@auburnsolutions.com",},
+        {"name": "Shantanu", "role": "Team Lead", "email": "shantanu@auburnsolutions.com",},
+        {"name": "Lalit Kataria", "role": "Team Lead", "email": "lalit@auburnsolutions.com",},
 
         {"name": "Finance", "role": "Finance", "email": "accounts@auburnsolutions.com"},
-        {"name": "Test Finance", "role": "Finance", "email": "testfinance@auburnsolutions.com"},
-        {"name": "Admin", "role": "Admin", "email": "admin@auburnsolutions.com"},
-        {"name": "Amritesh", "role": "Admin", "email": "parasharamritesh@auburnsolutions.com"},
     ]
-    departments = ["Media", "Tech", "Creative", "Customer Service"]
-    for department_name in departments:
-        create_department(department_name)
 
     for user in dummy_users:
         create_or_modify_role({'name': user['role']})
-        department_name = user.get('department', None)
-
         create_user({'name': user.get('name', SUPER_ADMIN_NAME),
                      'email': user['email'],
                      'password': 'KktxipK9KDvikrPR',
                      'role': user['role'],
                      'is_superuser': 0,
                      'department': user.get('department', None)})
-        
+
+    departments = [
+        {
+            "name": "Media",
+            "team_lead_emails": [
+                "aditya@auburnsolutions.com", "vikrant@auburnsolutions.com", "arshad@auburnsolutions.com",
+            ],
+        },
+        {
+            "name": "Tech",
+            "team_lead_emails": [
+                "mohit@auburnsolutions.com",
+            ]
+        },
+        {
+            "name": "Creative & Content",
+            "team_lead_emails": [
+                "anish@auburnsolutions.com", "shantanu@auburnsolutions.com",
+            ]
+        },
+        {
+            "name": "SEO",
+            "team_lead_emails": [
+                "lalit@auburnsolutions.com",
+            ]
+        },
+        {
+            "name": "Social Influencer",
+            "team_lead_emails": [
+                "roomana@auburnsolutions.com", "shantanu@auburnsolutions.com",
+            ]
+        },
+    ]
+    for department_name in departments:
+        create_department(department_name)
+
 
 def create_advertiser(name, address, gstin):
     db = next(get_db())
