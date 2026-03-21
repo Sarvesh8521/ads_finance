@@ -17,6 +17,15 @@ user_agencies = Table(
     Column("agency_id", Integer, ForeignKey("agencies.id", ondelete="CASCADE"), primary_key=True)
 )
 
+department_team_leads = Table(
+    "department_team_leads",
+    Base.metadata,
+    Column(
+        "department_team_lead_user_id", Integer, ForeignKey("users.id", ondelete="CASCADE"),
+        primary_key=True),
+    Column("department_id", Integer, ForeignKey("departments.id", ondelete="CASCADE"), primary_key=True)
+)
+
 
 class User(Base):
     __tablename__ = "users"
@@ -35,6 +44,8 @@ class User(Base):
     registered_user = relationship("User", remote_side="[User.id]", backref="registered_users")
     department_id = Column(Integer, ForeignKey("departments.id"), nullable=True)
     department = relationship("Department", back_populates="members")
+    team_lead_departments = relationship("Department", secondary=department_team_leads,
+                                         back_populates="team_leads")
 
 
 class Role(Base):
@@ -70,5 +81,5 @@ class Department(Base):
     id = Column(Integer, primary_key=True, index=True)
     name = Column(String, index=True, nullable=False)
     members = relationship("User", back_populates="department")
-    team_leads = relationship("User", back_populates="department")
+    team_leads = relationship("User", secondary=department_team_leads, back_populates="team_lead_departments")
 

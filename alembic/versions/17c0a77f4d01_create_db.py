@@ -1,8 +1,8 @@
 """create db
 
-Revision ID: 7058d2c00326
+Revision ID: 17c0a77f4d01
 Revises: 
-Create Date: 2026-03-21 19:39:03.896679
+Create Date: 2026-03-22 01:02:07.599984
 
 """
 from typing import Sequence, Union
@@ -12,7 +12,7 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision: str = '7058d2c00326'
+revision: str = '17c0a77f4d01'
 down_revision: Union[str, None] = None
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
@@ -131,6 +131,13 @@ def upgrade() -> None:
     sa.UniqueConstraint('email')
     )
     op.create_index(op.f('ix_users_id'), 'users', ['id'], unique=False)
+    op.create_table('department_team_leads',
+    sa.Column('department_team_lead_user_id', sa.Integer(), nullable=False),
+    sa.Column('department_id', sa.Integer(), nullable=False),
+    sa.ForeignKeyConstraint(['department_id'], ['departments.id'], ondelete='CASCADE'),
+    sa.ForeignKeyConstraint(['department_team_lead_user_id'], ['users.id'], ondelete='CASCADE'),
+    sa.PrimaryKeyConstraint('department_team_lead_user_id', 'department_id')
+    )
     op.create_table('estimates',
     sa.Column('id', sa.Integer(), nullable=False),
     sa.Column('creation_date', sa.DateTime(), nullable=True),
@@ -297,6 +304,7 @@ def downgrade() -> None:
     op.drop_table('user_agencies')
     op.drop_index(op.f('ix_estimates_id'), table_name='estimates')
     op.drop_table('estimates')
+    op.drop_table('department_team_leads')
     op.drop_index(op.f('ix_users_id'), table_name='users')
     op.drop_table('users')
     op.drop_table('role_permissions')
