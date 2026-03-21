@@ -181,6 +181,7 @@ async def create_release_order_form(release_order_id: int, request: Request,
         "role": request.state.user["role"],
         "user": request.state.user,
         "form_action": "/ads-finance/release-order/create",
+        "departments": request.app.state.departments
     }
     ctx = ro_controllers.create_release_order_form(
         release_order_id, request.app.state.team_member_role_id, request.state.user, db)

@@ -54,6 +54,19 @@
             </div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div class="mb-3 estimate-info-box-item hidden approval-mode-approve-box">
+                    <label class="form-label mb-1">Department</label>
+                    <select id="department_id" name="team_lead_id"
+                            class="w-full h-10 text-sm rounded-lg border border-gray-300 select2
+                                   required-toggleable-inp"
+                            required>
+                        <option value="" disabled selected hidden>Select Department</option>
+                        {% for dept in  departments %}
+                        <option value="{{ dept.id }}">{{ dept.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="mb-3 estimate-info-box-item hidden approval-mode-approve-box">
                     <label class="form-label mb-1">RO Approval By</label>
                     <select id="team_lead_id" name="team_lead_id"
                             class="w-full h-10 text-sm rounded-lg border border-gray-300 select2
@@ -61,7 +74,9 @@
                             required>
                         <option value="" disabled selected hidden>Select Team Lead</option>
                         {% for team_lead_id in  team_lead_ids %}
-                        <option value="{{ team_lead_id.id }}">{{ team_lead_id.name }}</option>
+                        <option value="{{ team_lead_id.id }}" id="team_lead_number_{{team_lead_id.id}}"
+                                class="ro-approval-team-lead-options" style="display: none;"
+                        >{{ team_lead_id.name }}</option>
                         {% endfor %}
                     </select>
                 </div>
@@ -97,6 +112,18 @@
 
 {% block js_scripts %}
 <script>
+    departments = {
+        {% for dept in departments %}
+            {{dept.id}}: {
+                'name': '{{dept.name}}',
+                'team_leads': [
+                    {% for team_lead in dept.team_leads %}
+                        { 'id': '{{team_lead.id}}', 'name': '{{team_lead.name}}'},
+                    {% endfor %}
+                ]
+            },
+        {% endfor %}
+    }
     estimate_id = "{{release_order.estimate_id}}";
     const po_view_key = `viewed_purchase-order_download_${estimate_id}`;
     localStorage.setItem(po_view_key, "0");
@@ -220,6 +247,25 @@
             $(".approval-mode-approve-box").removeClass("hidden").addClass("hidden");
             $(".approval-mode-reject-box").removeClass("hidden");
         }
+    });
+
+    $(document).on('change', '#department_id', function () {
+        const selectedDeptId = $(this).val();
+        $('.ro-approval-team-lead-options').hide();
+        $('#team_lead_id').val('').trigger('change');
+        if (!selectedDeptId || !departments[selectedDeptId]) return;
+        const teamLeads = departments[selectedDeptId].team_leads;
+
+        teamLeads.forEach(tl => {
+            $(`#team_lead_number_${tl.id}`).show();
+        });
+
+        if (teamLeads.length === 1) {
+            const onlyLeadId = teamLeads[0].id;
+            $('#team_lead_id')
+                .val(onlyLeadId)
+                .trigger('change');
+    }
     });
 
 </script>
