@@ -32,7 +32,7 @@ def get_release_orders(user, db):
     elif 'read_ro' in user["permissions"]:
         release_orders_query = release_orders_query.filter(
             or_(
-                ReleaseOrder.created_by == user["id"],
+                ReleaseOrder.created_by_id == user["id"],
                 ReleaseOrder.deliverable_by == user["id"]
             ),
             ReleaseOrder.order_type == "release_order",
@@ -100,7 +100,7 @@ def finance_approve_release_order(approval_data, user, db):
     elif 'read_team_ro' in user["permissions"]:
         pass
     elif 'read_ro' in user["permissions"]:
-        release_order_query = release_order_query.filter(ReleaseOrder.created_by == user["id"])
+        release_order_query = release_order_query.filter(ReleaseOrder.created_by_id == user["id"])
     release_order = release_order_query.first()
     if not ('finance_approve_release_order' in user['permissions']):
         raise HTTPException(status_code=400, detail="Insufficient permissions to approve release amount")
@@ -122,7 +122,7 @@ def finance_approve_release_order(approval_data, user, db):
     else:
         raise HTTPException(status_code=400, detail="Bad Request")
 
-    release_order.finance_approval_by = user['id']
+    release_order.finance_approval_by_id = user['id']
     dt_now = datetime.datetime.now()
     timestamp = dt_now.strftime("%d%m%y_%H%M%S")
     last_ro = (
@@ -166,7 +166,7 @@ def get_pending_finance_approval_release_orders(user, db):
     elif 'read_team_ro' in user["permissions"]:
         pass
     elif 'read_ro' in user["permissions"]:
-        release_orders_query = release_orders_query.filter(ReleaseOrder.created_by == user["id"])
+        release_orders_query = release_orders_query.filter(ReleaseOrder.created_by_id == user["id"])
 
     release_orders = release_orders_query.all()
     return release_orders
@@ -205,7 +205,7 @@ def get_pending_team_approval_release_order_with_related_estimate_item(release_o
     elif 'read_team_ro' in user["permissions"]:
         pass
     elif 'read_ro' in user["permissions"]:
-        release_order_query = release_order_query.filter(ReleaseOrder.created_by == user["id"])
+        release_order_query = release_order_query.filter(ReleaseOrder.created_by_id == user["id"])
     release_order = release_order_query.first()
     return release_order
 
@@ -219,7 +219,7 @@ def get_release_order_pending_payments(user, db):
     elif 'read_team_ro' in user["permissions"]:
         pass
     elif 'read_ro' in user["permissions"]:
-        release_orders_query = release_orders_query.filter(ReleaseOrder.created_by == user["id"])
+        release_orders_query = release_orders_query.filter(ReleaseOrder.created_by_id == user["id"])
     release_orders = release_orders_query.all()
     return release_orders
 
@@ -231,7 +231,7 @@ def update_release_order_payment(release_order_id, user, db):
     elif 'read_team_ro' in user["permissions"]:
         pass
     elif 'read_ro' in user["permissions"]:
-        release_orders_query = release_orders_query.filter(ReleaseOrder.created_by == user["id"])
+        release_orders_query = release_orders_query.filter(ReleaseOrder.created_by_id == user["id"])
     release_order = release_orders_query.first()
     if not release_order:
         raise HTTPException(status_code=400, detail="RO NOT FOUND")
@@ -241,7 +241,7 @@ def update_release_order_payment(release_order_id, user, db):
         raise HTTPException(status_code=400, detail="RO was already marked as paid")
 
     release_order.vendor_payment_status = 'paid'
-    release_order.payment_status_updated_by = user['id']
+    release_order.payment_status_updated_by_id = user['id']
     db.commit()
     db.refresh(release_order)
     return release_order
@@ -258,7 +258,7 @@ def get_ro_for_modify(release_order_id, user, db):
                     ReleaseOrder.order_type == 'release_order',
                     ReleaseOrder.team_approval_status == 'pending',
                     ReleaseOrder.finance_approval_status == "pending"))
-    release_order_query = release_order_query.filter(ReleaseOrder.created_by == user["id"])
+    release_order_query = release_order_query.filter(ReleaseOrder.created_by_id == user["id"])
     release_order = release_order_query.first()
     if not release_order:
         raise HTTPException(400, "RO cannot be edited.. "
@@ -277,7 +277,7 @@ def edit_release_order_amount(release_order_data, user, db):
             ReleaseOrder.order_type == 'release_order',
             ReleaseOrder.team_approval_status == 'pending',
             ReleaseOrder.finance_approval_status == "pending"))
-    release_order_query = release_order_query.filter(ReleaseOrder.created_by == user["id"])
+    release_order_query = release_order_query.filter(ReleaseOrder.created_by_id == user["id"])
     release_order = release_order_query.first()
     if not release_order:
         raise HTTPException(400, "RO cannot be edited.. "
@@ -317,7 +317,7 @@ async def download_release_order(release_order_id: int, db: Session, user: dict)
     elif 'read_team_ro' in user["permissions"]:
         pass
     elif 'read_ro' in user["permissions"]:
-        release_order_query = release_order_query.filter(ReleaseOrder.created_by == user["id"])
+        release_order_query = release_order_query.filter(ReleaseOrder.created_by_id == user["id"])
 
     release_order = release_order_query.first()
     if not release_order:
@@ -350,7 +350,7 @@ def create_release_order_form(release_order_id, team_member_role_id, user, db):
                                                         ReleaseOrder.team_approval_status == "pending")
     release_order_query = release_order_query.filter(ReleaseOrder.order_type == "insertion_order")
     if not 'create_release_order' in user['permissions']:
-        release_order_query = release_order_query.filter(ReleaseOrder.created_by == user["id"])
+        release_order_query = release_order_query.filter(ReleaseOrder.created_by_id == user["id"])
     release_order_query = release_order_query.filter(ReleaseOrder.io_approval_status == "approved")
     release_order = release_order_query.first()
     if not release_order:
@@ -371,7 +371,7 @@ def generate_release_order(ro_data, user, db):
     release_order_query = db.query(ReleaseOrder).options(
         joinedload(ReleaseOrder.estimate_item),
         joinedload(ReleaseOrder.estimate)).filter(ReleaseOrder.id == ro_data.release_order_id)
-    release_order_query = release_order_query.filter(ReleaseOrder.created_by == user["id"])
+    release_order_query = release_order_query.filter(ReleaseOrder.created_by_id == user["id"])
     release_order_query = release_order_query.filter(ReleaseOrder.io_approval_status == "approved")
     release_order_query = release_order_query.filter(ReleaseOrder.order_type == "insertion_order")
     release_order = release_order_query.first()

@@ -21,7 +21,7 @@ def get_estimates(user, db, advertiser_id=None, mode=None, page_no=None, page_si
     elif 'read_team_records' in user["permissions"]:
         estimates_query = estimates_query.filter(Estimate.approval_by_id == user["id"])
     elif 'read_records' in user["permissions"]:
-        estimates_query = estimates_query.filter(Estimate.created_by == user["id"])
+        estimates_query = estimates_query.filter(Estimate.created_by_id == user["id"])
 
     if mode == 'upload_purchase_orders':
         estimates_query = estimates_query.filter(Estimate.status == "approved",Estimate.po_status == 'pending')
@@ -59,7 +59,7 @@ def get_estimate(estimate_id, user, db):
     elif 'read_team_records' in user["permissions"]:
         estimates_query = estimates_query.filter(Estimate.id == estimate_id, Estimate.approval_by_id == user["id"])
     elif 'read_records' in user["permissions"]:
-        estimates_query = estimates_query.filter(Estimate.id == estimate_id, Estimate.created_by == user["id"])
+        estimates_query = estimates_query.filter(Estimate.id == estimate_id, Estimate.created_by_id == user["id"])
 
     estimate = estimates_query.first()
     if not estimate:
@@ -78,7 +78,7 @@ def create_estimate(estimate, user, db):
     estimate_total_micros = create_estimate_items_response[1]
     fee_total_micros = create_estimate_items_response[2]
 
-    estimate_obj = Estimate(created_by=user["id"])
+    estimate_obj = Estimate(created_by_id=user["id"])
     estimate_obj.status = "pending"
     estimate_obj.business_estimate_item_type = estimate.business_estimate_item_type
     estimate_obj.advertiser = advertiser
@@ -181,7 +181,7 @@ def get_estimate_ids(user, db):
     elif 'read_team_records' in user["permissions"]:
         pass
     elif 'read_records' in user["permissions"]:
-        estimates_query = estimates_query.filter(Estimate.created_by == user["id"])
+        estimates_query = estimates_query.filter(Estimate.created_by_id == user["id"])
 
     estimate_obj = estimates_query.all()
 
@@ -202,7 +202,7 @@ def edit_estimate(estimate_data, user, db):
             .options(joinedload(Estimate.estimate_items))
             .filter(
                 Estimate.id == estimate_data.estimate_id,
-                Estimate.created_by == user["id"],
+                Estimate.created_by_id == user["id"],
                 Estimate.po_status == 'pending')
             .first()
     )

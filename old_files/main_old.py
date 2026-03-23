@@ -100,7 +100,7 @@ async def dashboard(request: Request, user: dict = Depends(get_current_user)):
     estimates_query = db.query(Estimate).order_by(Estimate.status.asc(), Estimate.estimate_date.desc())
     
     if user["role"] == "User":
-        estimates_query = estimates_query.filter(Estimate.created_by == user["id"])
+        estimates_query = estimates_query.filter(Estimate.created_by_id == user["id"])
     
     estimates = estimates_query.all()
     db.close()
@@ -170,7 +170,7 @@ async def create_estimate(
         services_cost=services_cost,
         status=status,
         estimate_date=estimate_date,
-        created_by=user["id"]
+        created_by_id=user["id"]
     )
 
     db.add(new_estimate)

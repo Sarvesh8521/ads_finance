@@ -101,7 +101,7 @@
                         {% if (
                             release_order.team_approval_status == 'pending' and
                             "edit_release_order" in user.permissions and
-                            release_order.created_by == user.id
+                            release_order.created_by_id == user.id
                         ) %}
                             <a href="/ads-finance/release-order/modify/{{ release_order.id }}"
                                class="bg-indigo-500 text-white px-3 py-1 rounded hover:bg-indigo-600 text-sm">

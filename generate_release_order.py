@@ -163,7 +163,7 @@ def generate_pdf2(release_order_id):
     c.setFont("Helvetica", 10)
     c.drawString(left_margin, details_y, "CS Name")
 
-    created_by = db.query(User).filter(User.id == release_order.created_by).first()          
+    created_by = db.query(User).filter(User.id == release_order.created_by_id).first()
     c.drawString(left_margin + 110, details_y, f':   {created_by.name}')
 
     FOOTER_HEIGHT = 40

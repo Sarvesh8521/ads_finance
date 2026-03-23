@@ -28,7 +28,7 @@ def get_insertion_orders(user, db):
     elif 'read_ro' in user["permissions"]:
         release_orders_query = release_orders_query.filter(
             or_(
-                ReleaseOrder.created_by == user["id"],
+                ReleaseOrder.created_by_id == user["id"],
                 ReleaseOrder.deliverable_by == user["id"]
             ),
         )
@@ -52,7 +52,7 @@ def create_insertion_order(io_data, user, db):
     elif 'read_team_records' in user["permissions"]:
         pass
     elif 'read_records' in user["permissions"]:
-        query = query.filter(Estimate.created_by == user["id"])
+        query = query.filter(Estimate.created_by_id == user["id"])
 
     estimate_obj = query.options(joinedload(Estimate.estimate_items)).first()
     if not estimate_obj:
@@ -116,7 +116,7 @@ def create_insertion_order(io_data, user, db):
         advertiser_name=estimate_item_obj.advertiser_name,
         estimate_item_id=estimate_item_obj.id,
         estimate_id=estimate_obj.id,
-        created_by=user["id"],
+        created_by_id=user["id"],
         insertion_items=json.dumps(item_list),
         insertion_amount_total = media_amount_total,
         media_amount_total = 0,
@@ -154,7 +154,7 @@ def get_io_for_modify(release_order_id, user, db):
                 .filter(
                     ReleaseOrder.id == release_order_id,
                     ReleaseOrder.io_approval_status == "pending"))
-    release_order_query = release_order_query.filter(ReleaseOrder.created_by == user["id"])
+    release_order_query = release_order_query.filter(ReleaseOrder.created_by_id == user["id"])
     release_order = release_order_query.first()
     if not release_order:
         raise HTTPException(400, "IO cannot be edited.. "
@@ -171,7 +171,7 @@ def edit_insertion_order_amount(release_order_data, user, db):
         .filter(
             ReleaseOrder.id == release_order_data.release_order_id,
             ReleaseOrder.io_approval_status == "pending"))
-    release_order_query = release_order_query.filter(ReleaseOrder.created_by == user["id"])
+    release_order_query = release_order_query.filter(ReleaseOrder.created_by_id == user["id"])
     release_order = release_order_query.first()
     if not release_order:
         raise HTTPException(400, "IO cannot be edited.. "

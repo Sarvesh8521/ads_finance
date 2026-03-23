@@ -30,7 +30,7 @@ class Estimate(Base):
     estimate_number = Column(String(50), unique=True, nullable=True)  
     estimate_date = Column(DateTime, nullable=True)
     status = Column(String, default="pending")
-    created_by = Column(Integer, ForeignKey("users.id"), nullable=False) 
+    created_by_id = Column(Integer, ForeignKey("users.id"), nullable=False)
     created_at = Column(DateTime, default=lambda: datetime.now(timezone.utc))
     pdf_path = Column(String, nullable=True)  
 
