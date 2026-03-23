@@ -136,3 +136,9 @@ async def edit_insertion_order_amount(
     return RedirectResponse(url="/ads-finance/home", status_code=303)
 
 
+@router.get("/insertion-order/download/{insertion_order_id}")
+async def download_io_pdf(insertion_order_id: int, request: Request, db: Session = Depends(get_db)):
+    pdf_file_response = await io_controllers.download_insertion_order(insertion_order_id, db, request.state.user)
+    return pdf_file_response
+
+
