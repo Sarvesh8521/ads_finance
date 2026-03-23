@@ -9,7 +9,7 @@ from apps.invoice.models import (Estimate, EstimateItem, ReleaseOrder, AgencySer
 from apps.user.models import User, Department
 from apps.helpers.order_numbers import get_order_number_txt
 from apps.helpers.date_utils import get_dt_now
-from server.celery_instance import generate_ro_task
+from server.celery_instance import generate_ro_task, generate_io_task
 from server.settings import PDF_DIRECTORY
 
 
@@ -242,6 +242,9 @@ def cs_approve_release_order(approval_data, user, db):
         raise HTTPException(status_code=404, detail="Insertion Order Not Found")
     if approval_data.insertion_order_approval == 1:
         insertion_order.io_approval_status = 'approved'
+        dt_now = get_dt_now()
+        timestamp = dt_now.strftime("%d%m%y_%H%M%S")
+        insertion_order.filename = f"insertion_order_{insertion_order.insertion_order_number}_{timestamp}.pdf"
     elif approval_data.insertion_order_approval == 0:
         insertion_order.io_approval_status = 'rejected'
         insertion_order.estimate.released_amount = (insertion_order.estimate.released_amount
@@ -250,4 +253,37 @@ def cs_approve_release_order(approval_data, user, db):
     insertion_order.io_approval_date = get_dt_now()
     db.commit()
     db.refresh(insertion_order)
+    if approval_data.insertion_order_approval == 1:
+        generate_io_task.delay(insertion_order.id)
     return insertion_order
+
+
+async def download_insertion_order(insertion_order_id: int, db, user: dict):
+    insertion_order_query = db.query(ReleaseOrder).filter(ReleaseOrder.id == insertion_order_id)
+    insertion_order = insertion_order_query.first()
+    if not insertion_order:
+        raise HTTPException(status_code=404, detail="Insertion Order not found.")
+    
+    if insertion_order.io_approval_status == 'pending':
+        raise HTTPException(status_code=400, detail="Insertion Order is still pending and cannot be downloaded.")
+        
+    if not insertion_order.insertion_order_number_text:
+        raise HTTPException(
+            400,
+            "Insertion Order has no IO number yet."
+        )
+
+    upload_dir: str = insertion_order.pdf_path
+    filename: str = insertion_order.filename
+    if not filename:
+        raise HTTPException(status_code=404, detail="PDF filename not found in database.")
+        
+    pdf_filepath: str = os.path.join(upload_dir, filename)
+
+    from apps.helpers.download_helpers import wait_for_file
+    from fastapi.responses import StreamingResponse
+    file_ready = await wait_for_file(pdf_filepath)
+    if not file_ready:
+        raise HTTPException(status_code=404, detail="PDF file missing from disk.")
+    return StreamingResponse(open(pdf_filepath, mode="rb"), media_type="application/pdf",
+                             headers={"Content-Disposition": f'inline; filename="{filename}"'})
