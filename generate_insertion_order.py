@@ -169,13 +169,13 @@ def generate_insertion_order_pdf(release_order_id):
     details_y -= 15
     c.drawString(left_margin, details_y, "Approved By")
 
-    team_lead_name = "N/A"
-    if hasattr(release_order, "team_lead") and release_order.team_lead:
-        team_lead_obj = db.query(User).filter(User.id == release_order.team_lead).first()
-        if team_lead_obj:
-            team_lead_name = team_lead_obj.name
+    approved_by_name = "N/A"
+    if release_order.io_approval_by_id:
+        approved_by_obj = db.query(User).filter(User.id == release_order.io_approval_by_id).first()
+        if approved_by_obj:
+            approved_by_name = approved_by_obj.name
 
-    c.drawString(left_margin + 110, details_y, f':   {team_lead_name}')
+    c.drawString(left_margin + 110, details_y, f':   {approved_by_name}')
 
     FOOTER_HEIGHT = 40
     available_space = details_y - border_margin - FOOTER_HEIGHT - 20 
