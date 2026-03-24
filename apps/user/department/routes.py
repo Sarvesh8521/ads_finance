@@ -6,6 +6,7 @@ from apps.user.department import controllers as dept_controllers
 from apps.user.models import Department, User, Role
 from server.db import get_db
 from fastapi.templating import Jinja2Templates
+from apps.user.department.startup_events import load_departments_for_app
 
 templates = Jinja2Templates(directory="templates")
 
@@ -46,6 +47,7 @@ async def create_department(request: Request, db: Session = Depends(get_db)):
     form = await request.form()
     try:
         dept_controllers.create_department(form, db)
+        load_departments_for_app(request.app)
     except ValueError as e:
         context = {
             "request": request,
@@ -71,8 +73,7 @@ async def edit_department_form(department_id: int, request: Request, db: Session
     )
     selected_team_lead_ids = [
         u.id
-        for u in department.users
-        if u.role and u.role.name == "Team Lead"
+        for u in department.team_leads
     ]
     context = {
         "request": request,
@@ -95,6 +96,7 @@ async def edit_department(department_id: int, request: Request, db: Session = De
         raise HTTPException(status_code=404, detail="Department not found")
     try:
         dept_controllers.update_department(department, form, db)
+        load_departments_for_app(request.app)
     except ValueError as e:
         context = {
             "request": request,
