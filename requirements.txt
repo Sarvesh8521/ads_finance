@@ -15,4 +15,5 @@ python-magic==0.4.27
 babel==2.17.0
 pandas==2.3.3
 openpyxl
+num2words==0.5.14
 
