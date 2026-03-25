@@ -12,7 +12,7 @@ from apps.invoice.models import Estimate
 from apps.user.models import User
 
 
-def generate_estimate_pdf(estimate_id):
+def generate_estimate_pdf(estimate_id, test=False):
     db = next(get_db())
     estimate = db.query(Estimate).options(
         joinedload(Estimate.advertiser),
@@ -27,7 +27,7 @@ def generate_estimate_pdf(estimate_id):
         return "Estimate not found"
 
     created_by = db.query(User.name).filter(User.id == estimate.created_by_id).first()
-    c = canvas.Canvas(pdf_filename, pagesize=A4)
+    c = canvas.Canvas("estimate.pdf" if test else pdf_filename, pagesize=A4)
     next_y = draw_header(c, "E  S  T  I  M  A  T  E")
     next_y = draw_client_estimate_block(c, next_y, estimate, created_by)
     next_y = draw_estimate_table(c, next_y)
