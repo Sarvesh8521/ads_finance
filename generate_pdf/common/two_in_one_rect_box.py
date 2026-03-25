@@ -1,17 +1,12 @@
-from generate_pdf.common.text_lines import wrap_text_lines
 from generate_pdf.common.page import width, height, border_margin
 
 
-def draw_two_in_one_rect_box(c, start_y, left_lines, right_lines):
+def draw_two_in_one_rect_box(c, start_y, wrapped_left, wrapped_right):
     c.setFont("Helvetica-Bold", 9)
     padding = 8
     line_height = 12
     current_y = start_y - 15
-
     block_width = width - (2 * border_margin)
-    available_width = (block_width / 2) - (2 * padding)
-    wrapped_left = wrap_text_lines(c, left_lines, available_width)
-    wrapped_right = wrap_text_lines(c, right_lines, available_width)
 
     left_index = 0
     right_index = 0
