@@ -46,12 +46,14 @@ def draw_two_in_one_rect_box(c, start_y, left_lines, right_lines):
 
         # ===== DRAW LEFT =====
         for line in left_chunk:
-            c.drawString(left_x, y_left, line)
+            if line:
+                c.drawString(left_x, y_left, line)
             y_left -= line_height
 
         # ===== DRAW RIGHT =====
         for line in right_chunk:
-            c.drawString(right_x, y_right, line)
+            if line:
+                c.drawString(right_x, y_right, line)
             y_right -= line_height
 
         # ===== MOVE INDEX =====

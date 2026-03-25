@@ -6,7 +6,7 @@ def draw_client_estimate_block(c, start_y):
         "Client’s Bill-To Address,",
         "Adhook Marketing",
         "01, Samrudhi Bunglow, Next To Siddhatek CHS, Pandurangm Anant Nagar, Phoolpada Road, Virar - 401305.",
-        ""
+        "",
         "Brand: Paid Media",
         "Client E-mail: amit@upstreetmarketing.com",
         "Client PAN: GHJKP4526T",

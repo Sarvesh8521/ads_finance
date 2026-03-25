@@ -21,6 +21,10 @@ def wrap_text_lines(c, lines, max_width, font_name="Helvetica-Bold", font_size=9
     wrapped_lines = []
 
     for line in lines:
+        if not line.strip():
+            wrapped_lines.append("")  # keep blank line
+            continue
+
         words = line.split(" ")
 
         current_line = ""
