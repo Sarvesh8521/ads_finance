@@ -30,7 +30,7 @@ def generate_estimate_pdf(estimate_id, test=False):
     c = canvas.Canvas("estimate.pdf" if test else pdf_filename, pagesize=A4)
     next_y = draw_header(c, "E  S  T  I  M  A  T  E")
     next_y = draw_client_estimate_block(c, next_y, estimate, created_by)
-    next_y = draw_estimate_table(c, next_y)
+    next_y = draw_estimate_table(c, next_y, estimate)
 
     c.save()
 
