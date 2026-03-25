@@ -34,3 +34,4 @@ docker/prod/nginx/privkey.pem
 docker/local/nginx/mkcert_shortcut.lnk
 
 files/client_list_1_cleaned.xlsx
+estimate.pdf
