@@ -4,8 +4,16 @@ from reportlab.platypus import Paragraph, Table, TableStyle
 from generate_pdf.common.page import border_margin, height
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
+from reportlab.pdfbase.pdfmetrics import registerFontFamily
 
 pdfmetrics.registerFont(TTFont("NotoSans", "NotoSans-Regular.ttf"))
+pdfmetrics.registerFont(TTFont("NotoSans-Bold", "NotoSans-Bold.ttf"))
+
+registerFontFamily(
+    "NotoSans",
+    normal="NotoSans",
+    bold="NotoSans-Bold",
+)
 
 
 def get_pdf_table_data(body, horizontal_alignments, bold):
@@ -25,7 +33,7 @@ def get_pdf_table_data(body, horizontal_alignments, bold):
         for col_idx, cell in enumerate(row):
             cell_value = str(cell)
             align = horizontal_alignments[col_idx]
-            is_bold = bold[row_idx] if row_idx < len(bold) else False
+            is_bold = bold[col_idx] if col_idx < len(bold) else False
             para_text = (f'<para alignment="{align}"><b>{cell_value}</b></para>' if is_bold
                          else f'<para alignment="{align}">{cell_value}</para>')
             row_data.append(Paragraph(para_text, table_text_style))

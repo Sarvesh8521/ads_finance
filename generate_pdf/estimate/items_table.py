@@ -36,9 +36,12 @@ def draw_estimate_table(c, start_y, estimate):
     grand_total = subtotal_before_tax + cgst + sgst
 
 
-    header_rows = get_pdf_table_data([["Particulars/ Description", "Amount (NET)"]], ["center"] * 2, [True])
+    header_rows = get_pdf_table_data(
+        [["Particulars/ Description", "Amount (NET)"]],
+        ["center", "center"],
+        [True, True])
     item_rows = get_pdf_table_data(table_items, ["left", "left"],
-                                   [False] * len(table_items))
+                                   [True, True])
 
     summary_rows = get_pdf_table_data(
         ([["Agency Fee", lac_format(total_agency_fee)]] if total_agency_fee > 0 else []) + [
@@ -48,7 +51,7 @@ def draw_estimate_table(c, start_y, estimate):
         ["Grand Total", lac_format(grand_total)]
     ],
         ["right", "left"],
-        [False, True]
+        [True, True]
     )
     table_rows = header_rows + item_rows
     table_width = width - (2 * border_margin)
