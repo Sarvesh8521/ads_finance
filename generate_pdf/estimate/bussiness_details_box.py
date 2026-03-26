@@ -50,4 +50,4 @@ def draw_bussiness_details_box(c, start_y):
         c.drawString(border_margin, current_y, line)
         current_y -= text_gap
 
-    return current_y - padding_bottom
+    return current_y

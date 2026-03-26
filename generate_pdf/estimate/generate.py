@@ -5,6 +5,7 @@ from sqlalchemy.orm import joinedload
 from generate_pdf.common.text_lines import wrap_text_lines
 from generate_pdf.estimate.client_agency_info_box import draw_client_estimate_block
 from generate_pdf.estimate.bussiness_details_box import draw_bussiness_details_box
+from generate_pdf.estimate.terms_and_conditions_box import draw_estimate_tnc
 from generate_pdf.common.header import draw_header
 from generate_pdf.estimate.items_table import draw_estimate_table
 from server.settings import PDF_DIRECTORY
@@ -33,6 +34,7 @@ def generate_estimate_pdf(estimate_id, test=False):
     next_y = draw_client_estimate_block(c, next_y, estimate, created_by)
     next_y = draw_estimate_table(c, next_y, estimate)
     next_y = draw_bussiness_details_box(c, next_y)
+    next_y = draw_estimate_tnc(c, next_y)
 
     c.save()
 
