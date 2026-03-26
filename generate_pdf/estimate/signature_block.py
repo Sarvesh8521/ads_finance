@@ -9,7 +9,7 @@ def draw_signature_block(c, start_y):
     block_width = width - (2 * border_margin)
 
     # ===== CHECK FIT =====
-    if start_y - block_height < border_margin:
+    if start_y - block_height < (border_margin+50):
         c.showPage()
         c.setFont("Helvetica-Bold", 9)
         start_y = height - border_margin - 20

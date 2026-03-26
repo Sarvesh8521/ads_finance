@@ -9,6 +9,7 @@ from generate_pdf.estimate.terms_and_conditions_box import draw_estimate_tnc
 from generate_pdf.common.header import draw_header
 from generate_pdf.estimate.items_table import draw_estimate_table
 from generate_pdf.estimate.signature_block import draw_signature_block
+from generate_pdf.common.footer import draw_footer
 from server.settings import PDF_DIRECTORY
 from server.db import get_db
 from apps.invoice.models import Estimate
@@ -37,6 +38,7 @@ def generate_estimate_pdf(estimate_id, test=False):
     next_y = draw_bussiness_details_box(c, next_y)
     next_y = draw_estimate_tnc(c, next_y)
     next_y = draw_signature_block(c, next_y)
+    draw_footer(c)
 
     c.save()
 
