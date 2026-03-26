@@ -2,6 +2,10 @@ from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib import colors
 from reportlab.platypus import Paragraph, Table, TableStyle
 from generate_pdf.common.page import border_margin, height
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
+
+pdfmetrics.registerFont(TTFont("NotoSans", "NotoSans-Regular.ttf"))
 
 
 def get_pdf_table_data(body, horizontal_alignments, bold):
@@ -9,6 +13,7 @@ def get_pdf_table_data(body, horizontal_alignments, bold):
     table_text_style = ParagraphStyle(
         "TableText",
         parent=styles["Normal"],
+        fontName="NotoSans",
         fontSize=8,
         leading=10,
         wordWrap='LTR',

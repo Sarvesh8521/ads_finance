@@ -1,5 +1,5 @@
 from num2words import num2words
-from apps.helpers.number_formating import lac_format
+from generate_pdf.common.numbers import lac_format
 from generate_pdf.common.page import width, border_margin
 from generate_pdf.common.table import get_pdf_table_data, draw_table
 
@@ -37,12 +37,12 @@ def draw_estimate_table(c, start_y, estimate):
         ["IGST - 18% (Output Tax)", "", igst_str],
         ["Total Payable", "", total_str]
     ],
-        ["center", "right", "left"],
+        ["right", "right", "left"],
         [False, True, True]
     )
     table_rows = header_rows + item_rows
     table_width = width - (2 * border_margin)
     col_widths = [table_width * 0.1, table_width * 0.6, table_width * 0.3]
     next_y = draw_table(c, start_y, table_rows, col_widths, [1, 1, 1], True)
-    next_y = draw_table(c, next_y, summary_rows, col_widths, [0, 1, 1], False)
+    next_y = draw_table(c, next_y, summary_rows, col_widths, [2, 1], False)
     return next_y

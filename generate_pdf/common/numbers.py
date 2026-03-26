@@ -15,8 +15,8 @@ def lac_format(num):
             formatted_integer = last_three
 
         if is_integer:
-            return f"Rs. {formatted_integer}"
+            return f"₹ {formatted_integer}"
         else:
-            return f"Rs. {formatted_integer}.{decimal_part}"
+            return f"₹ {formatted_integer}.{decimal_part}"
     except (ValueError, TypeError):
         return num
