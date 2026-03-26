@@ -1,7 +1,7 @@
 from generate_pdf.common.page import width, height, border_margin
 
 
-def draw_signature_block(c, start_y):
+def draw_signature_block(c, start_y, estimate):
     block_height = 150
     padding = 10
     line_gap = 12
@@ -52,7 +52,18 @@ def draw_signature_block(c, start_y):
     c.drawString(right_x, y_right, "go-ahead.")
     y_right -= line_gap
 
-    c.drawString(right_x, y_right, "For________________________")
+    c.drawString(right_x, y_right, f"For {estimate.advertiser.name}")
+    prefix_width = c.stringWidth("For", "Helvetica-Bold", 9)
+    name_width = c.stringWidth(estimate.advertiser.name, "Helvetica-Bold", 9)
+
+    # Start & end of underline
+    line_start_x = right_x + prefix_width
+    line_end_x = line_start_x + name_width + 5
+
+    # Draw underline (slightly below text)
+    c.setLineWidth(0.5)
+    c.line(line_start_x, y_right - 2, line_end_x, y_right - 2)
+
     y_right -= 75
 
     c.setFont("Helvetica-Bold", 9)
