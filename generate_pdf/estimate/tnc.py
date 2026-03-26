@@ -44,7 +44,7 @@ terms_and_conditions = [
         'For clarity, the term "digital" means a non-editable PDF document digitally signed and sent to the '
         'Client electronically.',
 
-        ". In case of any cancellation by client, the Agency is entitled to all the costs (including its "
+        "In case of any cancellation by client, the Agency is entitled to all the costs (including its "
         "supervision fee, Commission, margin if any) as per the pre approved estimate for the goods and/or "
         "the services rendered in connection with Agency’s performance.",
     ]
