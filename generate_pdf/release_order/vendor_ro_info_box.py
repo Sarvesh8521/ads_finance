@@ -1,0 +1,28 @@
+from generate_pdf.common.two_in_one_rect_box import draw_two_in_one_rect_box
+from generate_pdf.common.text_lines import wrap_text_lines
+from generate_pdf.common.page import width, border_margin
+
+
+def draw_vendor_ro_info_box(c, start_y, release_order):
+    release_order_approval_date = release_order.finance_approval_date.strftime("%d-%m-%Y")
+    left_lines = [
+        "Chitranshi Media & IT Services,",
+        "16, Gokul Village Road, Gokul Village, Sector 9, Udaipur – 313002, Rajasthan",
+    ]
+
+    right_lines = [
+        f"Purchase Order No.: {release_order.release_order_number_text}",
+        f"Issue Date: {release_order_approval_date}",
+        "Job No.: RFP",
+        "Vendor Code: ---",
+        "GST No.",
+    ]
+    padding = 8
+    block_width = width - (2 * border_margin)
+    available_width = (block_width / 2) - (2 * padding)
+    wrapped_left = wrap_text_lines(c, left_lines, available_width)
+    wrapped_right = wrap_text_lines(c, right_lines, available_width)
+    if len(wrapped_left) > len(wrapped_right):
+        wrapped_right = wrapped_right[0:2] + [""]*(len(wrapped_left) - len(wrapped_right)) + wrapped_right[2:]
+    current_y = draw_two_in_one_rect_box(c, start_y, wrapped_left, wrapped_right)
+    return current_y

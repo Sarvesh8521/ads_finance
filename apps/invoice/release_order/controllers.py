@@ -114,6 +114,7 @@ def finance_approve_release_order(approval_data, user, db):
 
     if approval_data.release_order_approval == 1:
         release_order.finance_approval_status = 'approved'
+        release_order.finance_approval_date = datetime.datetime.now()
         release_order.vendor_payment_status = 'unpaid'
     elif approval_data.release_order_approval == 0:
         release_order.finance_approval_status = 'rejected'
