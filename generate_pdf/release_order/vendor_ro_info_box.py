@@ -6,9 +6,12 @@ from generate_pdf.common.page import width, border_margin
 def draw_vendor_ro_info_box(c, start_y, release_order):
     release_order_approval_date = release_order.finance_approval_date.strftime("%d-%m-%Y")
     left_lines = [
-        "Chitranshi Media & IT Services,",
-        "16, Gokul Village Road, Gokul Village, Sector 9, Udaipur – 313002, Rajasthan",
+        f"{release_order.vendor.name}",
     ]
+    vendor_address = release_order.vendor.address
+    if vendor_address:
+        left_lines.append(f"{vendor_address}")
+
 
     right_lines = [
         f"Purchase Order No.: {release_order.release_order_number_text}",

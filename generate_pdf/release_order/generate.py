@@ -6,6 +6,7 @@ from generate_pdf.common.text_lines import wrap_text_lines
 from generate_pdf.common.header import draw_header
 from generate_pdf.common.footer import draw_footer
 from generate_pdf.release_order.vendor_ro_info_box import draw_vendor_ro_info_box
+from generate_pdf.release_order.campaign_info_box import draw_campaign_info_box
 from server.db import get_db
 from apps.invoice.models import ReleaseOrder
 from apps.user.models import User
@@ -33,6 +34,7 @@ def generate_release_order_pdf(release_order_id, test=False):
     c = canvas.Canvas("release_order.pdf" if test else pdf_filename, pagesize=A4)
     next_y = draw_header(c, "P U R C H A S E    O R D E R")
     next_y = draw_vendor_ro_info_box(c, next_y, release_order)
+    next_y = draw_campaign_info_box(c, next_y, release_order)
     draw_footer(c)
 
     c.save()
