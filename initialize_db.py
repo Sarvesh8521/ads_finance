@@ -149,6 +149,7 @@ def create_dummy_users():
         {"name": "Lalit Kataria", "role": "Team Lead", "email": "lalit@auburnsolutions.com",},
 
         {"name": "Finance", "role": "Finance", "email": "accounts@auburnsolutions.com"},
+        {"name": "Admin", "role": "Admin", "email": "admin@auburnsolutions.com"},
     ]
 
     for user in dummy_users:
