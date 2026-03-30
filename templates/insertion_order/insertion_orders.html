@@ -93,7 +93,7 @@
                         {% if (
                         "approve_insertion_order" in user.permissions
                         and insertion_order.io_approval_status == 'pending') %}
-                        <a href="/ads-finance/insertion-order/cs-approval/{{ insertion_order.id }}"
+                        <a href="/ads-finance/insertion-order/approval/{{ insertion_order.id }}"
                             class="bg-orange-500 text-white px-3 py-1 rounded hover:bg-orange-600 text-sm">
                             <span>Check Approval</span>
                         </a>

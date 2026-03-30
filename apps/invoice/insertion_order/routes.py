@@ -77,7 +77,7 @@ async def get_pending_cs_approval_insertion_orders(request: Request, db: Session
     return templates.TemplateResponse("insertion_order/pending_cs_approval_insertion_orders.html", context)
 
 
-@router.get("/insertion-order/cs-approval/{insertion_order_id}", dependencies=[Depends(PermissionCheck())])
+@router.get("/insertion-order/approval/{insertion_order_id}", dependencies=[Depends(PermissionCheck())])
 async def get_pending_team_approval_insertion_order(insertion_order_id: int, request: Request,
                                                   db: Session = Depends(get_db)):
     insertion_order = io_controllers.get_pending_cs_approval_insertion_order(insertion_order_id, request.state.user, db)

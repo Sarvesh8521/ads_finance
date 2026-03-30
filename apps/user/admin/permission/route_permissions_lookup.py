@@ -30,7 +30,7 @@ ROUTE_PERMISSIONS_LOOKUP = {
 
     "/insertion-order/approvals": "approve_insertion_order",
 
-    "/insertion-order/cs-approval/{insertion_order_id}": "approve_insertion_order",
+    "/insertion-order/approval/{insertion_order_id}": "approve_insertion_order",
 
     "/insertion-order/cs-approve": "approve_insertion_order",
 
