@@ -55,6 +55,9 @@
                     <div class="flex flex-wrap justify-center gap-2">
                         <span>{{ insertion_order.insertion_order_number_text }}</span>
                         <span>{{ insertion_order.estimate.estimate_number_text }}</span>
+                        {% if insertion_order.order_type == 'release_order' %}
+                        <span>{{ insertion_order.release_order_number_text }}</span>
+                        {% endif %}
                     </div>
                 </td>
                 <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3
@@ -80,16 +83,6 @@
                         </a>
                         {% endif %}
 
-                        {% if insertion_order.io_approval_status == 'approved'
-                              and insertion_order.order_type == 'insertion_order'
-                              and "create_release_order" in user.permissions %}
-                        <a href="/ads-finance/release-order/create/{{ insertion_order.id }}"
-                           class="flex-1 text-center bg-orange-500 text-white px-3 py-1
-                                   rounded hover:bg-orange-600 text-sm">
-                            <span>Create RO</span>
-                        </a>
-                        {% endif %}
-
                         {% if insertion_order.io_approval_status == 'approved'%}
                         <a href="/ads-finance/insertion-order/download/{{ insertion_order.id }}"
                            target="_blank" rel="noopener"
@@ -97,6 +90,26 @@
                                    rounded hover:bg-indigo-600 text-sm">
                             <span>Download IO</span>
                         </a>
+                        {% endif %}
+
+                        {% if insertion_order.io_approval_status == 'approved'
+                              and insertion_order.order_type == 'insertion_order'
+                              and "create_release_order" in user.permissions %}
+                        <a href="/ads-finance/release-order/create/{{ insertion_order.id }}"
+                           class="flex-1 text-center bg-blue-500 text-white px-3 py-1
+                                   rounded hover:bg-blue-600 text-sm">
+                            <span>Create RO</span>
+                        </a>
+                        {% endif %}
+
+                        {% if (insertion_order.order_type == 'release_order'
+                                and insertion_order.finance_approval_status == 'approved') %}
+                            <a href="/ads-finance/release-order/download/{{ insertion_order.id }}"
+                               target="_blank" rel="noopener"
+                               class="flex-1 text-center bg-green-500 text-white px-3 py-1
+                                      rounded hover:bg-green-600 text-sm">
+                                <span>Download RO</span>
+                            </a>
                         {% endif %}
 
                         {% if insertion_order.order_type == 'insertion_order' %}
@@ -107,7 +120,8 @@
                         </a>
                         {% endif %}
 
-                        {% if insertion_order.order_type == 'release_order' %}
+                        {% if (insertion_order.order_type == 'release_order'
+                               and insertion_order.finance_approval_status == 'pending') %}
                             <span>RO Generated</span>
                         {% endif %}
                     </div>
