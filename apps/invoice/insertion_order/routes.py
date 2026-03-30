@@ -47,6 +47,7 @@ async def create_insertion_order_form(
         "estimate_ids": estimate_ids,
         "team_lead_ids": team_lead_ids,
         "pre_selected_estimate_id": estimate_id,
+        "departments": request.app.state.departments
     }
     return templates.TemplateResponse("insertion_order/insertion_order_form.html", context)
 
@@ -72,7 +73,8 @@ async def get_pending_cs_approval_insertion_orders(request: Request, db: Session
         "active_page": "cs_approval_insertion_orders",
         "role": request.state.user["role"],
         "user": request.state.user,
-        "insertion_orders": insertion_orders
+        "insertion_orders": insertion_orders,
+        "departments": request.app.state.departments
     }
     return templates.TemplateResponse("insertion_order/pending_cs_approval_insertion_orders.html", context)
 
@@ -120,6 +122,7 @@ async def get_edit_insertion_order_form(insertion_order_id: int, request: Reques
         "remaining_amount": remaining_amount,
         "estimate_number_text": estimate_number_text,
         "team_lead_ids": team_lead_ids,
+        "departments": request.app.state.departments
     }
     return templates.TemplateResponse("insertion_order/insertion_order_edit_form.html", context)
 
