@@ -75,16 +75,13 @@ def create_insertion_order(io_data, user, db):
 
     item_list = []
     media_amount_total = 0
-    site_name = io_data.items["site_name"]
-    ad_unit = io_data.items["ad_unit"]
-    buying_type = io_data.items["buying_type"]
-    row_count = len(site_name)
+    particulars = io_data.items["particulars"]
+    media_cost = io_data.items["media_cost"]
+    row_count = len(media_cost)
     for i in range(row_count):
-        media_amount_total += io_data.items["media_cost"][i]
+        media_amount_total += media_cost[i]
         item = {
-            "site_name": site_name[i],
-            "ad_unit": ad_unit[i],
-            "buying_type": buying_type[i],
+            "particulars": particulars[i],
             "media_cost": float(io_data.items["media_cost"][i]),
         }
         item_list.append(item)

@@ -4,22 +4,22 @@ function addReleaseOrderMediaItem(media_rows=null) {
     let site_name_val = "";
     let ad_unit_val = "";
     let buying_type_val = "";
-    let particular_type_val = "";
+    let particulars_type_val = "";
     let media_cost_val = "";
     if (media_rows){
         site_name_val = `value="${media_rows.site_name}"`;
         ad_unit_val = `value="${media_rows.ad_unit}"`;
         buying_type_val = `value="${media_rows.buying_type}"`;
-        particular_type_val = `value="${media_rows.particular}"`;
+        particulars_type_val = `value="${media_rows.particulars}"`;
         media_cost_val = `value="${media_rows.media_cost}"`;
     }
 
 
     row.innerHTML = `
         <td>
-            <input type="text" name="particular[]" placeholder="Particular/Description"
+            <input type="text" name="particulars[]" placeholder="Particular/Description"
                    class="w-full p-2 border border-gray-300 rounded required-toggleable-inp"
-                   ${particular_type_val} required>
+                   ${particulars_type_val} required>
         </td>
         <td>
             <input type="number" name="release_amount[]" placeholder="Media Cost"
