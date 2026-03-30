@@ -104,7 +104,7 @@ def create_insertion_order(io_data, user, db):
     estimate_obj.released_amount = estimate_obj.released_amount + media_amount_total
     estimate_item_obj.status = 'review'
     estimate_item_obj.released_by = user['id']
-
+    item_list_json = json.dumps(item_list)
     release_order_obj = ReleaseOrder(
         order_type="insertion_order",
         vendor_id=vendor_obj.id,
@@ -114,13 +114,15 @@ def create_insertion_order(io_data, user, db):
         estimate_item_id=estimate_item_obj.id,
         estimate_id=estimate_obj.id,
         created_by_id=user["id"],
-        insertion_items=json.dumps(item_list),
+        insertion_items=item_list_json,
+        release_items=item_list_json,
         insertion_amount_total = media_amount_total,
-        media_amount_total = 0,
+        media_amount_total = media_amount_total,
         gst_rate=18,
         pdf_path=os.path.join(PDF_DIRECTORY, "ReleaseOrders"),
     )
     release_order_obj.io_approval_by_id = io_data.io_approval_by_id
+    release_order_obj.team_approval_by_id = io_data.team_lead_id
 
     estimate_item_obj.release_orders.append(release_order_obj)
     dt_now = datetime.datetime.now()
@@ -248,6 +250,7 @@ def cs_approve_release_order(approval_data, user, db):
                                                         - insertion_order.insertion_amount_total)
     insertion_order.io_approval_by_id = user['id']
     insertion_order.io_approval_date = get_dt_now()
+    insertion_order.order_type = 'release_order'
     db.commit()
     db.refresh(insertion_order)
     if approval_data.insertion_order_approval == 1:
