@@ -21,8 +21,16 @@ class InsertionOrderCreationFormData(BaseModel):
                 site_name: List[str] = Form(..., alias="site_name[]"),
                 ad_unit: List[str] = Form(..., alias="ad_unit[]"),
                 buying_type: List[str] = Form(..., alias="buying_type[]"),
-                release_amount: List[int] = Form(..., alias="release_amount[]")):
-        items = {'site_name': site_name, 'ad_unit': ad_unit, 'buying_type': buying_type, 'media_cost': release_amount}
+                release_amount: List[int] = Form(..., alias="release_amount[]"),
+                particulars: List[int] = Form(..., alias="particulars[]"),
+                ):
+        items = {
+            'site_name': site_name,
+            'ad_unit': ad_unit,
+            'buying_type': buying_type,
+            'particulars': particulars,
+            'media_cost': release_amount
+        }
         return cls(vendor_id=vendor_id, estimate_id=estimate_id, estimate_item_id=estimate_item_id,
                    io_approval_by_id=io_approval_by_id, department_id=department_id, team_lead_id=team_lead_id,
                    estimate_item_type=estimate_item_type, items=items)
@@ -41,8 +49,16 @@ class InsertionOrderModifyFormData(BaseModel):
                 io_approval_by_id: int = Form(...),
                 ad_unit: List[str] = Form(..., alias="ad_unit[]"),
                 buying_type: List[str] = Form(..., alias="buying_type[]"),
-                release_amount: List[int] = Form(..., alias="release_amount[]")):
-        items = {'site_name': site_name, 'ad_unit': ad_unit, 'buying_type': buying_type, 'media_cost': release_amount}
+                release_amount: List[int] = Form(..., alias="release_amount[]"),
+                particulars: List[int] = Form(..., alias="particulars[]"),
+                ):
+        items = {
+            'site_name': site_name,
+            'ad_unit': ad_unit,
+            'buying_type': buying_type,
+            'media_cost': release_amount,
+            'particulars': particulars
+        }
         return cls(release_order_id=release_order_id, io_approval_by_id=io_approval_by_id,
                    team_lead_id=team_lead_id, department_id=department_id,items=items)
 
