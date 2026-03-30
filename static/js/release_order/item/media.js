@@ -4,30 +4,22 @@ function addReleaseOrderMediaItem(media_rows=null) {
     let site_name_val = "";
     let ad_unit_val = "";
     let buying_type_val = "";
+    let particular_type_val = "";
     let media_cost_val = "";
     if (media_rows){
         site_name_val = `value="${media_rows.site_name}"`;
         ad_unit_val = `value="${media_rows.ad_unit}"`;
         buying_type_val = `value="${media_rows.buying_type}"`;
+        particular_type_val = `value="${media_rows.particular}"`;
         media_cost_val = `value="${media_rows.media_cost}"`;
     }
 
 
     row.innerHTML = `
         <td>
-            <input type="text" name="site_name[]" placeholder="Site name"
+            <input type="text" name="particular[]" placeholder="Particular/Description"
                    class="w-full p-2 border border-gray-300 rounded required-toggleable-inp"
-                   ${site_name_val} required>
-        </td>
-        <td>
-            <input type="text" name="ad_unit[]" placeholder="Ad unit"
-                   class="w-full p-2 border border-gray-300 rounded required-toggleable-inp"
-                   ${ad_unit_val} required>
-        </td>
-        <td>
-            <input type="text" name="buying_type[]" placeholder="Buying Type"
-                   class="w-full p-2 border border-gray-300 rounded required-toggleable-inp"
-                   ${buying_type_val} required>
+                   ${particular_type_val} required>
         </td>
         <td>
             <input type="number" name="release_amount[]" placeholder="Media Cost"
@@ -37,7 +29,7 @@ function addReleaseOrderMediaItem(media_rows=null) {
         </td>
         <td class="text-center border-r border-gray-300 border-l border-gray-300">
             <button type="button" onclick="removeReleaseOrderMediaItem(this)"
-                class="ml-[0.2rem] group w-8 h-8 flex items-center justify-center border border-red-500
+                class="ml-[0.4rem] group w-8 h-8 flex items-center justify-center border border-red-500
                 text-red-500 rounded-full hover:bg-red-100 transition"
                 title="Remove">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 transition-colors duration-200 group-hover:text-red-700"
