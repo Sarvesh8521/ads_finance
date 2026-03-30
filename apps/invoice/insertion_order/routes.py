@@ -2,7 +2,7 @@ import json
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
 from sqlalchemy.orm import Session
-from server.settings import templates
+from templating import templates
 from server.db import get_db
 from apps.user.admin.permission.services import PermissionCheck
 from apps.invoice.estimate import controllers as estimate_controllers
@@ -13,7 +13,7 @@ from apps.helpers.number_formating import lac_format
 from .schemas import InsertionOrderCreationFormData, InsertionOrderModifyFormData, InsertionOrderApprovalData
 
 router = APIRouter(tags=["Insertion Order"])
-templates.env.filters['lac_format'] = lac_format
+
 
 
 @router.get("/insertion-orders", response_class=HTMLResponse)
