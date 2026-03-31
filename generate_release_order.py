@@ -176,9 +176,7 @@ def generate_pdf2(release_order_id):
         media_cost = float(item["media_cost"])
         media_cost_gst_amount = media_cost + (media_cost * 0.18)
         item_rows.append([
-            item["site_name"],
-            item["ad_unit"],
-            item["buying_type"],
+            item["particulars"],
             f"{media_cost:.2f}",
             f"{media_cost_gst_amount:.2f}"
         ])
@@ -187,7 +185,7 @@ def generate_pdf2(release_order_id):
     col_widths = get_col_widths(width, border_margin, [0.25, 0.20, 0.15, 0.20, 0.20])
 
     header_data = get_pdf_table_data(
-        [["Site Name", "Ad Unit", "Buying Type", "Media Cost", "Total Cost (GST inc.)"]],
+        [["Particulars/Description", "Media Cost", "Total Cost (GST inc.)"]],
         ["center"] * 5,
         [True]
     )
