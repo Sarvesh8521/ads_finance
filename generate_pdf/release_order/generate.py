@@ -7,6 +7,7 @@ from generate_pdf.common.header import draw_header
 from generate_pdf.common.footer import draw_footer
 from generate_pdf.release_order.vendor_ro_info_box import draw_vendor_ro_info_box
 from generate_pdf.release_order.campaign_info_box import draw_campaign_info_box
+from generate_pdf.release_order.ro_items_table import draw_ro_items_table
 from server.db import get_db
 from apps.invoice.models import ReleaseOrder
 from apps.user.models import User
@@ -26,6 +27,7 @@ def generate_release_order_pdf(release_order_id, test=False):
 
     if release_order.finance_approval_status != "approved" \
        or not release_order.release_order_number_text:
+        print("DEBUG: RO not available / RO not approved =>", release_order)
         return "RO not available / RO not approved"
 
     os.makedirs(release_order.pdf_path, exist_ok=True)
@@ -35,6 +37,7 @@ def generate_release_order_pdf(release_order_id, test=False):
     next_y = draw_header(c, "P U R C H A S E    O R D E R")
     next_y = draw_vendor_ro_info_box(c, next_y, release_order)
     next_y = draw_campaign_info_box(c, next_y, release_order)
+    next_y = draw_ro_items_table(c, next_y, release_order)
     draw_footer(c)
 
     c.save()
