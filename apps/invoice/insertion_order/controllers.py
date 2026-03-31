@@ -9,7 +9,7 @@ from apps.invoice.models import (Estimate, EstimateItem, ReleaseOrder, AgencySer
 from apps.user.models import User, Department
 from apps.helpers.order_numbers import get_order_number_txt
 from apps.helpers.date_utils import get_dt_now
-from server.celery_instance import generate_ro_task, generate_io_task
+from server.celery_instance import generate_io_task
 from server.settings import PDF_DIRECTORY
 
 
@@ -119,7 +119,7 @@ def create_insertion_order(io_data, user, db):
         insertion_amount_total = media_amount_total,
         media_amount_total = media_amount_total,
         gst_rate=18,
-        pdf_path=os.path.join(PDF_DIRECTORY, "ReleaseOrders"),
+        io_pdf_path=os.path.join(PDF_DIRECTORY, "InsertionOrders"),
     )
     release_order_obj.io_approval_by_id = io_data.io_approval_by_id
     release_order_obj.team_approval_by_id = io_data.team_lead_id
@@ -243,7 +243,7 @@ def cs_approve_release_order(approval_data, user, db):
         insertion_order.io_approval_status = 'approved'
         dt_now = get_dt_now()
         timestamp = dt_now.strftime("%d%m%y_%H%M%S")
-        insertion_order.filename = f"insertion_order_{insertion_order.insertion_order_number}_{timestamp}.pdf"
+        insertion_order.io_filename = f"insertion_order_{insertion_order.insertion_order_number}_{timestamp}.pdf"
     elif approval_data.insertion_order_approval == 0:
         insertion_order.io_approval_status = 'rejected'
         insertion_order.estimate.released_amount = (insertion_order.estimate.released_amount
@@ -273,8 +273,8 @@ async def download_insertion_order(insertion_order_id: int, db, user: dict):
             "Insertion Order has no IO number yet."
         )
 
-    upload_dir: str = insertion_order.pdf_path
-    filename: str = insertion_order.filename
+    upload_dir: str = insertion_order.io_pdf_path
+    filename: str = insertion_order.io_filename
     if not filename:
         raise HTTPException(status_code=404, detail="PDF filename not found in database.")
         

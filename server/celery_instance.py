@@ -1,8 +1,8 @@
 # celery_instance.py
 from celery import Celery
 from generate_pdf.estimate.generate import generate_estimate_pdf
-from generate_release_order import generate_pdf2
-from generate_insertion_order import generate_insertion_order_pdf
+from generate_pdf.release_order.generate import generate_release_order_pdf
+from generate_pdf.insertion_order.generate import generate_insertion_order_pdf
 from server.settings import CELERY_BROKER_URL
 
 celery = Celery(__name__, broker=CELERY_BROKER_URL)
@@ -17,7 +17,7 @@ def generate_estimate_task(estimate_id: int):
 
 @celery.task(name="celery_worker.generate_ro_task")
 def generate_ro_task(release_order_id: int):
-    return generate_pdf2(release_order_id)
+    return generate_release_order_pdf(release_order_id)
 
 
 @celery.task(name="celery_worker.generate_io_task")

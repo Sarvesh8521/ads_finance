@@ -13,33 +13,30 @@ from apps.invoice.models import ReleaseOrder
 from apps.user.models import User
 
 
-def generate_insertion_order_pdf(release_order_id, test=False):
+def generate_insertion_order_pdf(insertion_order_id, test=False):
     db = next(get_db())
-    release_order = db.query(ReleaseOrder).options(
+    insertion_order = db.query(ReleaseOrder).options(
         joinedload(ReleaseOrder.vendor),
         joinedload(ReleaseOrder.estimate),
-    ).filter(ReleaseOrder.id == release_order_id).first()
+    ).filter(ReleaseOrder.id == insertion_order_id).first()
 
-    print("DEBUG: Insertion Order fetched =>", release_order)
+    print("DEBUG: Insertion Order fetched =>", insertion_order)
 
-    if release_order is None:
+    if insertion_order is None:
         print('Insertion Order not found')
         return "Insertion Order not found"
 
-    if release_order.io_approval_status != "approved" \
-       or not release_order.release_order_number_text:
-        print("DEBUG: RO not available / RO not approved =>", release_order)
+    if insertion_order.io_approval_status != "approved":
         return "RO not available / RO not approved"
 
-    os.makedirs(release_order.pdf_path, exist_ok=True)
-    pdf_filename = os.path.join(release_order.pdf_path, release_order.filename)
+    os.makedirs(insertion_order.io_pdf_path, exist_ok=True)
+    pdf_filename = os.path.join(insertion_order.io_pdf_path, insertion_order.io_filename)
 
     c = canvas.Canvas("insertion_order.pdf" if test else pdf_filename, pagesize=A4)
     next_y = draw_header(c, "I N S E R T I O N    O R D E R")
-    next_y = draw_vendor_ro_info_box(c, next_y, release_order,
-                                     'insertion_order', release_order.insertion_order_number_text)
-    next_y = draw_campaign_info_box(c, next_y, release_order)
-    next_y = draw_io_items_table(c, next_y, release_order)
+    next_y = draw_vendor_ro_info_box(c, next_y, insertion_order, insertion_order.insertion_order_number_text)
+    next_y = draw_campaign_info_box(c, next_y, insertion_order)
+    next_y = draw_io_items_table(c, next_y, insertion_order)
     draw_footer(c)
 
     c.save()

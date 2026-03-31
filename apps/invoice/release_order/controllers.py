@@ -140,7 +140,7 @@ def finance_approve_release_order(approval_data, user, db):
     release_order.release_order_number = release_order_number
     release_order.release_order_number_text = get_order_number_txt('release_order',
                                                                    release_order_number, dt_now)
-    release_order.filename = f"release_order_{release_order_number}_{timestamp}.pdf"
+    release_order.ro_filename = f"release_order_{release_order_number}_{timestamp}.pdf"
     db.commit()
     db.refresh(release_order)
     generate_ro_task.delay(release_order.id)
@@ -334,11 +334,11 @@ async def download_release_order(release_order_id: int, db: Session, user: dict)
             "Release Order has no RO number yet. It must be approved by Finance first"
         )
 
-    upload_dir: str = release_order.pdf_path
-    filename: str = release_order.filename
+    upload_dir: str = release_order.ro_pdf_path
+    filename: str = release_order.ro_filename
     pdf_filepath: str = os.path.join(upload_dir, filename)
 
-    print({"pdf_filepath": pdf_filepath, "filename": release_order.filename})
+    print({"pdf_filepath": pdf_filepath, "filename": release_order.ro_filename})
     file_ready = await wait_for_file(pdf_filepath)
     if not file_ready:
         raise HTTPException(status_code=404, detail="PDF file missing from disk.")

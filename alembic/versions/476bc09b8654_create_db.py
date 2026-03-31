@@ -1,8 +1,8 @@
 """create db
 
-Revision ID: 733ccf426bf8
+Revision ID: 476bc09b8654
 Revises: 
-Create Date: 2026-03-23 12:20:24.309805
+Create Date: 2026-03-31 17:48:47.596127
 
 """
 from typing import Sequence, Union
@@ -12,7 +12,7 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision: str = '733ccf426bf8'
+revision: str = '476bc09b8654'
 down_revision: Union[str, None] = None
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
@@ -225,8 +225,10 @@ def upgrade() -> None:
     sa.Column('insertion_amount_total', sa.Float(), nullable=False),
     sa.Column('media_amount_total', sa.Float(), nullable=False),
     sa.Column('is_deleted', sa.Integer(), nullable=True),
-    sa.Column('pdf_path', sa.String(), nullable=True),
-    sa.Column('filename', sa.String(), nullable=True),
+    sa.Column('ro_pdf_path', sa.String(), nullable=True),
+    sa.Column('io_pdf_path', sa.String(), nullable=True),
+    sa.Column('ro_filename', sa.String(), nullable=True),
+    sa.Column('io_filename', sa.String(), nullable=True),
     sa.Column('creation_date', sa.DateTime(), nullable=True),
     sa.Column('io_approval_date', sa.DateTime(), nullable=True),
     sa.Column('team_approval_date', sa.DateTime(), nullable=True),

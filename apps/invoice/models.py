@@ -179,8 +179,10 @@ class ReleaseOrder(Base):
     insertion_amount_total = Column(Float, nullable=False)
     media_amount_total = Column(Float, nullable=False)
     is_deleted = Column(Integer, default=0)
-    pdf_path = Column(String, nullable=True)
-    filename = Column(String, nullable=True)
+    ro_pdf_path = Column(String, nullable=True)
+    io_pdf_path = Column(String, nullable=True)
+    ro_filename = Column(String, nullable=True)
+    io_filename = Column(String, nullable=True)
 
     creation_date = Column(DateTime, default=lambda: datetime.now())
     io_approval_date = Column(DateTime, nullable=True)
