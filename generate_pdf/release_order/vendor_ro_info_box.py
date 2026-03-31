@@ -3,7 +3,7 @@ from generate_pdf.common.text_lines import wrap_text_lines
 from generate_pdf.common.page import width, border_margin
 
 
-def draw_vendor_ro_info_box(c, start_y, release_order):
+def draw_vendor_ro_info_box(c, start_y, release_order, order_type, order_number_text):
     release_order_approval_date = release_order.finance_approval_date.strftime("%d-%m-%Y")
     left_lines = [
         f"{release_order.vendor.name}",
@@ -14,7 +14,11 @@ def draw_vendor_ro_info_box(c, start_y, release_order):
 
 
     right_lines = [
-        f"Purchase Order No.: {release_order.release_order_number_text}",
+        (
+            f"Purchase Order No.: {order_number_text}"
+            if order_type == 'release_order' else
+            f"Insertion Order No.: {order_number_text}"
+        ),
         f"Issue Date: {release_order_approval_date}",
         "Job No.: RFP",
         "Vendor Code: ---",
