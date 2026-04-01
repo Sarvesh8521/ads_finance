@@ -8,6 +8,7 @@ from generate_pdf.common.footer import draw_footer
 from generate_pdf.release_order.vendor_ro_info_box import draw_vendor_ro_info_box
 from generate_pdf.release_order.campaign_info_box import draw_campaign_info_box
 from generate_pdf.insertion_order.io_items_table import draw_io_items_table
+from generate_pdf.release_order.terms_and_condition_box import draw_ro_tnc
 from server.db import get_db
 from apps.invoice.models import ReleaseOrder
 from apps.user.models import User
@@ -36,7 +37,8 @@ def generate_insertion_order_pdf(insertion_order_id, test=False):
     next_y = draw_vendor_ro_info_box(c, next_y, insertion_order)
     next_y = draw_campaign_info_box(c, next_y, insertion_order)
     next_y = draw_io_items_table(c, next_y, insertion_order)
-    draw_footer(c)
+    next_y = draw_ro_tnc(c, next_y)
+    # draw_footer(c)
     c.save()
     print("DEBUG: Insertion Order PDF Generated")
     return 'Done'
