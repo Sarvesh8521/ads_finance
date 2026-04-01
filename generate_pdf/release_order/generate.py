@@ -20,25 +20,25 @@ def generate_release_order_pdf(release_order_id, test=False):
         joinedload(ReleaseOrder.estimate),
     ).filter(ReleaseOrder.id == release_order_id).first()
 
+    if release_order is None:
+        return "Release Order not found"
     print("DEBUG: Release Order fetched =>", release_order)
 
-    if release_order is None:
-        return "Estimate not found"
-
-    if release_order.finance_approval_status != "approved" \
-       or not release_order.release_order_number_text:
-        print("DEBUG: RO not available / RO not approved =>", release_order)
+    if release_order.finance_approval_status != "approved"
+        print("RO not approved")
         return "RO not available / RO not approved"
+    print("DEBUG: Release Order is Approved")
 
     os.makedirs(release_order.ro_pdf_path, exist_ok=True)
     pdf_filename = os.path.join(release_order.ro_pdf_path, release_order.filename)
 
     c = canvas.Canvas("release_order.pdf" if test else pdf_filename, pagesize=A4)
     next_y = draw_header(c, "P U R C H A S E    O R D E R")
-    next_y = draw_vendor_ro_info_box(c, next_y, release_order, release_order.release_order_number_text)
+    next_y = draw_vendor_ro_info_box(c, next_y, release_order)
     next_y = draw_campaign_info_box(c, next_y, release_order)
     next_y = draw_ro_items_table(c, next_y, release_order)
     draw_footer(c)
-
     c.save()
+    print("DEBUG: Release Order PDF Generated")
+    return 'Done'
 

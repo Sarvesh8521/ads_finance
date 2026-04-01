@@ -3,8 +3,8 @@ from generate_pdf.common.text_lines import wrap_text_lines
 from generate_pdf.common.page import width, border_margin
 
 
-def draw_vendor_ro_info_box(c, start_y, release_order, order_number_text):
-    if release_order.team_approval_status == 'approved':
+def draw_vendor_ro_info_box(c, start_y, release_order):
+    if release_order.finance_approval_status == 'approved':
         issue_date = release_order.finance_approval_date.strftime("%d-%m-%Y")
     else:
         issue_date =release_order.creation_date.strftime("%d-%m-%Y")
@@ -18,9 +18,9 @@ def draw_vendor_ro_info_box(c, start_y, release_order, order_number_text):
 
     right_lines = [
         (
-            f"Purchase Order No.: {order_number_text}"
-            if release_order.order_type == 'release_order' else
-            f"Insertion Order No.: {order_number_text}"
+            f"Purchase Order No.: {release_order.insertion_order_number_text}"
+            if release_order.finance_approval_status == 'approved' else
+            f"Insertion Order No.: {release_order.release_order_number_text}"
         ),
         f"Issue Date: {issue_date}",
         "Job No.: RFP",

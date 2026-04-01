@@ -20,24 +20,24 @@ def generate_insertion_order_pdf(insertion_order_id, test=False):
         joinedload(ReleaseOrder.estimate),
     ).filter(ReleaseOrder.id == insertion_order_id).first()
 
-    print("DEBUG: Insertion Order fetched =>", insertion_order)
-
     if insertion_order is None:
         print('Insertion Order not found')
         return "Insertion Order not found"
+    print("DEBUG: Insertion Order fetched")
 
     if insertion_order.io_approval_status != "approved":
-        return "RO not available / RO not approved"
-
+        return "IO not approved"
+    print("DEBUG: Insertion Order is Approved")
     os.makedirs(insertion_order.io_pdf_path, exist_ok=True)
     pdf_filename = os.path.join(insertion_order.io_pdf_path, insertion_order.io_filename)
 
     c = canvas.Canvas("insertion_order.pdf" if test else pdf_filename, pagesize=A4)
     next_y = draw_header(c, "I N S E R T I O N    O R D E R")
-    next_y = draw_vendor_ro_info_box(c, next_y, insertion_order, insertion_order.insertion_order_number_text)
+    next_y = draw_vendor_ro_info_box(c, next_y, insertion_order)
     next_y = draw_campaign_info_box(c, next_y, insertion_order)
     next_y = draw_io_items_table(c, next_y, insertion_order)
     draw_footer(c)
-
     c.save()
+    print("DEBUG: Insertion Order PDF Generated")
+    return 'Done'
 
