@@ -10,6 +10,7 @@ from generate_pdf.release_order.campaign_info_box import draw_campaign_info_box
 from generate_pdf.release_order.ro_items_table import draw_ro_items_table
 from generate_pdf.release_order.business_details_box import draw_ro_business_details_box
 from generate_pdf.release_order.terms_and_condition_box import draw_ro_tnc
+from generate_pdf.release_order.signature_block import draw_signature_block
 from server.db import get_db
 from apps.invoice.models import ReleaseOrder
 from apps.user.models import User
@@ -41,6 +42,7 @@ def generate_release_order_pdf(release_order_id, test=False):
     next_y = draw_ro_items_table(c, next_y, release_order)
     next_y = draw_ro_business_details_box(c, next_y)
     next_y = draw_ro_tnc(c, next_y)
+    next_y = draw_signature_block(c, next_y, release_order)
     # draw_footer(c)
     c.save()
     print("DEBUG: Release Order PDF Generated")
