@@ -127,17 +127,6 @@ def create_insertion_order(io_data, user, db):
 
     estimate_item_obj.release_orders.append(release_order_obj)
     dt_now = datetime.datetime.now()
-    timestamp = dt_now.strftime("%d%m%y_%H%M%S")
-    last_ro = (db.query(ReleaseOrder.insertion_order_number).order_by(
-        ReleaseOrder.insertion_order_number.desc()).first())
-    if last_ro:
-        insertion_order_number = last_ro.insertion_order_number + 1
-    else:
-        insertion_order_number = 1
-
-    release_order_obj.insertion_order_number = insertion_order_number
-    release_order_obj.insertion_order_number_text =  get_order_number_txt('insertion_order',
-                                                                        insertion_order_number, dt_now)
     db.commit()
     db.refresh(estimate_item_obj)
     db.refresh(release_order_obj)
@@ -240,9 +229,9 @@ def cs_approve_release_order(approval_data, user, db):
             ReleaseOrder.io_approval_status == 'pending').first())
     if not insertion_order:
         raise HTTPException(status_code=404, detail="Insertion Order Not Found")
+    dt_now = get_dt_now()
     if approval_data.insertion_order_approval == 1:
         insertion_order.io_approval_status = 'approved'
-        dt_now = get_dt_now()
         timestamp = dt_now.strftime("%d%m%y_%H%M%S")
         insertion_order.io_filename = f"insertion_order_{insertion_order.insertion_order_number}_{timestamp}.pdf"
     elif approval_data.insertion_order_approval == 0:
@@ -250,8 +239,18 @@ def cs_approve_release_order(approval_data, user, db):
         insertion_order.estimate.released_amount = (insertion_order.estimate.released_amount
                                                         - insertion_order.insertion_amount_total)
     insertion_order.io_approval_by_id = user['id']
-    insertion_order.io_approval_date = get_dt_now()
+    insertion_order.io_approval_date = dt_now
     insertion_order.order_type = 'release_order'
+    last_ro = (db.query(ReleaseOrder.insertion_order_number).order_by(
+        ReleaseOrder.insertion_order_number.desc()).first())
+    if last_ro and last_ro.insertion_order_number:
+        insertion_order_number = last_ro.insertion_order_number + 1
+    else:
+        insertion_order_number = 1
+
+    insertion_order.insertion_order_number = insertion_order_number
+    insertion_order.insertion_order_number_text = get_order_number_txt('insertion_order',
+                                                                         insertion_order_number, dt_now)
     db.commit()
     db.refresh(insertion_order)
     if approval_data.insertion_order_approval == 1:

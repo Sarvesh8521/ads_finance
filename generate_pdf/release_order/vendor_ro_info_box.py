@@ -18,9 +18,9 @@ def draw_vendor_ro_info_box(c, start_y, release_order):
 
     right_lines = [
         (
-            f"Purchase Order No.: {release_order.insertion_order_number_text}"
+            f"Purchase Order No.: {release_order.release_order_number_text}"
             if release_order.finance_approval_status == 'approved' else
-            f"Insertion Order No.: {release_order.release_order_number_text}"
+            f"Insertion Order No.: {release_order.insertion_order_number_text}"
         ),
         f"Issue Date: {issue_date}",
         "Job No.: RFP",
