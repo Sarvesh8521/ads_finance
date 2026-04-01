@@ -8,6 +8,7 @@ from generate_pdf.common.footer import draw_footer
 from generate_pdf.release_order.vendor_ro_info_box import draw_vendor_ro_info_box
 from generate_pdf.release_order.campaign_info_box import draw_campaign_info_box
 from generate_pdf.release_order.ro_items_table import draw_ro_items_table
+from generate_pdf.release_order.business_details_box import draw_ro_business_details_box
 from server.db import get_db
 from apps.invoice.models import ReleaseOrder
 from apps.user.models import User
@@ -24,19 +25,20 @@ def generate_release_order_pdf(release_order_id, test=False):
         return "Release Order not found"
     print("DEBUG: Release Order fetched =>", release_order)
 
-    if release_order.finance_approval_status != "approved"
+    if release_order.finance_approval_status != "approved":
         print("RO not approved")
         return "RO not available / RO not approved"
     print("DEBUG: Release Order is Approved")
-
+    print(release_order.ro_pdf_path)
     os.makedirs(release_order.ro_pdf_path, exist_ok=True)
-    pdf_filename = os.path.join(release_order.ro_pdf_path, release_order.filename)
+    pdf_filename = os.path.join(release_order.ro_pdf_path, release_order.ro_filename)
 
     c = canvas.Canvas("release_order.pdf" if test else pdf_filename, pagesize=A4)
     next_y = draw_header(c, "P U R C H A S E    O R D E R")
     next_y = draw_vendor_ro_info_box(c, next_y, release_order)
     next_y = draw_campaign_info_box(c, next_y, release_order)
     next_y = draw_ro_items_table(c, next_y, release_order)
+    next_y = draw_ro_business_details_box(c, next_y)
     draw_footer(c)
     c.save()
     print("DEBUG: Release Order PDF Generated")
