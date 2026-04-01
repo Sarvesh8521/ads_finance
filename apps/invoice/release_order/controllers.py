@@ -78,9 +78,10 @@ def team_approve_release_order(approval_data, user, db):
     else:
         raise HTTPException(status_code=400, detail="Bad Request")
 
-    release_order.team_approved_by = user['id']
+    release_order.team_approved_by_id = user['id']
     db.commit()
     db.refresh(release_order)
+    generate_ro_task.delay(release_order.id, 'pending')
     return release_order
 
 
@@ -143,7 +144,7 @@ def finance_approve_release_order(approval_data, user, db):
     release_order.ro_filename = f"release_order_{release_order_number}_{timestamp}.pdf"
     db.commit()
     db.refresh(release_order)
-    generate_ro_task.delay(release_order.id)
+    generate_ro_task.delay(release_order.id, 'approved')
     return release_order
 
 

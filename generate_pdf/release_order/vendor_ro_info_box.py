@@ -3,7 +3,10 @@ from generate_pdf.common.text_lines import wrap_text_lines
 from generate_pdf.common.page import width, border_margin
 
 
-def draw_vendor_ro_info_box(c, start_y, release_order):
+def draw_vendor_ro_info_box(c, start_y,
+                            release_order, type, approval_status,
+                            approval_by=None
+                            ):
     if release_order.finance_approval_status == 'approved':
         issue_date = release_order.finance_approval_date.strftime("%d-%m-%Y")
     else:
@@ -14,12 +17,12 @@ def draw_vendor_ro_info_box(c, start_y, release_order):
     vendor_address = release_order.vendor.address
     if vendor_address:
         left_lines.append(f"{vendor_address}")
-
-
+    ro_no_text = (f"Purchase Order No.: {release_order.release_order_number_text}"
+        if approval_status=='approved' else f"Insertion Order No.: {release_order.insertion_order_number_text}")
     right_lines = [
         (
-            f"Purchase Order No.: {release_order.release_order_number_text}"
-            if release_order.finance_approval_status == 'approved' else
+            ro_no_text
+            if type == 'release_order' else
             f"Insertion Order No.: {release_order.insertion_order_number_text}"
         ),
         f"Issue Date: {issue_date}",
@@ -27,6 +30,11 @@ def draw_vendor_ro_info_box(c, start_y, release_order):
         "Vendor Code: ---",
         "GST No.",
     ]
+    if approval_by:
+        if approval_status == 'pending':
+            right_lines.append(f'Approved By: {approval_by.name}')
+
+
     padding = 8
     block_width = width - (2 * border_margin)
     available_width = (block_width / 2) - (2 * padding)

@@ -16,7 +16,7 @@ from apps.invoice.models import ReleaseOrder
 from apps.user.models import User
 
 
-def generate_release_order_pdf(release_order_id, test=False):
+def generate_release_order_pdf(release_order_id, approval_status, test=False):
     db = next(get_db())
     release_order = db.query(ReleaseOrder).options(
         joinedload(ReleaseOrder.vendor),
@@ -27,17 +27,27 @@ def generate_release_order_pdf(release_order_id, test=False):
         return "Release Order not found"
     print("DEBUG: Release Order fetched =>", release_order)
 
-    if release_order.finance_approval_status != "approved":
+    if not release_order.team_approved_by_id:
+        print("Release Order not approved by team")
+        return "Release Order not approved by team"
+
+    if release_order.finance_approval_status != "approved" and approval_status=='approved':
         print("RO not approved")
         return "RO not available / RO not approved"
     print("DEBUG: Release Order is Approved")
     print(release_order.ro_pdf_path)
-    os.makedirs(release_order.ro_pdf_path, exist_ok=True)
-    pdf_filename = os.path.join(release_order.ro_pdf_path, release_order.ro_filename)
-
-    c = canvas.Canvas("release_order.pdf" if test else pdf_filename, pagesize=A4)
+    pdf_filename = None
+    if not test:
+        os.makedirs(release_order.ro_pdf_path, exist_ok=True)
+        pdf_filename = os.path.join(release_order.ro_pdf_path, release_order.ro_filename)
+    approval_by = None
+    if approval_status == 'pending':
+        approval_by = db.query(User.name).filter(User.id == release_order.team_approved_by_id).first()
+    canvas_filename = ("release_order.pdf" if test else pdf_filename)
+    c = canvas.Canvas(canvas_filename, pagesize=A4)
     next_y = draw_header(c, "P U R C H A S E    O R D E R")
-    next_y = draw_vendor_ro_info_box(c, next_y, release_order)
+    next_y = draw_vendor_ro_info_box(c, next_y, release_order, 'release_order', approval_status,
+                                     approval_by=approval_by)
     next_y = draw_campaign_info_box(c, next_y, release_order)
     next_y = draw_ro_items_table(c, next_y, release_order)
     next_y = draw_ro_business_details_box(c, next_y)

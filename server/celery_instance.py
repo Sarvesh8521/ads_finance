@@ -16,8 +16,8 @@ def generate_estimate_task(estimate_id: int):
 
 
 @celery.task(name="celery_worker.generate_ro_task")
-def generate_ro_task(release_order_id: int):
-    return generate_release_order_pdf(release_order_id)
+def generate_ro_task(release_order_id: int, approval_status):
+    return generate_release_order_pdf(release_order_id, approval_status)
 
 
 @celery.task(name="celery_worker.generate_io_task")

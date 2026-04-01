@@ -139,7 +139,7 @@ def create_dummy_users():
         {"name": "Joe", "role": "User", "email": "joe@auburnsolutions.com"},
         {"name": "Vivek", "role": "User", "email": "vivek@auburnsolutions.com"},
 
-        {"name": "Mohit", "role": "Team Lead", "email": "mohit@auburnsolutions.com",},
+        {"name": "Mohit Arora", "role": "Team Lead", "email": "mohit@auburnsolutions.com",},
         {"name": "Aditya", "role": "Team Lead", "email": "aditya@auburnsolutions.com"},
         {"name": "Vikrant", "role": "Team Lead", "email": "vikrant@auburnsolutions.com"},
         {"name": "Arshad", "role": "Team Lead", "email": "arshad@auburnsolutions.com", },
