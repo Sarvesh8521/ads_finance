@@ -14,9 +14,9 @@ from apps.invoice.release_order.schemas import (
     ReleaseOrderWithoutIOCreateData
 )
 from apps.helpers.number_formating import lac_format
+from templating import templates
 
 router = APIRouter(tags=["Release Order"])
-templates.env.filters['lac_format'] = lac_format
 
 
 @router.get("/release-orders", response_class=HTMLResponse)
