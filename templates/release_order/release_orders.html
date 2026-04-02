@@ -9,29 +9,29 @@
         </h1>
     </div>
 </div>
-<div class="flex-1 p-1 w-full overflow-x-auto">
-    <table class="min-w-full bg-white shadow rounded">
-        <thead class="bg-gray-200 text-gray-700">
-            <tr>
-                <th class="py-2 px-4 text-center border-r border-gray-300">
+<div class="overflow-x-auto">
+    <table class="w-full border-collapse">
+        <thead class="bg-brown-200 text-brown-700">
+            <tr class="border-t">
+                <th class="border-r sortable px-4 py-3 text-center whitespace-nowrap">
                     <span>Order Numbers</span>
                 </th>
-                <th class="py-2 text-center border-r border-gray-300">
+                <th class="border-r sortable px-4 py-3 text-center whitespace-nowrap">
                     <span>Vendor</span>
                 </th>
-                <th class="py-2 text-center border-r border-gray-300">
+                <th class="border-r sortable px-4 py-3 text-center whitespace-nowrap">
                     <span>Business Description</span>
                 </th>
-                <th class="py-2 px-4 text-center border-r border-gray-300">
+                <th class="border-r sortable px-4 py-3 text-center whitespace-nowrap">
                     <span>Advertiser</span>
                 </th>
-                <th class="py-2 px-4 text-center border-r border-gray-300">
+                <th class="border-r sortable px-4 py-3 text-center whitespace-nowrap">
                     <span>Released Amount</span>
                 </th>
-                <th class="py-2 px-4 text-center border-r border-gray-300">
+                <th class="border-r sortable px-4 py-3 text-center whitespace-nowrap">
                     <span>Approval Status</span>
                 </th>
-                <th class="py-2 px-2 text-center border-r border-gray-300 w-[16%]">
+                <th class="border-r sortable px-4 py-3 text-center whitespace-nowrap">
                     <span>Actions</span>
                 </th>
             </tr>
@@ -39,7 +39,8 @@
         <tbody>
         {% for release_order in release_orders %}
             <tr class="border border-gray-300 hover:bg-gray-50">
-                <td class="py-2 border-r border-gray-300 text-center px-2">
+                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3
+                                               whitespace-nowrap z-10">
                     <div class="flex flex-col items-center gap-1">
                         <span>
                             {% if release_order.finance_approval_status == 'approved' %}
@@ -52,41 +53,55 @@
                         <span>{{ release_order.estimate.estimate_number_text }}</span>
                     </div>
                 </td>
-                <td class="py-2 border-r border-gray-300 text-center">
+                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3
+                                               whitespace-nowrap z-10">
                     <span>{{ release_order.vendor_name }}</span>
                 </td>
-                <td class="py-2 border-r border-gray-300 text-center">
+                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3
+                                               whitespace-nowrap z-10">
                     <span>{{ release_order.agency_service_name }}</span>
                 </td>
-                <td class="py-2 px-4 border-r border-gray-300 text-center">
+                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3
+                                               whitespace-nowrap z-10">
                     <span>{{ release_order.advertiser_name }}</span>
                 </td>
-                <td class="py-2 px-4 border-r border-gray-300 text-center">
+                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3
+                                               whitespace-nowrap z-10">
                     <div>
                         <span>
                         {{ release_order.media_amount_total | lac_format }}
                         </span>
                     </div>
                 </td>
-                <td class="border-r border-gray-300 text-center px-4">
+                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3
+                                               whitespace-nowrap z-10">
                     {% if (
                         release_order.finance_approval_status == 'pending'
                         and "download_unapproved_release_order" in user.permissions
                     ) %}
                         {% if release_order.team_approval_status == 'pending' %}
-                           <div class="mt-1 mb-1"><span>Pending by TL</span>
+                           <div class="mt-1 mb-1">
+                               <span>Pending by TL</span>
+                           </div>
                         {% else %}
-                           <div class="mt-1 mb-1"><span>{{ release_order.finance_approval_status|capitalize }} by Finance</span>
+                           <div class="mt-1 mb-1">
+                               <span>{{ release_order.finance_approval_status|capitalize }} by Finance</span>
+                           </div>
                         {% endif %}
                     {% else %}
                         {% if release_order.team_approval_status == 'pending' %}
-                           <span>Pending by TL</span>
+                            <div class="mt-1 mb-1">
+                                <span>Pending by TL</span>
+                            </div>
                         {% else %}
-                           <span>{{ release_order.finance_approval_status|capitalize }} by Finance</span>
+                            <div class="mt-1 mb-1">
+                               <span>{{ release_order.finance_approval_status|capitalize }} by Finance</span>
+                            </div>
                         {% endif %}
                     {% endif %}
                 </td>
-                <td class="py-2 px-4 border-r border-gray-300 text-center">
+                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3
+                                               whitespace-nowrap z-10">
                     <div class="flex flex-wrap justify-center gap-2">
                         {% if (
                             release_order.team_approval_status == 'approved'
@@ -117,7 +132,6 @@
                         {% endif %}
                     </div>
                 </td>
-
             </tr>
         {% endfor %}
         </tbody>
