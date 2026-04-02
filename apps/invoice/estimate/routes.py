@@ -11,9 +11,9 @@ from apps.invoice.advertiser import controllers as advertiser_controllers
 from apps.invoice.estimate.schemas import EstimateCreate, EstimateEdit
 from apps.helpers.number_formating import lac_format
 from server.settings import PAGINATION_MODE
+from templating import templates
 
 router = APIRouter(tags=["Estimate"])
-templates.env.filters['lac_format'] = lac_format
 
 
 @router.get("/estimate/view/{estimate_id}", response_class=HTMLResponse)

@@ -8,6 +8,9 @@
                     <span>Estimate Number</span>
                 </th>
                 <th class="border-r sortable px-4 py-3 text-center whitespace-nowrap w-[15%]">
+                    <span>Action</span>
+                </th>
+                <th class="border-r sortable px-4 py-3 text-center whitespace-nowrap w-[15%]">
                     <span>Advertiser</span>
                 </th>
                 <th class="border-r sortable px-4 py-3 text-center whitespace-nowrap">
@@ -21,9 +24,6 @@
                 </th>
                 <th class="border-r sortable px-4 py-3 text-center whitespace-nowrap w-[15%]">
                     <span>Estimate PDF</span>
-                </th>
-                <th class="border-r sortable px-4 py-3 text-center whitespace-nowrap w-[15%]">
-                    <span>Action</span>
                 </th>
             </tr>
         </thead>
@@ -44,7 +44,39 @@
                     </td>
                     <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3
                                                whitespace-nowrap z-10">
-                        <span>{{ estimate.advertiser.name }}</span>
+                        <div class="flex flex-wrap justify-center gap-2">
+                            {% if estimate.status == "pending" and estimate.po_status == 'pending' and
+                                'edit_estimate' in user.permissions %}
+                                <a href="/ads-finance/estimate/edit/{{estimate.id}}"
+                                class="inline-flex items-center gap-2 text-white bg-blue-600 hover:bg-blue-700 px-1
+                                       px-[1.525rem] py-1 rounded-md text-sm font-medium">
+                                <span>Edit</span>
+                                </a>
+                            {% endif %}
+                            {% if estimate.status == "pending" and "approve_estimate" in user.permissions %}
+                                <a href="/ads-finance/estimate/approve/{{ estimate.id }}"
+                                class="bg-orange-500 text-white px-[1.65rem] py-1 rounded hover:bg-orange-600 text-sm">
+                                <span>Check Approval</span>
+                                </a>
+                            {% endif %}
+                            {% if estimate.status == "approved" and estimate.po_status == "pending" and
+                                "upload_purchase_order" in user.permissions %}
+                                <a href="/ads-finance/purchase-order/create/{{ estimate.id }}"
+                                class="bg-red-500 text-white px-[1.525rem] py-1 rounded hover:bg-red-600 text-sm">
+                                <span>Upload PO</span>
+                                </a>
+                            {% endif %}
+                            {% if estimate.po_status == 'uploaded' and "create_insertion_order" in user.permissions %}
+                                <a href="/ads-finance/insertion-order/create/{{ estimate.id }}"
+                                class="bg-orange-500 text-white px-[1.65rem] py-1 rounded hover:bg-orange-600 text-sm">
+                                <span>Create IO</span>
+                                </a>
+                            {% endif %}
+                        </div>
+                    </td>
+                    <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3
+                                               whitespace-nowrap z-10">
+                        {{ estimate.advertiser.name | wrap_60 | safe}}
                     </td>
                     <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3
                                                whitespace-nowrap z-10">
@@ -81,38 +113,6 @@
                                 </a>
                             {% else %}
                                 <span>-</span>
-                            {% endif %}
-                        </div>
-                    </td>
-                    <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3
-                                               whitespace-nowrap z-10">
-                        <div class="flex flex-wrap justify-center gap-2">
-                            {% if estimate.status == "pending" and estimate.po_status == 'pending' and
-                                'edit_estimate' in user.permissions %}
-                                <a href="/ads-finance/estimate/edit/{{estimate.id}}"
-                                class="inline-flex items-center gap-2 text-white bg-blue-600 hover:bg-blue-700 px-1
-                                       px-[1.525rem] py-1 rounded-md text-sm font-medium">
-                                <span>Edit</span>
-                                </a>
-                            {% endif %}
-                            {% if estimate.status == "pending" and "approve_estimate" in user.permissions %}
-                                <a href="/ads-finance/estimate/approve/{{ estimate.id }}"
-                                class="bg-orange-500 text-white px-[1.65rem] py-1 rounded hover:bg-orange-600 text-sm">
-                                <span>Check Approval</span>
-                                </a>
-                            {% endif %}
-                            {% if estimate.status == "approved" and estimate.po_status == "pending" and
-                                "upload_purchase_order" in user.permissions %}
-                                <a href="/ads-finance/purchase-order/create/{{ estimate.id }}"
-                                class="bg-red-500 text-white px-[1.525rem] py-1 rounded hover:bg-red-600 text-sm">
-                                <span>Upload PO</span>
-                                </a>
-                            {% endif %}
-                            {% if estimate.po_status == 'uploaded' and "create_insertion_order" in user.permissions %}
-                                <a href="/ads-finance/insertion-order/create/{{ estimate.id }}"
-                                class="bg-orange-500 text-white px-[1.65rem] py-1 rounded hover:bg-orange-600 text-sm">
-                                <span>Create IO</span>
-                                </a>
                             {% endif %}
                         </div>
                     </td>
