@@ -1,99 +1,101 @@
 {# estimate_rows.html #}
-<table class="min-w-full bg-white shadow rounded">
-    <thead class="bg-gray-200 text-gray-700">
-        <tr>
-            <th class="py-2 px-4 text-center border-r border-gray-300"><span>ID</span></th>
-            <th class="py-2 px-4 text-center border-r border-gray-300 w-[17%]"><span>Estimate Number</span></th>
-            <th class="py-2 px-4 text-center border-r border-gray-300 w-[15%]"><span>Advertiser</span></th>
-            <th class="py-2 px-4 text-left border-r border-gray-300"><span>Estimate Amount</span></th>
-            <th class="py-2 px-4 text-center border-r border-gray-300"><span>PO Status</span></th>
-            <th class="py-2 text-center border-r border-gray-300 w-[15%]"><span>PO PDF</span></th>
-            <th class="py-2 text-center border-r border-gray-300 w-[15%]"><span>Estimate PDF</span></th>
-            <th class="py-2 text-center border-r border-gray-300 w-[15%]"><span>Action</span></th>
-        </tr>
-    </thead>
-    <tbody id="estimate-table-body">
-        {% for estimate in estimates %}
-            <tr class="border border-gray-300 hover:bg-gray-50">
-                <td class="py-2 px-1 border-r border-gray-300 text-center">
-                    <span>{{ estimate.id }}</span>
-                </td>
-                <td class="py-2 px-4 border-r border-gray-300 text-center">
-                    {% if estimate.status == "approved" %}
-                        <span>{{ estimate.estimate_number_text }}</span>
-                    {% else %}
-                        <span>Approval - {{ estimate.status | capitalize }}</span>
-                    {% endif %}
-                </td>
-                <td class="py-2 px-4 border-r border-gray-300 text-center">
-                    <span>{{ estimate.advertiser.name }}</span>
-                </td>
-                <td class="py-2 px-4 border-r border-gray-300">
-                    <span>{{ estimate.gross_total | lac_format }}</span>
-                </td>
-                <td class="py-2 px-4 border-r border-gray-300 text-center">
-                    <span>{{ estimate.po_status | capitalize }}</span>
-                </td>
-                <td class="py-2 px-4 border-r border-gray-300 text-center">
-                    <div class="flex flex-wrap justify-center gap-2">
-                        {% if estimate.po_status == 'pending' %}
-                            <span>-</span>
-                        {% elif estimate.po_status == 'uploaded' %}
-                            <a href="/ads-finance/purchase-order/download/{{ estimate.id }}"
-                               target="_blank" rel="noopener"
-                               class="bg-green-500 text-white px-[0.9rem] py-1 rounded hover:bg-green-600 text-sm">
-                               <span>Download PO</span>
-                            </a>
-                        {% else %}
-                            <span>-</span>
-                        {% endif %}
-                    </div>
-                </td>
-                <td class="py-2 px-2 border-r border-gray-300 text-center">
-                    <div class="flex flex-wrap justify-center gap-2">
-                        {% if estimate.status == "approved" %}
-                            <a href="/ads-finance/estimate/download/{{estimate.id}}"
-                               target="_blank" rel="noopener"
-                               class="bg-green-500 text-white px-3 py-1 rounded hover:bg-green-600 text-sm">
-                               <span>Download Est.</span>
-                            </a>
-                        {% else %}
-                            <span>-</span>
-                        {% endif %}
-                    </div>
-                </td>
-                <td class="py-2 px-4 border-r border-gray-300 text-center">
-                    <div class="flex flex-wrap justify-center gap-2">
-                        {% if estimate.status == "pending" and estimate.po_status == 'pending' and
-                            'edit_estimate' in user.permissions %}
-                            <a href="/ads-finance/estimate/edit/{{estimate.id}}"
-                            class="inline-flex items-center gap-2 text-white bg-blue-600 hover:bg-blue-700 px-1
-                                   px-[1.525rem] py-1 rounded-md text-sm font-medium">
-                            <span>Edit</span>
-                            </a>
-                        {% endif %}
-                        {% if estimate.status == "pending" and "approve_estimate" in user.permissions %}
-                            <a href="/ads-finance/estimate/approve/{{ estimate.id }}"
-                            class="bg-orange-500 text-white px-[1.65rem] py-1 rounded hover:bg-orange-600 text-sm">
-                            <span>Check Approval</span>
-                            </a>
-                        {% endif %}
-                        {% if estimate.status == "approved" and estimate.po_status == "pending" and
-                            "upload_purchase_order" in user.permissions %}
-                            <a href="/ads-finance/purchase-order/create/{{ estimate.id }}"
-                            class="bg-red-500 text-white px-[1.525rem] py-1 rounded hover:bg-red-600 text-sm">
-                            <span>Upload PO</span>
-                            </a>
-                        {% endif %}
-                        {% if estimate.po_status == 'uploaded' and "create_insertion_order" in user.permissions %}
-                            <a href="/ads-finance/insertion-order/create/{{ estimate.id }}"
-                            class="bg-orange-500 text-white px-[1.65rem] py-1 rounded hover:bg-orange-600 text-sm">
-                            <span>Create IO</span>
-                            </a>
-                        {% endif %}
-                    </div>
-                </td>
+<div class="overflow-x-auto">
+    <table class="min-w-full bg-white shadow rounded">
+        <thead class="bg-gray-200 text-gray-700">
+            <tr>
+                <th class="py-2 px-4 text-center border-r border-gray-300"><span>ID</span></th>
+                <th class="py-2 px-4 text-center border-r border-gray-300 w-[17%]"><span>Estimate Number</span></th>
+                <th class="py-2 px-4 text-center border-r border-gray-300 w-[15%]"><span>Advertiser</span></th>
+                <th class="py-2 px-4 text-left border-r border-gray-300"><span>Estimate Amount</span></th>
+                <th class="py-2 px-4 text-center border-r border-gray-300"><span>PO Status</span></th>
+                <th class="py-2 text-center border-r border-gray-300 w-[15%]"><span>PO PDF</span></th>
+                <th class="py-2 text-center border-r border-gray-300 w-[15%]"><span>Estimate PDF</span></th>
+                <th class="py-2 text-center border-r border-gray-300 w-[15%]"><span>Action</span></th>
             </tr>
-        {% endfor %}
-    </tbody>
-</table>
+        </thead>
+        <tbody id="estimate-table-body">
+            {% for estimate in estimates %}
+                <tr class="border border-gray-300 hover:bg-gray-50">
+                    <td class="py-2 px-1 border-r border-gray-300 text-center">
+                        <span>{{ estimate.id }}</span>
+                    </td>
+                    <td class="py-2 px-4 border-r border-gray-300 text-center">
+                        {% if estimate.status == "approved" %}
+                            <span>{{ estimate.estimate_number_text }}</span>
+                        {% else %}
+                            <span>Approval - {{ estimate.status | capitalize }}</span>
+                        {% endif %}
+                    </td>
+                    <td class="py-2 px-4 border-r border-gray-300 text-center">
+                        <span>{{ estimate.advertiser.name }}</span>
+                    </td>
+                    <td class="py-2 px-4 border-r border-gray-300">
+                        <span>{{ estimate.gross_total | lac_format }}</span>
+                    </td>
+                    <td class="py-2 px-4 border-r border-gray-300 text-center">
+                        <span>{{ estimate.po_status | capitalize }}</span>
+                    </td>
+                    <td class="py-2 px-4 border-r border-gray-300 text-center">
+                        <div class="flex flex-wrap justify-center gap-2">
+                            {% if estimate.po_status == 'pending' %}
+                                <span>-</span>
+                            {% elif estimate.po_status == 'uploaded' %}
+                                <a href="/ads-finance/purchase-order/download/{{ estimate.id }}"
+                                   target="_blank" rel="noopener"
+                                   class="bg-green-500 text-white px-[0.9rem] py-1 rounded hover:bg-green-600 text-sm">
+                                   <span>Download PO</span>
+                                </a>
+                            {% else %}
+                                <span>-</span>
+                            {% endif %}
+                        </div>
+                    </td>
+                    <td class="py-2 px-2 border-r border-gray-300 text-center">
+                        <div class="flex flex-wrap justify-center gap-2">
+                            {% if estimate.status == "approved" %}
+                                <a href="/ads-finance/estimate/download/{{estimate.id}}"
+                                   target="_blank" rel="noopener"
+                                   class="bg-green-500 text-white px-3 py-1 rounded hover:bg-green-600 text-sm">
+                                   <span>Download Est.</span>
+                                </a>
+                            {% else %}
+                                <span>-</span>
+                            {% endif %}
+                        </div>
+                    </td>
+                    <td class="py-2 px-4 border-r border-gray-300 text-center">
+                        <div class="flex flex-wrap justify-center gap-2">
+                            {% if estimate.status == "pending" and estimate.po_status == 'pending' and
+                                'edit_estimate' in user.permissions %}
+                                <a href="/ads-finance/estimate/edit/{{estimate.id}}"
+                                class="inline-flex items-center gap-2 text-white bg-blue-600 hover:bg-blue-700 px-1
+                                       px-[1.525rem] py-1 rounded-md text-sm font-medium">
+                                <span>Edit</span>
+                                </a>
+                            {% endif %}
+                            {% if estimate.status == "pending" and "approve_estimate" in user.permissions %}
+                                <a href="/ads-finance/estimate/approve/{{ estimate.id }}"
+                                class="bg-orange-500 text-white px-[1.65rem] py-1 rounded hover:bg-orange-600 text-sm">
+                                <span>Check Approval</span>
+                                </a>
+                            {% endif %}
+                            {% if estimate.status == "approved" and estimate.po_status == "pending" and
+                                "upload_purchase_order" in user.permissions %}
+                                <a href="/ads-finance/purchase-order/create/{{ estimate.id }}"
+                                class="bg-red-500 text-white px-[1.525rem] py-1 rounded hover:bg-red-600 text-sm">
+                                <span>Upload PO</span>
+                                </a>
+                            {% endif %}
+                            {% if estimate.po_status == 'uploaded' and "create_insertion_order" in user.permissions %}
+                                <a href="/ads-finance/insertion-order/create/{{ estimate.id }}"
+                                class="bg-orange-500 text-white px-[1.65rem] py-1 rounded hover:bg-orange-600 text-sm">
+                                <span>Create IO</span>
+                                </a>
+                            {% endif %}
+                        </div>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
