@@ -45,7 +45,10 @@ def generate_release_order_pdf(release_order_id, approval_status, test=False):
         approval_by = db.query(User.name).filter(User.id == release_order.team_approved_by_id).first()
     canvas_filename = ("release_order.pdf" if test else pdf_filename)
     c = canvas.Canvas(canvas_filename, pagesize=A4)
-    next_y = draw_header(c, "P U R C H A S E    O R D E R")
+    next_y = draw_header(c,
+                         ("P U R C H A S E    O R D E R"
+                          if approval_status == 'pending' else
+                          "R E L E A S E    O R D E R"))
     next_y = draw_vendor_ro_info_box(c, next_y, release_order, 'release_order', approval_status,
                                      approval_by=approval_by)
     next_y = draw_campaign_info_box(c, next_y, release_order)
