@@ -29,27 +29,33 @@
         </thead>
         <tbody id="estimate-table-body">
             {% for estimate in estimates %}
-                <tr class="border-t">
-                    <td class="py-2 px-1 border-r border-gray-300 text-center">
+                <tr class="border border-gray-300 hover:bg-gray-50">
+                    <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3
+                                               whitespace-nowrap z-10">
                         <span>{{ estimate.id }}</span>
                     </td>
-                    <td class="py-2 px-4 border-r border-gray-300 text-center">
+                    <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3
+                                               whitespace-nowrap z-10">
                         {% if estimate.status == "approved" %}
                             <span>{{ estimate.estimate_number_text }}</span>
                         {% else %}
                             <span>Approval - {{ estimate.status | capitalize }}</span>
                         {% endif %}
                     </td>
-                    <td class="py-2 px-4 border-r border-gray-300 text-center">
+                    <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3
+                                               whitespace-nowrap z-10">
                         <span>{{ estimate.advertiser.name }}</span>
                     </td>
-                    <td class="py-2 px-4 border-r border-gray-300">
+                    <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3
+                                               whitespace-nowrap z-10">
                         <span>{{ estimate.gross_total | lac_format }}</span>
                     </td>
-                    <td class="py-2 px-4 border-r border-gray-300 text-center">
+                    <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3
+                                               whitespace-nowrap z-10">
                         <span>{{ estimate.po_status | capitalize }}</span>
                     </td>
-                    <td class="py-2 px-4 border-r border-gray-300 text-center">
+                    <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3
+                                               whitespace-nowrap z-10">
                         <div class="flex flex-wrap justify-center gap-2">
                             {% if estimate.po_status == 'pending' %}
                                 <span>-</span>
@@ -64,7 +70,8 @@
                             {% endif %}
                         </div>
                     </td>
-                    <td class="py-2 px-2 border-r border-gray-300 text-center">
+                    <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3
+                                               whitespace-nowrap z-10">
                         <div class="flex flex-wrap justify-center gap-2">
                             {% if estimate.status == "approved" %}
                                 <a href="/ads-finance/estimate/download/{{estimate.id}}"
@@ -77,7 +84,8 @@
                             {% endif %}
                         </div>
                     </td>
-                    <td class="py-2 px-4 border-r border-gray-300 text-center">
+                    <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3
+                                               whitespace-nowrap z-10">
                         <div class="flex flex-wrap justify-center gap-2">
                             {% if estimate.status == "pending" and estimate.po_status == 'pending' and
                                 'edit_estimate' in user.permissions %}
