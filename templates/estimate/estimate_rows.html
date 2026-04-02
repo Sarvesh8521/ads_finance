@@ -1,21 +1,35 @@
 {# estimate_rows.html #}
 <div class="overflow-x-auto">
-    <table class="min-w-full bg-white shadow rounded">
-        <thead class="bg-gray-200 text-gray-700">
-            <tr>
-                <th class="py-2 px-4 text-center border-r border-gray-300"><span>ID</span></th>
-                <th class="py-2 px-4 text-center border-r border-gray-300 w-[17%]"><span>Estimate Number</span></th>
-                <th class="py-2 px-4 text-center border-r border-gray-300 w-[15%]"><span>Advertiser</span></th>
-                <th class="py-2 px-4 text-left border-r border-gray-300"><span>Estimate Amount</span></th>
-                <th class="py-2 px-4 text-center border-r border-gray-300"><span>PO Status</span></th>
-                <th class="py-2 text-center border-r border-gray-300 w-[15%]"><span>PO PDF</span></th>
-                <th class="py-2 text-center border-r border-gray-300 w-[15%]"><span>Estimate PDF</span></th>
-                <th class="py-2 text-center border-r border-gray-300 w-[15%]"><span>Action</span></th>
+    <table class="w-full border-collapse">
+        <thead class="bg-brown-200 text-brown-700">
+            <tr class="border-t">
+                <th class="border-r sortable px-4 py-3 text-center whitespace-nowrap"><span>ID</span></th>
+                <th class="border-r sortable px-4 py-3 text-center whitespace-nowrap w-[17%]">
+                    <span>Estimate Number</span>
+                </th>
+                <th class="border-r sortable px-4 py-3 text-center whitespace-nowrap w-[15%]">
+                    <span>Advertiser</span>
+                </th>
+                <th class="border-r sortable px-4 py-3 text-center whitespace-nowrap">
+                    <span>Estimate Amount</span>
+                </th>
+                <th class="border-r sortable px-4 py-3 text-center whitespace-nowrap">
+                    <span>PO Status</span>
+                </th>
+                <th class="border-r sortable px-4 py-3 text-center whitespace-nowrap w-[15%]">
+                    <span>PO PDF</span>
+                </th>
+                <th class="border-r sortable px-4 py-3 text-center whitespace-nowrap w-[15%]">
+                    <span>Estimate PDF</span>
+                </th>
+                <th class="border-r sortable px-4 py-3 text-center whitespace-nowrap w-[15%]">
+                    <span>Action</span>
+                </th>
             </tr>
         </thead>
         <tbody id="estimate-table-body">
             {% for estimate in estimates %}
-                <tr class="border border-gray-300 hover:bg-gray-50">
+                <tr class="border-t">
                     <td class="py-2 px-1 border-r border-gray-300 text-center">
                         <span>{{ estimate.id }}</span>
                     </td>
