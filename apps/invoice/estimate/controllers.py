@@ -216,6 +216,7 @@ def edit_estimate(estimate_data, user, db):
 
     estimate_obj.business_estimate_item_type = estimate_data.business_estimate_item_type
     estimate_obj.advertiser = advertiser
+    estimate_obj.approval_by_id = estimate_data.approval_by_id
     estimate_obj.campaign_name = estimate_data.campaign_name
     estimate_obj.campaign_start_date = estimate_data.campaign_start_date
     estimate_obj.campaign_end_date = estimate_data.campaign_end_date

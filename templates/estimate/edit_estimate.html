@@ -8,7 +8,7 @@
     <div class="flex items-center justify-between pl-5 pb-5 pt-2">
         <h1 class="text-2xl font-semibold">
             {% if form_mode == 'edit' %}
-                Edit Estimate with ID {{estimate_id}}
+                Edit Estimate with ID {{estimate.id}}
             {% else %}
                 Create Record
             {% endif %}
@@ -19,7 +19,7 @@
     <form action="{{form_action}}" method="post" class="space-y-4 bg-white p-6 rounded shadow-md"
         id="estimate_edit_form">
         {% if form_mode == 'edit' %}
-            <input type="number" name="estimate_id" value="{{estimate_id}}" class="hidden" required/>
+            <input type="number" name="estimate_id" value="{{estimate.id}}" class="hidden" required/>
         {% endif %}
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="mb-3">
@@ -41,10 +41,8 @@
                         <option></option>
                         {% for advertiser in advertiser_ids%}
                         <option
-                                {% if estimate_advertiser_id %}
-                                    {% if estimate_advertiser_id == advertiser.id %}
-                                        selected
-                                    {% endif %}
+                                {% if estimate.advertiser_id == advertiser.id %}
+                                    selected
                                 {% endif %}
                                 value="{{ advertiser.id }}">{{ advertiser.name }}</option>
                         {% endfor %}
@@ -57,7 +55,7 @@
                 <div class="flex items-center gap-2">
                     <input type="text" id="modal-campaign-name" name="campaign_name" placeholder="Enter Campaign Name"
                            class="w-full border border-gray-300 rounded-lg px-3 py-2 mb-4"
-                           {% if estimate_campaign_name %} value="{{estimate_campaign_name}}" {% endif %}
+                           value="{{estimate.campaign_name}}"
                            required>
                 </div>
             </div>
@@ -88,7 +86,25 @@
                 <input type="text" id="campaign_duration" name="campaign_duration" readonly placeholder="Duration"
                        class="input w-full border border-gray-300 rounded-lg px-3 py-2 mb-4 bg-gray-100">
             </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             {% include 'estimate/item/select_transaction_type2.html' %}
+
+            <div class="mb-3">
+                <label for="approval_by_id" class="form-label block mb-1">Team Lead </label>
+                <select id="approval_by_id" name="approval_by_id"
+                        class="w-full h-10 text-sm rounded-lg border border-gray-300 select2"
+                        required>
+                    <option value="" disabled selected hidden>Select Team Lead</option>
+                    {% for team_lead in team_lead_ids %}
+                    <option value="{{ team_lead.id }}"
+                            {% if team_lead.id == estimate.approval_by_id %} selected {% endif %}>
+                        {{ team_lead.name }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
         </div>
 
         {% include 'estimate/item/tab.html' %}
@@ -201,7 +217,7 @@
         const estimate_items = [];
     {% endif %}
 
-    {% if estimate_business_estimate_item_type == 'media' %}
+    {% if estimate.business_estimate_item_type == 'media' %}
         $(document).ready(function () {
             for (let item_no = 0; item_no < estimate_items.length; item_no++) {
                 item = estimate_items[item_no];
@@ -209,7 +225,7 @@
             }
             calcMedia();
         });
-    {% elif estimate_business_estimate_item_type == 'retainer' %}
+    {% elif estimate.business_estimate_item_type == 'retainer' %}
         $(document).ready(function () {
             showTab("retainer");
             $('.estimate-tab').addClass('hidden');
@@ -221,7 +237,7 @@
             calcRetainer();
         });
 
-    {% elif estimate_business_estimate_item_type == 'one_time' %}
+    {% elif estimate.business_estimate_item_type == 'one_time' %}
         $(document).ready(function () {
             showTab("one_time");
             $('.estimate-tab').addClass('hidden');
