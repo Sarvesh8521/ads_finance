@@ -11,21 +11,31 @@
         {#{% endif %}#}
     </div>
 </div>
-<div class="flex-1 p-1 w-full overflow-x-auto">
-    <table class="min-w-full bg-white shadow rounded">
-        <thead class="bg-gray-200 text-gray-700">
-            <tr>
-                <th class="py-2 px-4 text-left">Name</th>
-                <th class="py-2 px-4 text-left">Category</th>
-                <th class="py-2 px-4 text-left">Actions</th>
+<div class="overflow-x-auto">
+    <table class="w-full border-collapse">
+        <thead class="bg-brown-200 text-brown-700">
+            <tr class="border-t">
+                <th class="border-r sortable px-4 py-3 text-left whitespace-nowrap">
+                    <span>Name</span>
+                </th>
+                <th class="border-r sortable px-4 py-3 text-left whitespace-nowrap">
+                    <span>Category</span>
+                </th>
+                <th class="border-r sortable px-4 py-3 text-left whitespace-nowrap">
+                    <span>Actions</span>
+                </th>
             </tr>
         </thead>
-        <tbody>
+        <tbody id="estimate-table-body">
         {% for publisher in publishers %}
-            <tr class="border-t hover:bg-gray-50">
-                <td class="py-2 px-4">{{ publisher.name }}</td>
-                <td class="py-2 px-4">{{ publisher.category }}</td>
-                <td class="py-2 px-4">
+            <tr class="border border-gray-300 hover:bg-gray-50">
+                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3 whitespace-nowrap z-10">
+                    {{ publisher.name }}
+                </td>
+                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3 whitespace-nowrap z-10">
+                    {{ publisher.category }}
+                </td>
+                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3 whitespace-nowrap z-10">
                     {#{% if 'can_create_or_modify_publisher' in current_user.permissions or True %}#}
                         <a href="/ads-finance/publisher/edit/{{ publisher.id }}"
                            class="text-blue-600 hover:underline">Edit</a>
