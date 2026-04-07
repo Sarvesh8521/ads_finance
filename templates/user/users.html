@@ -12,29 +12,35 @@
         </a>
     </div>
 </div>
-<div class="overflow-x-auto w-full">
-    <table class="min-w-full bg-white rounded">
-        <thead class="bg-gray-200 text-gray-700">
-            <tr>
-                <th class="py-2 px-4 text-center border-r border-gray-300">ID</th>
-                <th class="py-2 px-4 text-center border-r border-gray-300">Email</th>
-                <th class="py-2 px-4 text-center border-r border-gray-300">Role ID</th>
-                <th class="py-2 px-4 text-center border-r border-gray-300">Actions</th>
+<div class="overflow-x-auto">
+    <table class="w-full border-collapse">
+        <thead class="bg-brown-200 text-brown-700">
+            <tr class="border-t">
+                <th class="border-r sortable px-4 py-3 text-center whitespace-nowrap"><span>ID</span></th>
+                <th class="border-r sortable px-4 py-3 text-center whitespace-nowrap"><span>Email</span></th>
+                <th class="border-r sortable px-4 py-3 text-center whitespace-nowrap"><span>Role ID</span></th>
+                <th class="border-r sortable px-4 py-3 text-center whitespace-nowrap"><span>Actions</span></th>
             </tr>
         </thead>
-        <tbody>
+        <tbody id="user-table-body">
             {% for user in users %}
                 {% if user.role.name != "Super Admin" or "super_admin_rights" in user.permissions %}
                     <tr class="border border-gray-300 hover:bg-gray-50">
-                        <td class="py-2 px-4 text-center border-r border-gray-300">{{ user.id }}</td>
-                        <td class="py-2 px-4 text-center border-r border-gray-300">{{ user.email }}</td>
-                        <td class="py-2 px-4 text-center border-r border-gray-300">{{ user.role_id }}</td>
-                        <td class="py-2 px-4 text-center border-r border-gray-300">
+                        <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3 whitespace-nowrap z-10 text-center">
+                            {{ user.id }}
+                        </td>
+                        <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3 whitespace-nowrap z-10 text-center">
+                            {{ user.email }}
+                        </td>
+                        <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3 whitespace-nowrap z-10 text-center">
+                            {{ user.role_id }}
+                        </td>
+                        <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3 whitespace-nowrap z-10 text-center">
                             <a href="/ads-finance/users/edit/{{ user.id }}" class="text-blue-600 hover:text-blue-800 font-medium">Modify</a>
                         </td>
                     </tr>
                 {% endif %}
-                {% endfor %}
+            {% endfor %}
         </tbody>
     </table>
 </div>
