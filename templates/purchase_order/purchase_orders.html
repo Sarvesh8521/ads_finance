@@ -9,60 +9,76 @@
         </h1>
     </div>
 </div>
-<div class="flex-1 p-1 w-full overflow-x-auto">
-    <table class="min-w-full bg-white shadow rounded">
-        <thead class="bg-gray-200 text-gray-700">
-            <tr>
-                <th class="py-2 px-4 text-center border-r border-gray-300">Estimate Number</th>
-                <th class="py-2 px-4 text-center border-r border-gray-300">Advertiser</th>
-                <th class="py-2 px-4 text-left border-r border-gray-300">Estimate Amount</th>
-                <th class="w-[18%] py-2 px-4 text-center border-r border-gray-300">PO Status</th>
-                <th class="py-2 text-center border-r border-gray-300">Estimate PDF</th>
-                <th class="py-2 text-center border-r border-gray-300">Action</th>
+<div class="overflow-x-auto">
+    <table class="w-full border-collapse">
+        <thead class="bg-brown-200 text-brown-700">
+            <tr class="border-t">
+                <th class="border-r sortable px-4 py-3 text-center whitespace-nowrap">
+                    <span>Estimate Number</span>
+                </th>
+                <th class="border-r sortable px-4 py-3 text-center whitespace-nowrap">
+                    <span>Advertiser</span>
+                </th>
+                <th class="border-r sortable px-4 py-3 text-left whitespace-nowrap">
+                    <span>Estimate Amount</span>
+                </th>
+                <th class="border-r sortable px-4 py-3 text-center whitespace-nowrap w-[18%]">
+                    <span>PO Status</span>
+                </th>
+                <th class="border-r sortable px-4 py-3 text-center whitespace-nowrap">
+                    <span>Estimate PDF</span>
+                </th>
+                <th class="border-r sortable px-4 py-3 text-center whitespace-nowrap">
+                    <span>Action</span>
+                </th>
             </tr>
         </thead>
-        <tbody>
+        <tbody id="purchase-order-table-body">
         {% for estimate in estimates %}
             <tr class="border border-gray-300 hover:bg-gray-50">
-                <td class="py-2 px-4 border-r border-gray-300 text-center">
+                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3 whitespace-nowrap z-10 text-center">
                     <div class="flex items-center justify-center">
-                    <a href="/ads-finance/estimate/view/{{estimate.id}}"
-                       target="_blank" rel="noopener">
-                        <span>{{ estimate.estimate_number_text }}</span>
-                    </a>
+                        <a href="/ads-finance/estimate/view/{{estimate.id}}"
+                           target="_blank" rel="noopener">
+                            <span>{{ estimate.estimate_number_text }}</span>
+                        </a>
                     </div>
                 </td>
-                <td class="py-2 px-4 border-r border-gray-300 text-center"><span>{{ estimate.advertiser.name }}</span></td>
-                <td class="py-2 px-4 border-r border-gray-300"><span>{{ estimate.gross_total | lac_format }}</span></td>
-                <td class="py-2 px-4 border-r border-gray-300 text-center">
+                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3 whitespace-nowrap z-10 text-center">
+                    <span>{{ estimate.advertiser.name }}</span>
+                </td>
+                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3 whitespace-nowrap z-10">
+                    <span>{{ estimate.gross_total | lac_format }}</span>
+                </td>
+                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3 whitespace-nowrap z-10 text-center">
                     <span>{{ estimate.po_status|capitalize }}</span>
                 </td>
-                <td class="py-2 px-2 border-r border-gray-300 text-center">
+                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3 whitespace-nowrap z-10 text-center">
                     <div class="flex flex-wrap justify-center gap-2">
-                    <a href="/ads-finance/estimate/download/{{estimate.id}}"
-                       target="_blank" rel="noopener"
-                       class="bg-green-500 text-white px-3 py-1 rounded hover:bg-green-600 text-sm">
-                        <span>Download Estimate</span>
-                    </a>
+                        <a href="/ads-finance/estimate/download/{{estimate.id}}"
+                           target="_blank" rel="noopener"
+                           class="bg-green-500 text-white px-3 py-1 rounded hover:bg-green-600 text-sm">
+                            <span>Download Estimate</span>
+                        </a>
                     </div>
                 </td>
-                <td class="py-2 px-4 text-center border-r border-gray-300">
+                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3 whitespace-nowrap z-10 text-center">
                     {% if estimate.status == 'approved' %}
                         {% if estimate.po_status == 'pending' %}
                         <div class="flex flex-wrap justify-center gap-2">
-                        <a href="/ads-finance/purchase-order/create/{{ estimate.id }}"
+                            <a href="/ads-finance/purchase-order/create/{{ estimate.id }}"
                                class="bg-red-500 text-white px-[1.525rem] py-1 rounded hover:bg-red-600 text-sm">
                                 <span>Upload PO</span>
-                        </a>
+                            </a>
                         </div>
                         {% elif estimate.po_status == 'uploaded' %}
-                            <div class="flex flex-wrap justify-center gap-2">
+                        <div class="flex flex-wrap justify-center gap-2">
                             <a href="/ads-finance/purchase-order/download/{{ estimate.id }}"
                                target="_blank" rel="noopener"
                                class="bg-green-500 text-white px-[0.9rem] py-1 rounded hover:bg-green-600 text-sm">
                                 <span>Download PO</span>
                             </a>
-                            </div>
+                        </div>
                         {% endif %}
                     {% endif %}
                 </td>
