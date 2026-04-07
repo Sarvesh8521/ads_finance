@@ -10,29 +10,38 @@
         </h1>
     </div>
 </div>
-<div class="flex-1 p-1 w-full overflow-x-auto">
-    <table class="min-w-full bg-white shadow rounded">
-        <thead class="bg-gray-200 text-gray-700">
-            <tr>
-                <th class="py-2 px-4 text-center border-r border-gray-300"><span>ID</span></th>
-                <th class="py-2 px-4 text-center border-r border-gray-300"><span>Advertiser</span></th>
-                <th class="py-2 px-4 text-center border-r border-gray-300"><span>Amount</span></th>
-                <th class="py-2 px-4 text-center border-r border-gray-300"><span>Action</span></th>
+<div class="overflow-x-auto">
+    <table class="w-full border-collapse">
+        <thead class="bg-brown-200 text-brown-700">
+            <tr class="border-t">
+                <th class="border-r sortable px-4 py-3 text-center whitespace-nowrap">
+                    <span>ID</span>
+                </th>
+                <th class="border-r sortable px-4 py-3 text-center whitespace-nowrap">
+                    <span>Advertiser</span>
+                </th>
+                <th class="border-r sortable px-4 py-3 text-center whitespace-nowrap">
+                    <span>Amount</span>
+                </th>
+                <th class="border-r sortable px-4 py-3 text-center whitespace-nowrap">
+                    <span>Action</span>
+                </th>
             </tr>
         </thead>
-        <tbody>
+
+        <tbody id="estimate-table-body">
         {% for estimate in estimates %}
             <tr class="border border-gray-300 hover:bg-gray-50">
-                <td class="py-2 px-4 border-r border-gray-300 text-center">
+                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3 whitespace-nowrap z-10 text-center">
                     <span>{{ estimate.id }}</span>
                 </td>
-                <td class="py-2 px-4 border-r border-gray-300 text-center">
+                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3 whitespace-nowrap z-10 text-center">
                     <span>{{ estimate.advertiser.name }}</span>
                 </td>
-                <td class="py-2 px-4 border-r border-gray-300 text-center">
+                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3 whitespace-nowrap z-10 text-center">
                     <span>{{ estimate.gross_total | lac_format }}</span>
                 </td>
-                <td class="py-2 px-2 border-r border-gray-300 text-center">
+                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3 whitespace-nowrap z-10 text-center">
                     <a href="/ads-finance/estimate/approve/{{ estimate.id }}"
                        class="bg-orange-500 text-white px-3 py-1 rounded hover:bg-orange-600 text-sm">
                         <span>Check Approval</span>
