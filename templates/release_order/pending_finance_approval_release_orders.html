@@ -4,57 +4,57 @@
 {% block content %}
 <div class="flex-1 p-1">
     <div class="flex items-center justify-between pb-5 pt-2">
-            <span class="text-2xl font-semibold">
-                Release Order Approvals Pending
-            </span>
+        <span class="text-2xl font-semibold">
+            Release Order Approvals Pending
+        </span>
     </div>
 </div>
-<div class="flex-1 p-1 w-full overflow-x-auto">
-    <table class="min-w-full bg-white shadow rounded">
-        <thead class="bg-gray-200 text-gray-700">
-            <tr>
+<div class="overflow-x-auto">
+    <table class="w-full border-collapse">
+        <thead class="bg-brown-200 text-brown-700">
+            <tr class="border-t">
                 <!-- <th class="py-2 px-4 text-center border-r border-gray-300">Record</th> -->
-                <th class="py-2 px-4 text-center border-r border-gray-300">
+                <th class="border-r sortable px-4 py-3 text-center whitespace-nowrap">
                     <span>RO Number</span>
                 </th>
-                <th class="py-2 text-center border-r border-gray-300">
+                <th class="border-r sortable px-4 py-3 text-center whitespace-nowrap">
                     <span>Vendor</span>
                 </th>
-                <th class="py-2 px-4 text-center border-r border-gray-300">
+                <th class="border-r sortable px-4 py-3 text-center whitespace-nowrap">
                     <span>Advertiser</span>
                 </th>
-                <th class="py-2 px-4 text-left border-r border-gray-300">
+                <th class="border-r sortable px-4 py-3 text-left whitespace-nowrap">
                     <span>Release Amount</span>
                 </th>
-                <th class="py-2 px-4 text-left border-r border-gray-300">
+                <th class="border-r sortable px-4 py-3 text-left whitespace-nowrap">
                     <span>PO pdf</span>
                 </th>
-                <th class="py-2 px-4 text-left border-r border-gray-300">
+                <th class="border-r sortable px-4 py-3 text-left whitespace-nowrap">
                     <span>RO pdf</span>
                 </th>
-                <th class="py-2 text-center border-r border-gray-300">
+                <th class="border-r sortable px-4 py-3 text-center whitespace-nowrap">
                     <span>Action</span>
                 </th>
             </tr>
         </thead>
-        <tbody>
+        <tbody id="release-order-table-body">
         {% for release_order in release_orders %}
             <tr class="border border-gray-300 hover:bg-gray-50">
                 <!-- <td class="py-2 px-4 border-r border-gray-300 text-center">NA</td> -->
-                <td class="py-2 px-4 border-r border-gray-300 text-center">
-                        <span>{{ release_order.release_order_number_text or "N/A" }}</span>
+                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3 whitespace-nowrap z-10 text-center">
+                    <span>{{ release_order.release_order_number_text or "N/A" }}</span>
                 </td>
 
-                <td class="py-2 border-r border-gray-300 text-center">
-                        <span>{{ release_order.agency_service_name }}</span>
+                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3 whitespace-nowrap z-10 text-center">
+                    <span>{{ release_order.agency_service_name }}</span>
                 </td>
-                <td class="py-2 px-4 border-r border-gray-300 text-center">
-                        <span>{{ release_order.advertiser_name }}</span>
+                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3 whitespace-nowrap z-10 text-center">
+                    <span>{{ release_order.advertiser_name }}</span>
                 </td>
-                <td class="py-2 px-4 border-r border-gray-300">
-                        <span>{{ release_order.media_amount_total | lac_format }}</span>
+                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3 whitespace-nowrap z-10">
+                    <span>{{ release_order.media_amount_total | lac_format }}</span>
                 </td>
-                <td class="py-2 px-2 border-r border-gray-300 text-center">
+                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3 whitespace-nowrap z-10 text-center">
                     <div class="flex flex-wrap justify-center gap-2">
                         <a href="/ads-finance/purchase-order/download/{{release_order.estimate_id}}"
                            target="_blank" rel="noopener"
@@ -63,7 +63,7 @@
                         </a>
                     </div>
                 </td>
-                <td class="py-2 px-2 border-r border-gray-300 text-center">
+                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3 whitespace-nowrap z-10 text-center">
                     <div class="flex flex-wrap justify-center gap-2">
                         <a href="/ads-finance/release-order/download/{{release_order.id}}"
                            target="_blank" rel="noopener"
@@ -72,7 +72,7 @@
                         </a>
                     </div>
                 </td>
-                <td class="py-2 px-2 border-r border-gray-300 text-center">
+                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3 whitespace-nowrap z-10 text-center">
                     <div class="flex flex-wrap justify-center gap-2">
                         <a href="/ads-finance/release-order/finance-approval/{{ release_order.id }}"
                            class="bg-orange-500 text-white px-3 py-1 rounded hover:bg-orange-600 text-sm">
@@ -86,9 +86,7 @@
     </table>
     {% if release_orders|length == 0 %}
     <div class="flex items-center justify-center bg-gray-100 border border-gray-300">
-        <div>
             <span class="my-5 text-2xl font-bold">No Pending Approvals</span>
-        </div>
     </div>
     {% endif %}
 </div>
