@@ -23,14 +23,14 @@
         <tbody id="advertiser-table-body">
         {% for advertiser in advertisers %}
             <tr class="tbody-tr">
-                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3 whitespace-nowrap z-10">
+                <td class="tbody-td">
                     {{ advertiser.name }}
                 </td>
 
-                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3 whitespace-nowrap z-10">
+                <td class="tbody-td">
                     {{ advertiser.contact_info }}
                 </td>
-                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3 whitespace-nowrap z-10">
+                <td class="tbody-td">
                     {#{% if 'can_create_or_modify_advertiser' in current_user.permissions or True %}#}
                         <a href="/ads-finance/advertiser/edit/{{ advertiser.id }}"
                            class="text-blue-600 hover:underline">Edit</a>

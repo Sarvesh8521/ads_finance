@@ -23,9 +23,9 @@
     <tbody class="bg-white">
       {% for role in roles %}
       <tr class="tbody-tr">
-        <td class="py-2 px-4 text-center border-r border-gray-300 align-top">{{ role.id }}</td>
-        <td class="py-2 px-4 text-center border-r border-gray-300 align-top">{{ role.name }}</td>
-        <td class="py-2 px-4 border-r border-gray-300 align-top">
+        <td class="tbody-td">{{ role.id }}</td>
+        <td class="tbody-td">{{ role.name }}</td>
+        <td class="tbody-td">
           <div class="flex flex-wrap justify-center gap-1">
             {% for perm in role.permissions %}
               <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">
@@ -34,7 +34,7 @@
             {% endfor %}
           </div>
         </td>
-        <td class="py-2 px-4 text-center border-r border-gray-300 align-top">
+        <td class="tbody-td">
           {% if role.id != 1 %}
             <a href="/ads-finance/roles/edit/{{ role.id }}"
                class="text-indigo-600 hover:text-indigo-900 font-medium">

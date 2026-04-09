@@ -21,13 +21,13 @@
             <tbody id="estimate-table-body">
                 {% for department in departments %}
                 <tr class="tbody-tr">
-                    <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3 whitespace-nowrap z-10">
+                    <td class="tbody-td">
                         {{ department.id }}
                     </td>
-                    <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3 whitespace-nowrap z-10">
+                    <td class="tbody-td">
                         {{ department.name }}
                     </td>
-                    <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3 whitespace-nowrap z-10 text-center">
+                    <td class="tbody-td">
                         <a href="/ads-finance/departments/edit/{{ department.id }}" class="text-indigo-600 hover:underline">Edit</a>
                     </td>
                 </tr>

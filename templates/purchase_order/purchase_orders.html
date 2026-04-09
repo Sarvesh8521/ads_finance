@@ -24,7 +24,7 @@
         <tbody id="purchase-order-table-body">
         {% for estimate in estimates %}
             <tr class="tbody-tr">
-                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3 whitespace-nowrap z-10 text-center">
+                <td class="tbody-td">
                     <div class="flex items-center justify-center">
                         <a href="/ads-finance/estimate/view/{{estimate.id}}"
                            target="_blank" rel="noopener">
@@ -32,16 +32,16 @@
                         </a>
                     </div>
                 </td>
-                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3 whitespace-nowrap z-10 text-center">
+                <td class="tbody-td">
                     <span>{{ estimate.advertiser.name }}</span>
                 </td>
-                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3 whitespace-nowrap z-10">
+                <td class="tbody-td">
                     <span>{{ estimate.gross_total | lac_format }}</span>
                 </td>
-                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3 whitespace-nowrap z-10 text-center">
+                <td class="tbody-td">
                     <span>{{ estimate.po_status|capitalize }}</span>
                 </td>
-                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3 whitespace-nowrap z-10 text-center">
+                <td class="tbody-td">
                     <div class="flex flex-wrap justify-center gap-2">
                         <a href="/ads-finance/estimate/download/{{estimate.id}}"
                            target="_blank" rel="noopener"
@@ -50,7 +50,7 @@
                         </a>
                     </div>
                 </td>
-                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3 whitespace-nowrap z-10 text-center">
+                <td class="tbody-td">
                     {% if estimate.status == 'approved' %}
                         {% if estimate.po_status == 'pending' %}
                         <div class="flex flex-wrap justify-center gap-2">

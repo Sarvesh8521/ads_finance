@@ -26,31 +26,31 @@
         <tbody>
         {% for release_order in release_orders %}
             <tr class="tbody-tr">
-                <td class="py-2 px-4 border-r border-gray-300 text-center">
+                <td class="tbody-td">
                     {{ release_order.release_order_number_text or "N/A" }}</td>
-                <td class="py-2 border-r border-gray-300 text-center">{{ release_order.agency_service_name }}</td>
-                <td class="py-2 px-4 border-r border-gray-300 text-center">{{ release_order.advertiser_name }}</td>
-                <td class="py-2 px-4 border-r border-gray-300">{{ release_order.media_amount_total | lac_format }}</td>
-                <td class="py-2 px-2 border-r border-gray-300 text-center">
+                <td class="tbody-td">{{ release_order.agency_service_name }}</td>
+                <td class="tbody-td">{{ release_order.advertiser_name }}</td>
+                <td class="tbody-td">{{ release_order.media_amount_total | lac_format }}</td>
+                <td class="tbody-td">
                     <a href="/ads-finance/purchase-order/download/{{release_order.estimate_id}}"
                        target="_blank" rel="noopener"
                        class="bg-green-500 text-white px-3 py-1 rounded hover:bg-green-600 text-sm">
                         Download PO</a>
                 </td>
-                <td class="py-2 px-2 border-r border-gray-300 text-center">
+                <td class="tbody-td">
                     <a href="/ads-finance/release-order/download/{{release_order.id}}"
                        target="_blank" rel="noopener"
                        class="bg-green-500 text-white px-3 py-1 rounded hover:bg-green-600 text-sm">
                         Download RO</a>
                 </td>
-                <td class="py-2 px-2 border-r border-gray-300 text-center" id="vendor_payment_cell_{{release_order.id}}">
+                <td class="tbody-td">
                     {% if release_order.vendor_payment_status == 'NA'%}
                         Not Applicable
                     {% else %}
                         {{release_order.vendor_payment_status|capitalize}}
                     {% endif %}
                 </td>
-                <td class="py-2 px-2 border-r border-gray-300 text-center">
+                <td class="tbody-td">
                     <button type="button" onclick="mark_ro_as_paid_clicked({{release_order.id}},
                     {{ release_order.media_amount_total}}, {{release_order.gst_rate}},
                     '{{ release_order.agency_service_name }}',

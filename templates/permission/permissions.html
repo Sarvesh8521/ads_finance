@@ -22,9 +22,9 @@
         <tbody>
         {% for permission in permissions %}
             <tr class="tbody-tr">
-                <td class="py-2 px-4">{{ permission.code_name }}</td>
-                <td class="py-2 px-4">{{ permission.description }}</td>
-                <td class="py-2 px-4 flex gap-2">
+                <td class="tbody-td">{{ permission.code_name }}</td>
+                <td class="tbody-td">{{ permission.description }}</td>
+                <td class="tbody-td">
                     <a href="/ads-finance/admin/permissions/edit/{{ permission.id }}" class="bg-yellow-500 text-white px-3 py-1 rounded hover:bg-yellow-600 text-sm">
                         Edit
                     </a>

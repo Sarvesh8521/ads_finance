@@ -24,22 +24,22 @@
         <tbody id="insertion-order-table-body">
         {% for insertion_order in insertion_orders %}
             <tr class="tbody-tr">
-                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3 whitespace-nowrap z-10 text-center">
+                <td class="tbody-td">
                     <span>{{ insertion_order.insertion_order_number_text }}</span>
                 </td>
-                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3 whitespace-nowrap z-10 text-center">
+                <td class="tbody-td">
                     <span>{{ insertion_order.vendor_name }}</span>
                 </td>
-                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3 whitespace-nowrap z-10 text-center">
+                <td class="tbody-td">
                     <span>{{ insertion_order.agency_service_name }}</span>
                 </td>
-                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3 whitespace-nowrap z-10 text-center">
+                <td class="tbody-td">
                     <span>{{ insertion_order.advertiser_name }}</span>
                 </td>
-                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3 whitespace-nowrap z-10 text-center">
+                <td class="tbody-td">
                     <span>{{ insertion_order.insertion_amount_total | lac_format }}</span>
                 </td>
-                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3 whitespace-nowrap z-10 text-center">
+                <td class="tbody-td">
                     <div class="flex items-center justify-center">
                         <a href="/ads-finance/insertion-order/approval/{{ insertion_order.id }}"
                            class="bg-orange-500 text-white px-3 py-1 rounded hover:bg-orange-600 text-sm">

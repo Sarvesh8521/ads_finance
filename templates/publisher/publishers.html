@@ -23,13 +23,13 @@
         <tbody id="estimate-table-body">
         {% for publisher in publishers %}
             <tr class="tbody-tr">
-                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3 whitespace-nowrap z-10">
+                <td class="tbody-td">
                     {{ publisher.name }}
                 </td>
-                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3 whitespace-nowrap z-10">
+                <td class="tbody-td">
                     {{ publisher.category }}
                 </td>
-                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3 whitespace-nowrap z-10">
+                <td class="tbody-td">
                     {#{% if 'can_create_or_modify_publisher' in current_user.permissions or True %}#}
                         <a href="/ads-finance/publisher/edit/{{ publisher.id }}"
                            class="text-blue-600 hover:underline">Edit</a>
