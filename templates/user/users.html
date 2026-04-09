@@ -25,7 +25,7 @@
         <tbody id="user-table-body">
             {% for user in users %}
                 {% if user.role.name != "Super Admin" or "super_admin_rights" in user.permissions %}
-                    <tr class="border border-gray-300 hover:bg-gray-50">
+                    <tr class="tbody-tr">
                         <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3 whitespace-nowrap z-10 text-center">
                             {{ user.id }}
                         </td>
