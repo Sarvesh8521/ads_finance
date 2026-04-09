@@ -50,13 +50,15 @@ class EstimateCreate(BaseModel):
                 status_code=422,
                 detail="At least one item must be provided in media, retainer, or one-time items."
             )
-        return cls(agency_id=agency_id, advertiser_id=advertiser_id, approval_by_id=approval_by_id, campaign_name=campaign_name,
+        return cls(agency_id=agency_id, advertiser_id=advertiser_id,
+                   approval_by_id=approval_by_id, campaign_name=campaign_name,
                    campaign_start_date=campaign_start_date, campaign_end_date=campaign_end_date,
                    estimate_items=estimate_items, business_estimate_item_type=business_estimate_item_type)
 
 
 class EstimateEdit(BaseModel):
     estimate_id: int
+    approval_by_id: int
     agency_id: int
     advertiser_id: int
     campaign_name: str
@@ -67,7 +69,8 @@ class EstimateEdit(BaseModel):
 
     @classmethod
     def as_form(cls, estimate_id: int = Form(...), agency_id: int = Form(...), advertiser_id: int = Form(...),
-                campaign_name: str = Form(...), campaign_start_date: str = Form(...), campaign_end_date: str = Form(...),
+                approval_by_id: int = Form(...), campaign_name: str = Form(...),
+                campaign_start_date: str = Form(...), campaign_end_date: str = Form(...),
                 business_estimate_item_type: str = Form(...),
                 platform_id: List[int] = Form(default=[], alias="platform_id[]"),
                 media_amount: List[float] = Form(default=[], alias="media_amount[]"),
@@ -99,7 +102,7 @@ class EstimateEdit(BaseModel):
                 status_code=422,
                 detail="At least one item must be provided in media, retainer, or one-time items."
             )
-        return cls(estimate_id=estimate_id,agency_id=agency_id, advertiser_id=advertiser_id,
-                   campaign_name=campaign_name, campaign_start_date=campaign_start_date,
-                   campaign_end_date=campaign_end_date, estimate_items=estimate_items,
-                   business_estimate_item_type=business_estimate_item_type)
+        return cls(estimate_id=estimate_id, agency_id=agency_id, advertiser_id=advertiser_id,
+                   approval_by_id=approval_by_id, campaign_name=campaign_name,
+                   campaign_start_date=campaign_start_date, campaign_end_date=campaign_end_date,
+                   estimate_items=estimate_items, business_estimate_item_type=business_estimate_item_type)

@@ -12,30 +12,24 @@
     </div>
 </div>
 <div class="overflow-x-auto">
-    <table class="w-full border-collapse">
-        <thead class="bg-brown-200 text-brown-700">
-            <tr class="border-t">
-                <th class="border-r sortable px-4 py-3 text-left whitespace-nowrap">
-                    <span>Name</span>
-                </th>
-                <th class="border-r sortable px-4 py-3 text-left whitespace-nowrap">
-                    <span>Category</span>
-                </th>
-                <th class="border-r sortable px-4 py-3 text-left whitespace-nowrap">
-                    <span>Actions</span>
-                </th>
+    <table class="dashboard-table">
+        <thead class="table-thead">
+            <tr class="thead-tr">
+                <th class="table-th">Name</th>
+                <th class="table-th">Category</th>
+                <th class="table-th">Actions</th>
             </tr>
         </thead>
         <tbody id="estimate-table-body">
         {% for publisher in publishers %}
-            <tr class="border border-gray-300 hover:bg-gray-50">
-                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3 whitespace-nowrap z-10">
+            <tr class="tbody-tr">
+                <td class="tbody-td">
                     {{ publisher.name }}
                 </td>
-                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3 whitespace-nowrap z-10">
+                <td class="tbody-td">
                     {{ publisher.category }}
                 </td>
-                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3 whitespace-nowrap z-10">
+                <td class="tbody-td">
                     {#{% if 'can_create_or_modify_publisher' in current_user.permissions or True %}#}
                         <a href="/ads-finance/publisher/edit/{{ publisher.id }}"
                            class="text-blue-600 hover:underline">Edit</a>

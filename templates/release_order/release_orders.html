@@ -10,37 +10,22 @@
     </div>
 </div>
 <div class="overflow-x-auto">
-    <table class="w-full border-collapse">
-        <thead class="bg-brown-200 text-brown-700">
-            <tr class="border-t">
-                <th class="border-r sortable px-4 py-3 text-center whitespace-nowrap">
-                    <span>Order Numbers</span>
-                </th>
-                 <th class="border-r sortable px-4 py-3 text-center whitespace-nowrap">
-                    <span>Actions</span>
-                </th>
-                <th class="border-r sortable px-4 py-3 text-center whitespace-nowrap">
-                    <span>Vendor</span>
-                </th>
-                <th class="border-r sortable px-4 py-3 text-center whitespace-nowrap">
-                    <span>Business Description</span>
-                </th>
-                <th class="border-r sortable px-4 py-3 text-center whitespace-nowrap">
-                    <span>Advertiser</span>
-                </th>
-                <th class="border-r sortable px-4 py-3 text-center whitespace-nowrap">
-                    <span>Released Amount</span>
-                </th>
-                <th class="border-r sortable px-4 py-3 text-center whitespace-nowrap">
-                    <span>Approval Status</span>
-                </th>
+    <table class="dashboard-table">
+        <thead class="table-thead">
+            <tr class="thead-tr">
+                <th class="table-th">Order Numbers</th>
+                <th class="table-th">Actions</th>
+                <th class="table-th">Vendor</th>
+                <th class="table-th">Business Description</th>
+                <th class="table-th">Advertiser</th>
+                <th class="table-th">Released Amount</th>
+                <th class="table-th">Approval Status</th>
             </tr>
         </thead>
         <tbody>
         {% for release_order in release_orders %}
-            <tr class="border border-gray-300 hover:bg-gray-50">
-                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3
-                                               whitespace-nowrap z-10">
+            <tr class="tbody-tr">
+                <td class="tbody-td">
                     <div class="flex flex-col items-center gap-1">
                         <span>
                             {% if release_order.finance_approval_status == 'approved' %}
@@ -53,8 +38,7 @@
                         <span>{{ release_order.estimate.estimate_number_text }}</span>
                     </div>
                 </td>
-                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3
-                                               whitespace-nowrap z-10">
+                <td class="tbody-td">
                     <div class="flex flex-wrap justify-center gap-2">
                         {% if (
                             release_order.team_approval_status == 'approved'
@@ -62,7 +46,7 @@
                             and "finance_approve_release_order" in user.permissions
                         ) %}
                             <a href="/ads-finance/release-order/finance-approval/{{ release_order.id }}"
-                               class="bg-orange-500 text-white px-3 py-1 rounded hover:bg-orange-600 text-sm">
+                               class="action-button bg-orange-500 hover:bg-orange-600">
                                 <span>Check Approval</span>
                             </a>
                         {% endif %}
@@ -72,7 +56,7 @@
                             release_order.created_by_id == user.id
                         ) %}
                             <a href="/ads-finance/release-order/modify/{{ release_order.id }}"
-                               class="bg-indigo-500 text-white px-3 py-1 rounded hover:bg-indigo-600 text-sm">
+                               class="action-button bg-indigo-500 hover:bg-indigo-600">
                                 <span>Edit RO</span>
                             </a>
                         {% endif %}
@@ -83,34 +67,29 @@
                         ) %}
                             <a href="/ads-finance/release-order/download/{{ release_order.id }}"
                                target="_blank" rel="noopener"
-                               class="bg-green-500 text-white px-3 py-1 rounded hover:bg-green-600 text-sm">
+                               class="action-button bg-green-500 hover:bg-green-600">
                                 <span>Download RO</span>
                             </a>
                         {% endif %}
                     </div>
                 </td>
-                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3
-                                               whitespace-nowrap z-10">
+                <td class="tbody-td">
                     <span>{{ release_order.vendor_name }}</span>
                 </td>
-                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3
-                                               whitespace-nowrap z-10">
+                <td class="tbody-td">
                     <span>{{ release_order.agency_service_name }}</span>
                 </td>
-                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3
-                                               whitespace-nowrap z-10">
+                <td class="tbody-td">
                     {{ release_order.advertiser_name  | wrap_60 | safe }}
                 </td>
-                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3
-                                               whitespace-nowrap z-10">
+                <td class="tbody-td">
                     <div>
                         <span>
                         {{ release_order.media_amount_total | lac_format }}
                         </span>
                     </div>
                 </td>
-                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3
-                                               whitespace-nowrap z-10">
+                <td class="tbody-td">
                     {% if (
                         release_order.finance_approval_status == 'pending'
                         and "download_unapproved_release_order" in user.permissions

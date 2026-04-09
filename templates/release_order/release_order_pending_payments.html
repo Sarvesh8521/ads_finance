@@ -10,52 +10,52 @@
     </div>
 </div>
 <div class="flex-1 p-1 w-full overflow-x-auto">
-    <table class="min-w-full bg-white shadow rounded">
-        <thead class="bg-gray-200 text-gray-700">
-            <tr>
-                <th class="py-2 px-4 text-center border-r border-gray-300">RO Number</th>
-                <th class="py-2 text-center border-r border-gray-300">Vendor</th>
-                <th class="py-2 px-4 text-center border-r border-gray-300">Advertiser</th>
-                <th class="py-2 px-4 text-left border-r border-gray-300">Released Amount</th>
-                <th class="py-2 px-4 text-left border-r border-gray-300">PO pdf</th>
-                <th class="py-2 px-4 text-left border-r border-gray-300">RO pdf</th>
-                <th class="py-2 px-4 text-left border-r border-gray-300">Vendor Payment</th>
-                <th class="py-2 text-center border-r border-gray-300">Action</th>
+    <table class="dashboard-table">
+        <thead class="table-thead">
+            <tr class="thead-tr">
+                <th class="table-th">RO Number</th>
+                <th class="table-th">Vendor</th>
+                <th class="table-th">Advertiser</th>
+                <th class="table-th">Released Amount</th>
+                <th class="table-th">PO pdf</th>
+                <th class="table-th">RO pdf</th>
+                <th class="table-th">Vendor Payment</th>
+                <th class="table-th">Action</th>
             </tr>
         </thead>
         <tbody>
         {% for release_order in release_orders %}
-            <tr class="border border-gray-300 hover:bg-gray-50">
-                <td class="py-2 px-4 border-r border-gray-300 text-center">
+            <tr class="tbody-tr">
+                <td class="tbody-td">
                     {{ release_order.release_order_number_text or "N/A" }}</td>
-                <td class="py-2 border-r border-gray-300 text-center">{{ release_order.agency_service_name }}</td>
-                <td class="py-2 px-4 border-r border-gray-300 text-center">{{ release_order.advertiser_name }}</td>
-                <td class="py-2 px-4 border-r border-gray-300">{{ release_order.media_amount_total | lac_format }}</td>
-                <td class="py-2 px-2 border-r border-gray-300 text-center">
+                <td class="tbody-td">{{ release_order.agency_service_name }}</td>
+                <td class="tbody-td">{{ release_order.advertiser_name }}</td>
+                <td class="tbody-td">{{ release_order.media_amount_total | lac_format }}</td>
+                <td class="tbody-td">
                     <a href="/ads-finance/purchase-order/download/{{release_order.estimate_id}}"
                        target="_blank" rel="noopener"
                        class="bg-green-500 text-white px-3 py-1 rounded hover:bg-green-600 text-sm">
                         Download PO</a>
                 </td>
-                <td class="py-2 px-2 border-r border-gray-300 text-center">
+                <td class="tbody-td">
                     <a href="/ads-finance/release-order/download/{{release_order.id}}"
                        target="_blank" rel="noopener"
                        class="bg-green-500 text-white px-3 py-1 rounded hover:bg-green-600 text-sm">
                         Download RO</a>
                 </td>
-                <td class="py-2 px-2 border-r border-gray-300 text-center" id="vendor_payment_cell_{{release_order.id}}">
+                <td class="tbody-td">
                     {% if release_order.vendor_payment_status == 'NA'%}
                         Not Applicable
                     {% else %}
                         {{release_order.vendor_payment_status|capitalize}}
                     {% endif %}
                 </td>
-                <td class="py-2 px-2 border-r border-gray-300 text-center">
+                <td class="tbody-td">
                     <button type="button" onclick="mark_ro_as_paid_clicked({{release_order.id}},
                     {{ release_order.media_amount_total}}, {{release_order.gst_rate}},
                     '{{ release_order.agency_service_name }}',
                     '{{ release_order.release_order_number_text}}', this)"
-                       class="bg-indigo-500 text-white px-3 py-1 rounded hover:bg-indigo-600 text-sm">
+                       class="action-button bg-indigo-500 hover:bg-indigo-600">
                         Mark as Paid</button>
                 </td>
             </tr>

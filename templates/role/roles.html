@@ -11,21 +11,21 @@
   </div>
 </div>
 <div class="overflow-x-auto w-full">
-  <table class="min-w-full bg-white rounded">
-    <thead class="bg-gray-200 text-gray-700">
-      <tr>
-        <th class="py-2 px-4 text-center border-r border-gray-300">ID</th>
-        <th class="py-2 px-4 text-center border-r border-gray-300">Role Name</th>
-        <th class="py-2 px-4 text-center border-r border-gray-300">Permissions</th>
-        <th class="py-2 px-4 text-center border-r border-gray-300">Actions</th>
+  <table class="dashboard-table">
+    <thead class="table-thead">
+      <tr class="thead-tr">
+        <th class="table-th">ID</th>
+        <th class="table-th">Role Name</th>
+        <th class="table-th">Permissions</th>
+        <th class="table-th">Actions</th>
       </tr>
     </thead>
     <tbody class="bg-white">
       {% for role in roles %}
-      <tr class="border border-gray-300 hover:bg-gray-50">
-        <td class="py-2 px-4 text-center border-r border-gray-300 align-top">{{ role.id }}</td>
-        <td class="py-2 px-4 text-center border-r border-gray-300 align-top">{{ role.name }}</td>
-        <td class="py-2 px-4 border-r border-gray-300 align-top">
+      <tr class="tbody-tr">
+        <td class="tbody-td">{{ role.id }}</td>
+        <td class="tbody-td">{{ role.name }}</td>
+        <td class="tbody-td">
           <div class="flex flex-wrap justify-center gap-1">
             {% for perm in role.permissions %}
               <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">
@@ -34,7 +34,7 @@
             {% endfor %}
           </div>
         </td>
-        <td class="py-2 px-4 text-center border-r border-gray-300 align-top">
+        <td class="tbody-td">
           {% if role.id != 1 %}
             <a href="/ads-finance/roles/edit/{{ role.id }}"
                class="text-indigo-600 hover:text-indigo-900 font-medium">

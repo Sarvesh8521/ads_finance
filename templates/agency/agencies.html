@@ -9,18 +9,18 @@
   </div>
 </div>
 <div class="flex-1 p-1 w-full overflow-x-auto">
-  <table class="min-w-full border border-gray-300 text-left text-sm text-gray-800">
-    <thead class="bg-gray-100 font-semibold">
-      <tr>
-        <th class="py-2 px-4 border-b">Name</th>
-        <th class="py-2 px-4 border-b">GSTIN</th>
+  <table class="dashboard-table">
+    <thead class="table-thead">
+      <tr class="thead-tr">
+        <th class="table-th">Name</th>
+        <th class="table-th">GSTIN</th>
       </tr>
     </thead>
     <tbody>
       {% for agency in agencies %}
-        <tr class="hover:bg-gray-50">
-          <td class="py-2 px-4 border-b">{{ agency.name }}</td>
-          <td class="py-2 px-4 border-b">{{ agency.gstin }}</td>
+        <tr class="tbody-tr">
+          <td class="tbody-td">{{ agency.name }}</td>
+          <td class="tbody-td">{{ agency.gstin }}</td>
         </tr>
       {% else %}
         <tr>

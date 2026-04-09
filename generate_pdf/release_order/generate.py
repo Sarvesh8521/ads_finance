@@ -48,7 +48,7 @@ def generate_release_order_pdf(release_order_id, approval_status, test=False):
     next_y = draw_header(c,
                          ("P U R C H A S E    O R D E R"
                           if approval_status == 'approved' else
-                          "R E L E A S E    O R D E R"))
+                          "P E N D I N G    P U R C H A S E    O R D E R"))
     next_y = draw_vendor_ro_info_box(c, next_y, release_order, 'release_order', approval_status,
                                      approval_by=approval_by)
     next_y = draw_campaign_info_box(c, next_y, release_order)

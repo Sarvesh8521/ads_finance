@@ -10,41 +10,41 @@
 </div>
 
 <div class="flex-1 p-1 w-full overflow-x-auto">
-    <table class="min-w-full bg-white shadow rounded">
-        <thead class="bg-gray-200 text-gray-700">
-            <tr>
-                <th class="py-2 px-4 text-center border-r border-gray-300"><span>Estimate No</span></th>
-                <th class="py-2 px-4 text-center border-r border-gray-300"><span>Advertiser</span></th>
-                <th class="py-2 px-4 text-center border-r border-gray-300"><span>Campaign</span></th>
-                <th class="py-2 px-4 text-center border-r border-gray-300"><span>Net Total</span></th>
-                <th class="py-2 px-4 text-center border-r border-gray-300"><span>Approved On</span></th>
-                <th class="py-2 px-4 text-center border-r border-gray-300"><span>Action</span></th>
+    <table class="dashboard-table">
+        <thead class="table-thead">
+            <tr class="thead-tr">
+                <th class="table-th">Estimate No</th>
+                <th class="table-th">Advertiser</th>
+                <th class="table-th">Campaign</th>
+                <th class="table-th">Net Total</th>
+                <th class="table-th">Approved On</th>
+                <th class="table-th">Action</th>
             </tr>
         </thead>
         <tbody>
             {% for e in estimates %}
-            <tr class="border border-gray-300 hover:bg-gray-50">
-                <td class="py-2 px-4 border-r border-gray-300 text-center">
+            <tr class="tbody-tr">
+                <td class="tbody-td">
                     <span>{{ e.estimate_number_text }}</span>
                 </td>
 
-                <td class="py-2 px-4 border-r border-gray-300 text-center">
+                <td class="tbody-td">
                     <span>{{ e.advertiser.name }}</span>
                 </td>
 
-                <td class="py-2 px-4 border-r border-gray-300 text-center">
+                <td class="tbody-td">
                     <span>{{ e.campaign_name }}</span>
                 </td>
 
-                <td class="py-2 px-4 border-r border-gray-300 text-center">
+                <td class="tbody-td">
                     <span>{{ e.net_total | lac_format }}</span>
                 </td>
 
-                <td class="py-2 px-4 border-r border-gray-300 text-center">
+                <td class="tbody-td">
                     <span>{{ e.approval_date.strftime("%d-%m-%Y") }}</span>
                 </td>
 
-                <td class="py-2 px-4 border-r border-gray-300 text-center">
+                <td class="tbody-td">
                     <div class="flex justify-center">
                         <button type="button"
                                 onclick="window.location.href='/ads-finance/estimate/view/{{ e.id }}'"

@@ -10,51 +10,37 @@
     </div>
 </div>
 <div class="overflow-x-auto">
-    <table class="w-full border-collapse">
-        <thead class="bg-brown-200 text-brown-700">
-            <tr class="border-t">
+    <table class="dashboard-table">
+        <thead class="table-thead">
+            <tr class="thead-tr">
                 <!-- <th class="py-2 px-4 text-center border-r border-gray-300">Record</th> -->
-                <th class="border-r sortable px-4 py-3 text-center whitespace-nowrap">
-                    <span>RO Number</span>
-                </th>
-                <th class="border-r sortable px-4 py-3 text-center whitespace-nowrap">
-                    <span>Vendor</span>
-                </th>
-                <th class="border-r sortable px-4 py-3 text-center whitespace-nowrap">
-                    <span>Advertiser</span>
-                </th>
-                <th class="border-r sortable px-4 py-3 text-left whitespace-nowrap">
-                    <span>Release Amount</span>
-                </th>
-                <th class="border-r sortable px-4 py-3 text-left whitespace-nowrap">
-                    <span>PO pdf</span>
-                </th>
-                <th class="border-r sortable px-4 py-3 text-left whitespace-nowrap">
-                    <span>RO pdf</span>
-                </th>
-                <th class="border-r sortable px-4 py-3 text-center whitespace-nowrap">
-                    <span>Action</span>
-                </th>
+                <th class="table-th">RO Number</th>
+                <th class="table-th">Vendor</th>
+                <th class="table-th">Advertiser</th>
+                <th class="table-th">Release Amount</th>
+                <th class="table-th">PO pdf</th>
+                <th class="table-th">RO pdf</th>
+                <th class="table-th">Action</th>
             </tr>
         </thead>
         <tbody id="release-order-table-body">
         {% for release_order in release_orders %}
-            <tr class="border border-gray-300 hover:bg-gray-50">
+            <tr class="tbody-tr">
                 <!-- <td class="py-2 px-4 border-r border-gray-300 text-center">NA</td> -->
-                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3 whitespace-nowrap z-10 text-center">
+                <td class="tbody-td">
                     <span>{{ release_order.release_order_number_text or "N/A" }}</span>
                 </td>
 
-                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3 whitespace-nowrap z-10 text-center">
+                <td class="tbody-td">
                     <span>{{ release_order.agency_service_name }}</span>
                 </td>
-                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3 whitespace-nowrap z-10 text-center">
+                <td class="tbody-td">
                     <span>{{ release_order.advertiser_name }}</span>
                 </td>
-                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3 whitespace-nowrap z-10">
+                <td class="tbody-td">
                     <span>{{ release_order.media_amount_total | lac_format }}</span>
                 </td>
-                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3 whitespace-nowrap z-10 text-center">
+                <td class="tbody-td">
                     <div class="flex flex-wrap justify-center gap-2">
                         <a href="/ads-finance/purchase-order/download/{{release_order.estimate_id}}"
                            target="_blank" rel="noopener"
@@ -63,7 +49,7 @@
                         </a>
                     </div>
                 </td>
-                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3 whitespace-nowrap z-10 text-center">
+                <td class="tbody-td">
                     <div class="flex flex-wrap justify-center gap-2">
                         <a href="/ads-finance/release-order/download/{{release_order.id}}"
                            target="_blank" rel="noopener"
@@ -72,10 +58,10 @@
                         </a>
                     </div>
                 </td>
-                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3 whitespace-nowrap z-10 text-center">
+                <td class="tbody-td">
                     <div class="flex flex-wrap justify-center gap-2">
                         <a href="/ads-finance/release-order/finance-approval/{{ release_order.id }}"
-                           class="bg-orange-500 text-white px-3 py-1 rounded hover:bg-orange-600 text-sm">
+                           class="action-button bg-orange-500 hover:bg-orange-600">
                             <span>Check Approval</span>
                         </a>
                     </div>

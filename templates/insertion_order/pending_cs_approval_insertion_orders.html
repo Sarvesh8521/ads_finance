@@ -10,52 +10,40 @@
     </div>
 </div>
 <div class="overflow-x-auto">
-    <table class="w-full border-collapse">
-        <thead class="bg-brown-200 text-brown-700">
-            <tr class="border-t">
-                <th class="border-r sortable px-4 py-3 text-center whitespace-nowrap">
-                    <span>IO Number</span>
-                </th>
-                <th class="border-r sortable px-4 py-3 text-center whitespace-nowrap">
-                    <span>Vendor</span>
-                </th>
-                <th class="border-r sortable px-4 py-3 text-center whitespace-nowrap">
-                    <span>Business Description</span>
-                </th>
-                <th class="border-r sortable px-4 py-3 text-center whitespace-nowrap">
-                    <span>Advertiser</span>
-                </th>
-                <th class="border-r sortable px-4 py-3 text-left whitespace-nowrap">
-                    <span>Budget</span>
-                </th>
-                <th class="border-r sortable px-4 py-3 text-center whitespace-nowrap">
-                    <span>Action</span>
-                </th>
+    <table class="dashboard-table">
+        <thead class="table-thead">
+            <tr class="thead-tr">
+                <th class="table-th">IO Number</th>
+                <th class="table-th">Vendor</th>
+                <th class="table-th">Business Description</th>
+                <th class="table-th">Advertiser</th>
+                <th class="table-th">Budget</th>
+                <th class="table-th">Action</th>
             </tr>
         </thead>
         <tbody id="insertion-order-table-body">
         {% for insertion_order in insertion_orders %}
-            <tr class="border border-gray-300 hover:bg-gray-50">
-                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3 whitespace-nowrap z-10 text-center">
+            <tr class="tbody-tr">
+                <td class="tbody-td">
                     <span>{{ insertion_order.insertion_order_number_text }}</span>
                 </td>
-                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3 whitespace-nowrap z-10 text-center">
+                <td class="tbody-td">
                     <span>{{ insertion_order.vendor_name }}</span>
                 </td>
-                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3 whitespace-nowrap z-10 text-center">
+                <td class="tbody-td">
                     <span>{{ insertion_order.agency_service_name }}</span>
                 </td>
-                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3 whitespace-nowrap z-10 text-center">
+                <td class="tbody-td">
                     <span>{{ insertion_order.advertiser_name }}</span>
                 </td>
-                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3 whitespace-nowrap z-10 text-center">
+                <td class="tbody-td">
                     <span>{{ insertion_order.insertion_amount_total | lac_format }}</span>
                 </td>
-                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3 whitespace-nowrap z-10 text-center">
+                <td class="tbody-td">
                     <div class="flex items-center justify-center">
                         <a href="/ads-finance/insertion-order/approval/{{ insertion_order.id }}"
-                           class="bg-orange-500 text-white px-3 py-1 rounded hover:bg-orange-600 text-sm">
-                            <span>Check Approval</span>
+                           class="action-button bg-orange-500 hover:bg-orange-600">
+                            Check Approval
                         </a>
                     </div>
                 </td>

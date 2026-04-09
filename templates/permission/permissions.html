@@ -11,20 +11,20 @@
     </div>
 </div>
 <div class="flex-1 p-1 w-full overflow-x-auto">
-    <table class="min-w-full bg-white shadow rounded">
-        <thead>
-            <tr class="bg-gray-200 text-gray-700">
-                <th class="py-2 px-4">Code Name</th>
-                <th class="py-2 px-4">Description</th>
-                <th class="py-2 px-4">Actions</th>
+    <table class="dashboard-table">
+        <thead class="table-thead">
+            <tr class="thead-tr">
+                <th class="table-th">Code Name</th>
+                <th class="table-th">Description</th>
+                <th class="table-th">Actions</th>
             </tr>
         </thead>
         <tbody>
         {% for permission in permissions %}
-            <tr class="border-t">
-                <td class="py-2 px-4">{{ permission.code_name }}</td>
-                <td class="py-2 px-4">{{ permission.description }}</td>
-                <td class="py-2 px-4 flex gap-2">
+            <tr class="tbody-tr">
+                <td class="tbody-td">{{ permission.code_name }}</td>
+                <td class="tbody-td">{{ permission.description }}</td>
+                <td class="tbody-td">
                     <a href="/ads-finance/admin/permissions/edit/{{ permission.id }}" class="bg-yellow-500 text-white px-3 py-1 rounded hover:bg-yellow-600 text-sm">
                         Edit
                     </a>
