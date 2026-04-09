@@ -43,6 +43,7 @@
     --color-gray-100: oklch(96.7% 0.003 264.542);
     --color-gray-200: oklch(92.8% 0.006 264.531);
     --color-gray-300: oklch(87.2% 0.01 258.338);
+    --color-gray-400: oklch(70.7% 0.022 261.325);
     --color-gray-500: oklch(55.1% 0.027 264.364);
     --color-gray-600: oklch(44.6% 0.03 256.802);
     --color-gray-700: oklch(37.3% 0.034 259.733);
@@ -487,9 +488,6 @@
   }
   .w-\[13\%\] {
     width: 13%;
-  }
-  .w-\[14\%\] {
-    width: 14%;
   }
   .w-\[15\%\] {
     width: 15%;
@@ -1432,6 +1430,56 @@
     font-size: var(--text-sm);
     line-height: var(--tw-leading, var(--text-sm--line-height));
     color: var(--color-white);
+  }
+  .table-th {
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+    border-color: var(--color-gray-300);
+    padding-inline: calc(var(--spacing) * 4);
+    padding-block: calc(var(--spacing) * 3);
+    text-align: center;
+    white-space: nowrap;
+  }
+  .table-thead {
+    background-color: var(--color-gray-200);
+  }
+  .thead-tr {
+    border-top-style: var(--tw-border-style);
+    border-top-width: 1px;
+    border-color: var(--color-gray-300);
+  }
+  .tbody-tr {
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+    border-color: var(--color-gray-300);
+    &:nth-child(odd) {
+      background-color: var(--color-white);
+    }
+    &:nth-child(even) {
+      background-color: var(--color-white);
+    }
+    &:hover {
+      @media (hover: hover) {
+        background-color: var(--color-white);
+      }
+    }
+  }
+  .dashboard-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .tbody-td {
+    position: sticky;
+    left: calc(var(--spacing) * 0);
+    z-index: 10;
+    border-right-style: var(--tw-border-style);
+    border-right-width: 1px;
+    border-color: var(--color-gray-300);
+    padding-inline: calc(var(--spacing) * 4);
+    padding-block: calc(var(--spacing) * 3);
+    --tw-font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-medium);
+    white-space: nowrap;
   }
 }
 @property --tw-translate-x {
