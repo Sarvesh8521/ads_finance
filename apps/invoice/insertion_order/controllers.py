@@ -120,7 +120,6 @@ def create_insertion_order(io_data, user, db):
         media_amount_total = media_amount_total,
         gst_rate=18,
         io_pdf_path=os.path.join(PDF_DIRECTORY, "InsertionOrders"),
-        ro_pdf_path=os.path.join(PDF_DIRECTORY, "ReleaseOrders"),
     )
     release_order_obj.io_approval_by_id = io_data.io_approval_by_id
     release_order_obj.team_approval_by_id = io_data.team_lead_id

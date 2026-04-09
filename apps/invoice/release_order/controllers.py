@@ -79,6 +79,10 @@ def team_approve_release_order(approval_data, user, db):
         raise HTTPException(status_code=400, detail="Bad Request")
 
     release_order.team_approved_by_id = user['id']
+    dt_now = datetime.datetime.now()
+    timestamp = dt_now.strftime("%d%m%y_%H%M%S")
+    release_order.ro_pdf_path = os.path.join(PDF_DIRECTORY, "DepartmentReleaseOrders")
+    release_order.ro_filename = f"release_order_{release_order.id}_{timestamp}.pdf"
     db.commit()
     db.refresh(release_order)
     generate_ro_task.delay(release_order.id, 'pending')
@@ -141,6 +145,7 @@ def finance_approve_release_order(approval_data, user, db):
     release_order.release_order_number = release_order_number
     release_order.release_order_number_text = get_order_number_txt('release_order',
                                                                    release_order_number, dt_now)
+    release_order.ro_pdf_path = os.path.join(PDF_DIRECTORY, "ReleaseOrders")
     release_order.ro_filename = f"release_order_{release_order_number}_{timestamp}.pdf"
     db.commit()
     db.refresh(release_order)
@@ -327,13 +332,7 @@ async def download_release_order(release_order_id: int, db: Session, user: dict)
     if (release_order.finance_approval_status == 'pending' and
         "download_unapproved_release_order" not in user["permissions"]):
         raise HTTPException(status_code=404, detail="RO is still pending and cannot be downloaded.")
-    
 
-    if not release_order.release_order_number_text:
-        raise HTTPException(
-            400,
-            "Release Order has no RO number yet. It must be approved by Finance first"
-        )
 
     upload_dir: str = release_order.ro_pdf_path
     filename: str = release_order.ro_filename
