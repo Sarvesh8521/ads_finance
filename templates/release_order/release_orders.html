@@ -46,7 +46,7 @@
                             and "finance_approve_release_order" in user.permissions
                         ) %}
                             <a href="/ads-finance/release-order/finance-approval/{{ release_order.id }}"
-                               class="bg-orange-500 text-white px-3 py-1 rounded hover:bg-orange-600 text-sm">
+                               class="action-button bg-orange-500 hover:bg-orange-600">
                                 <span>Check Approval</span>
                             </a>
                         {% endif %}
@@ -56,7 +56,7 @@
                             release_order.created_by_id == user.id
                         ) %}
                             <a href="/ads-finance/release-order/modify/{{ release_order.id }}"
-                               class="bg-indigo-500 text-white px-3 py-1 rounded hover:bg-indigo-600 text-sm">
+                               class="action-button bg-indigo-500 hover:bg-indigo-600">
                                 <span>Edit RO</span>
                             </a>
                         {% endif %}
@@ -67,7 +67,7 @@
                         ) %}
                             <a href="/ads-finance/release-order/download/{{ release_order.id }}"
                                target="_blank" rel="noopener"
-                               class="bg-green-500 text-white px-3 py-1 rounded hover:bg-green-600 text-sm">
+                               class="action-button bg-green-500 hover:bg-green-600">
                                 <span>Download RO</span>
                             </a>
                         {% endif %}

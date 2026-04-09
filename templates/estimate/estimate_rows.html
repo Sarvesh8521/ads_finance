@@ -31,27 +31,26 @@
                             {% if estimate.status == "pending" and estimate.po_status == 'pending' and
                                 'edit_estimate' in user.permissions %}
                                 <a href="/ads-finance/estimate/edit/{{estimate.id}}"
-                                class="inline-flex items-center gap-2 text-white bg-blue-600 hover:bg-blue-700 px-1
-                                       px-[1.525rem] py-1 rounded-md text-sm font-medium">
+                                class="action-button bg-blue-600 hover:bg-blue-700">
                                 <span>Edit</span>
                                 </a>
                             {% endif %}
                             {% if estimate.status == "pending" and "approve_estimate" in user.permissions %}
                                 <a href="/ads-finance/estimate/approve/{{ estimate.id }}"
-                                class="bg-orange-500 text-white px-[1.65rem] py-1 rounded hover:bg-orange-600 text-sm">
+                                class="action-button bg-orange-500 hover:bg-orange-600">
                                 <span>Check Approval</span>
                                 </a>
                             {% endif %}
                             {% if estimate.status == "approved" and estimate.po_status == "pending" and
                                 "upload_purchase_order" in user.permissions %}
                                 <a href="/ads-finance/purchase-order/create/{{ estimate.id }}"
-                                class="bg-red-500 text-white px-[1.525rem] py-1 rounded hover:bg-red-600 text-sm">
+                                class="action-button bg-red-500 hover:bg-red-600">
                                 <span>Upload PO</span>
                                 </a>
                             {% endif %}
                             {% if estimate.po_status == 'uploaded' and "create_insertion_order" in user.permissions %}
                                 <a href="/ads-finance/insertion-order/create/{{ estimate.id }}"
-                                class="bg-orange-500 text-white px-[1.65rem] py-1 rounded hover:bg-orange-600 text-sm">
+                                class="action-button bg-orange-500 hover:bg-orange-600">
                                 <span>Create IO</span>
                                 </a>
                             {% endif %}

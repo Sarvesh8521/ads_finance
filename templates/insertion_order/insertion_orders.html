@@ -53,8 +53,7 @@
                         "approve_insertion_order" in user.permissions
                         and insertion_order.io_approval_status == 'pending') %}
                         <a href="/ads-finance/insertion-order/approval/{{ insertion_order.id }}"
-                            class="flex-1 text-center bg-orange-500 text-white px-3 py-1
-                                   rounded hover:bg-orange-600 text-sm">
+                            class="action-button bg-orange-500 hover:bg-orange-600">
                             <span>Check Approval</span>
                         </a>
                         {% endif %}
@@ -63,8 +62,7 @@
                             "edit_insertion_order" in user.permissions
                         ) %}
                         <a href="/ads-finance/insertion-order/modify/{{ insertion_order.id }}"
-                           class="flex-1 text-center bg-yellow-500 text-white px-3 py-1
-                                   rounded hover:bg-yellow-600 text-sm">
+                           class="action-button bg-yellow-500 hover:bg-yellow-600">
                             <span>Edit IO</span>
                         </a>
                         {% endif %}
@@ -72,8 +70,7 @@
                         {% if insertion_order.io_approval_status == 'approved'%}
                         <a href="/ads-finance/insertion-order/download/{{ insertion_order.id }}"
                            target="_blank" rel="noopener"
-                           class="flex-1 text-center bg-indigo-500 text-white px-3 py-1
-                                   rounded hover:bg-indigo-600 text-sm">
+                           class="action-button bg-indigo-500 hover:bg-indigo-600">
                             <span>Download IO</span>
                         </a>
                         {% endif %}
@@ -82,8 +79,7 @@
                               and insertion_order.order_type == 'insertion_order'
                               and "create_release_order" in user.permissions %}
                         <a href="/ads-finance/release-order/create/{{ insertion_order.id }}"
-                           class="flex-1 text-center bg-blue-500 text-white px-3 py-1
-                                   rounded hover:bg-blue-600 text-sm">
+                           class="action-button bg-blue-500 hover:bg-blue-600">
                             <span>Create RO</span>
                         </a>
                         {% endif %}
@@ -92,16 +88,14 @@
                                 and insertion_order.finance_approval_status == 'approved') %}
                             <a href="/ads-finance/release-order/download/{{ insertion_order.id }}"
                                target="_blank" rel="noopener"
-                               class="flex-1 text-center bg-green-500 text-white px-3 py-1
-                                      rounded hover:bg-green-600 text-sm">
+                               class="action-button bg-green-500 hover:bg-green-600">
                                 <span>Download RO</span>
                             </a>
                         {% endif %}
 
                         {% if insertion_order.order_type == 'insertion_order' %}
                         <a href="/ads-finance/insertion-order/discard/{{ insertion_order.id }}"
-                           class="flex-1 text-center bg-orange-500 text-white px-3 py-1
-                                   rounded hover:bg-orange-600 text-sm">
+                           class="action-button bg-orange-500 hover:bg-orange-600">
                             <span>Discard IO</span>
                         </a>
                         {% endif %}
