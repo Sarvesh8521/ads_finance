@@ -5,12 +5,12 @@
             <tr class="thead-tr">
                 <th class="table-th">ID</th>
                 <th class="table-th">Estimate Number</th>
-                <th class="table-th">Action</th>
                 <th class="table-th">Advertiser</th>
                 <th class="table-th">Estimate Amount</th>
                 <th class="table-th">PO Status</th>
                 <th class="table-th">PO PDF</th>
                 <th class="table-th">Estimate PDF</th>
+                <th class="table-th">Action</th>
             </tr>
         </thead>
         <tbody id="estimate-table-body">
@@ -25,36 +25,6 @@
                         {% else %}
                             <span>Approval - {{ estimate.status | capitalize }}</span>
                         {% endif %}
-                    </td>
-                    <td class="tbody-td">
-                        <div class="flex flex-wrap justify-center gap-2">
-                            {% if estimate.status == "pending" and estimate.po_status == 'pending' and
-                                'edit_estimate' in user.permissions %}
-                                <a href="/ads-finance/estimate/edit/{{estimate.id}}"
-                                class="action-button bg-blue-600 hover:bg-blue-700">
-                                <span>Edit</span>
-                                </a>
-                            {% endif %}
-                            {% if estimate.status == "pending" and "approve_estimate" in user.permissions %}
-                                <a href="/ads-finance/estimate/approve/{{ estimate.id }}"
-                                class="action-button bg-orange-500 hover:bg-orange-600">
-                                <span>Check Approval</span>
-                                </a>
-                            {% endif %}
-                            {% if estimate.status == "approved" and estimate.po_status == "pending" and
-                                "upload_purchase_order" in user.permissions %}
-                                <a href="/ads-finance/purchase-order/create/{{ estimate.id }}"
-                                class="action-button bg-red-500 hover:bg-red-600">
-                                <span>Upload PO</span>
-                                </a>
-                            {% endif %}
-                            {% if estimate.po_status == 'uploaded' and "create_insertion_order" in user.permissions %}
-                                <a href="/ads-finance/insertion-order/create/{{ estimate.id }}"
-                                class="action-button bg-orange-500 hover:bg-orange-600">
-                                <span>Create IO</span>
-                                </a>
-                            {% endif %}
-                        </div>
                     </td>
                     <td class="tbody-td">
                         {{ estimate.advertiser.name | wrap_60 | safe}}
@@ -90,6 +60,36 @@
                                 </a>
                             {% else %}
                                 <span>-</span>
+                            {% endif %}
+                        </div>
+                    </td>
+                    <td class="tbody-td">
+                        <div class="flex flex-wrap justify-center gap-2">
+                            {% if estimate.status == "pending" and estimate.po_status == 'pending' and
+                                'edit_estimate' in user.permissions %}
+                                <a href="/ads-finance/estimate/edit/{{estimate.id}}"
+                                class="action-button bg-blue-600 hover:bg-blue-700">
+                                <span>Edit</span>
+                                </a>
+                            {% endif %}
+                            {% if estimate.status == "pending" and "approve_estimate" in user.permissions %}
+                                <a href="/ads-finance/estimate/approve/{{ estimate.id }}"
+                                class="action-button bg-orange-500 hover:bg-orange-600">
+                                <span>Check Approval</span>
+                                </a>
+                            {% endif %}
+                            {% if estimate.status == "approved" and estimate.po_status == "pending" and
+                                "upload_purchase_order" in user.permissions %}
+                                <a href="/ads-finance/purchase-order/create/{{ estimate.id }}"
+                                class="action-button bg-red-500 hover:bg-red-600">
+                                <span>Upload PO</span>
+                                </a>
+                            {% endif %}
+                            {% if estimate.po_status == 'uploaded' and "create_insertion_order" in user.permissions %}
+                                <a href="/ads-finance/insertion-order/create/{{ estimate.id }}"
+                                class="action-button bg-orange-500 hover:bg-orange-600">
+                                <span>Create IO</span>
+                                </a>
                             {% endif %}
                         </div>
                     </td>
