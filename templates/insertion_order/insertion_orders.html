@@ -18,40 +18,39 @@
     </div>
 </div>
 <div class="overflow-x-auto">
-    <table class="w-full border-collapse">
-        <thead class="bg-brown-200 text-brown-700">
-            <tr class="border-t">
-                <th class="border-r sortable px-4 py-3 text-center whitespace-nowrap">
+    <table class="dashboard-table">
+        <thead class="table-thead">
+            <tr class="thead-tr">
+                <th class="table-th">
                     <span>Order Numbers</span>
                 </th>
-                <th class="border-r sortable px-4 py-3 text-center whitespace-nowrap w-[14%]">
+                <th class="table-th">
                     <span>Actions</span>
                 </th>
-                <th class="py-2 text-center border-r border-gray-300">
+                <th class="table-th">
                     <span>Vendor</span>
                 </th>
-                <th class="py-2 text-center border-r border-gray-300">
+                <th class="table-th">
                     <span>Business Description</span>
                 </th>
-                <th class="border-r sortable px-4 py-3 text-center whitespace-nowrap">
+                <th class="table-th">
                     <span>Advertiser</span>
                 </th>
-                <th class="border-r sortable px-4 py-3 text-center whitespace-nowrap">
+                <th class="table-th">
                     <span>Amount</span>
                 </th>
-                <th class="border-r sortable px-4 py-3 text-center whitespace-nowrap">
+                <th class="table-th">
                     <span>IO Approval Status</span>
                 </th>
-                <th class="border-r sortable px-4 py-3 text-center whitespace-nowrap">
+                <th class="table-th">
                     <span>RO Approval Status</span>
                 </th>
             </tr>
         </thead>
         <tbody>
         {% for insertion_order in insertion_orders %}
-            <tr class="border border-gray-300 hover:bg-gray-50">
-                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3
-                                               whitespace-nowrap z-10">
+            <tr class="tbody-tr">
+                <td class="tbody-td">
                     <div class="flex flex-wrap justify-center gap-2">
                         <span>{{ insertion_order.insertion_order_number_text }}</span>
                         <span>{{ insertion_order.estimate.estimate_number_text }}</span>
@@ -64,8 +63,7 @@
                         {% endif %}
                     </div>
                 </td>
-                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3
-                                               whitespace-nowrap z-10">
+                <td class="tbody-td">
                     <div class="flex flex-wrap gap-2">
                         {% if (
                         "approve_insertion_order" in user.permissions
@@ -126,22 +124,18 @@
 
                     </div>
                 </td>
-                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3
-                                               whitespace-nowrap z-10">
+                <td class="tbody-td">
                     <div class="flex flex-wrap justify-center gap-2">
                     <span>{{ insertion_order.vendor_name }}</span>
                     </div>
                 </td>
-                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3
-                                               whitespace-nowrap z-10">
+                <td class="tbody-td">
                     <span>{{ insertion_order.agency_service_name }}</span>
                 </td>
-                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3
-                                               whitespace-nowrap z-10">
+                <td class="tbody-td">
                     {{ insertion_order.advertiser_name | wrap_60 | safe}}
                 </td>
-                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3
-                                               whitespace-nowrap z-10">
+                <td class="tbody-td">
                     <div class="flex flex-wrap justify-center gap-2">
                         {% if insertion_order.order_type == 'insertion_order' %}
                             {{ insertion_order.insertion_amount_total | lac_format }}
@@ -152,14 +146,12 @@
                         {% endif %}
                     </div>
                 </td>
-                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3
-                                               whitespace-nowrap z-10">
+                <td class="tbody-td">
                     <div class="flex flex-wrap justify-center gap-2">
                         <span>{{ insertion_order.io_approval_status|capitalize }}</span>
                     </div>
                 </td>
-                <td class="border-r sticky left-0 bg-indigo-50 font-medium px-4 py-3
-                                               whitespace-nowrap z-10">
+                <td class="tbody-td">
                     <div class="flex flex-wrap justify-center gap-2">
                         <span>Team Lead {{ insertion_order.team_approval_status|capitalize }}</span>
                         <span>Finance {{ insertion_order.finance_approval_status|capitalize }}</span>
