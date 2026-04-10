@@ -1,6 +1,6 @@
 <div class="flex items-center space-x-3 mb-4">
-    <label for="advertiser_id" class="font-medium text-sm">Search Advertiser</label>
-    <select id="advertiser_id" name="advertiser_id"
+    <label for="advertiser_select" class="font-medium text-sm">Advertiser</label>
+    <select id="advertiser_select" name="advertiser_id"
         class="select2 rounded px-2 py-1 w-[200px]"
         data-placeholder="All Advertisers"
         data-allow-clear="true"
@@ -19,11 +19,11 @@
         </option>
         {% endfor %}
     </select>
-    <label for="page_size" class="font-medium text-sm">Rows per page</label>
+    <label for="page_size" class="ml-5 font-medium text-sm hidden">Rows per page</label>
     <select
         id="page_size"
         name="page_size"
-        class="px-2 py-1 border rounded text-sm"
+        class="border border-gray-300 rounded-lg px-3 py-2 hidden"
         hx-trigger="change"
         hx-get="/estimates"
         hx-include="#advertiser_id, #page_size"
