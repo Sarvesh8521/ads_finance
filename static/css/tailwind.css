@@ -1379,6 +1379,8 @@
 }
 @layer components {
   .action-button {
+    margin-top: calc(var(--spacing) * 1);
+    display: block;
     flex: 1;
     border-radius: 0.25rem;
     padding-inline: calc(var(--spacing) * 3);
