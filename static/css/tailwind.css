@@ -1400,7 +1400,7 @@
     white-space: nowrap;
   }
   .table-thead {
-    background-color: var(--color-gray-100);
+    background-color: var(--color-gray-200);
   }
   .thead-tr {
     border-top-style: var(--tw-border-style);
@@ -1415,12 +1415,7 @@
       background-color: var(--color-white);
     }
     &:nth-child(even) {
-      background-color: var(--color-white);
-    }
-    &:hover {
-      @media (hover: hover) {
-        background-color: var(--color-white);
-      }
+      background-color: var(--color-gray-100);
     }
   }
   .dashboard-table {

@@ -5,9 +5,10 @@
             <tr class="thead-tr">
                 <th class="table-th">ID</th>
                 <th class="table-th">Estimate Number</th>
+                <th class="table-th">Campaign Name</th>
                 <th class="table-th">Advertiser</th>
-                <th class="table-th">Estimate Amount</th>
-                <th class="table-th">PO Status</th>
+                <th class="table-th">Amount</th>
+                <th class="table-th">Status</th>
                 <th class="table-th">Downloads</th>
                 <th class="table-th">Action</th>
             </tr>
@@ -26,13 +27,52 @@
                         {% endif %}
                     </td>
                     <td class="tbody-td">
+                        {{ estimate.campaign_name | wrap_60 | safe}}
+                    </td>
+                    <td class="tbody-td">
                         {{ estimate.advertiser.name | wrap_60 | safe}}
                     </td>
                     <td class="tbody-td">
-                        <span>{{ estimate.gross_total | lac_format }}</span>
+                        <div class="grid grid-cols-2 gap-1">
+                            <div>
+                                 <span>Estimate</span>
+                            </div>
+                            <div>
+                                 <span>{{ estimate.estimate_amount | lac_format }}</span>
+                            </div>
+                            <div>
+                                 <span>Agency Fee</span>
+                            </div>
+                            <div>
+                                 <span>{{ estimate.agency_fee | lac_format }}</span>
+                            </div>
+                            {% if estimate.status=='approved' and estimate.po_status == 'uploaded' %}
+                                <div>
+                                     <span>Released</span>
+                                </div>
+                                <div>
+                                     <span>{{ estimate.released_amount | lac_format }}</span>
+                                </div>
+                            {% endif %}
+                        </div>
                     </td>
                     <td class="tbody-td">
-                        <span>{{ estimate.po_status | capitalize }}</span>
+                        <div class="flex flex-col justify-between">
+                            <div>
+                                {% if estimate.status=='pending' %}
+                                    Approval - Pending
+                                {% elif estimate.status=='approved' %}
+                                    Estimate Approved
+                                {% endif %}
+                            </div>
+                            <div>
+                                {% if estimate.status=='approved' and estimate.po_status == 'pending' %}
+                                    PO Pending
+                                {% elif estimate.status=='approved' and estimate.po_status == 'uploaded' %}
+                                    PO Received
+                                {% endif %}
+                            </div>
+                        </div>
                     </td>
                     <td class="tbody-td">
                         <div>

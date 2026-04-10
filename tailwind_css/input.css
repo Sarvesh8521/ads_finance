@@ -15,7 +15,7 @@
     }
 
     .table-thead {
-        @apply bg-gray-100;
+        @apply bg-gray-200;
     }
 
     .thead-tr {
@@ -23,7 +23,7 @@
     }
 
     .tbody-tr {
-        @apply border border-gray-300 even:bg-white odd:bg-white hover:bg-white;
+        @apply border border-gray-300 even:bg-gray-100 odd:bg-white;
     }
 
     .dashboard-table {
