@@ -96,8 +96,9 @@ async def estimate_approval_dashboard(
     if user["role"] not in ["Admin", "Team Lead", "Finance"]:
         raise HTTPException(status_code=403, detail="Not authorized")
 
-    estimates = estimate_controllers.get_pending_estimates(user, db)
-
+    estimates, total_count = estimate_controllers.get_estimates(
+        request.state.user, db, mode='approvals'
+    )
     return templates.TemplateResponse(
         "estimate/estimate_approvals.html",
         {
