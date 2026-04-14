@@ -43,7 +43,7 @@ async def get_pending_team_approval_release_orders(request: Request, db: Session
         "user": request.state.user,
         "release_orders": release_orders
     }
-    return templates.TemplateResponse("release_order/pending_team_approval_release_orders.html", context)
+    return templates.TemplateResponse("release_order/pending_ro_team_approvals.html", context)
 
 
 @router.get("/release-order/finance-approvals", response_class=HTMLResponse,
@@ -57,7 +57,7 @@ async def get_pending_finance_approval_release_orders(request: Request, db: Sess
         "user": request.state.user,
         "release_orders": release_orders
     }
-    return templates.TemplateResponse("release_order/pending_finance_approval_release_orders.html", context)
+    return templates.TemplateResponse("release_order/pending_ro_finance_approvals.html", context)
 
 
 @router.get("/release-order/team-approval/{release_order_id}", dependencies=[Depends(PermissionCheck())])
@@ -89,7 +89,7 @@ async def get_pending_finance_approval_release_order(release_order_id: int, requ
         "release_order": release_order,
         "form_action": "/ads-finance/release-order/finance-approve",
     }
-    return templates.TemplateResponse("release_order/release_order_approval_form.html", context)
+    return templates.TemplateResponse("release_order/ro_finance_approval_form.html", context)
 
 
 @router.post("/release-order/team-approve", dependencies=[Depends(PermissionCheck())])
@@ -145,7 +145,7 @@ async def get_edit_release_order_form(release_order_id: int, request: Request, d
         "estimate_number_text": estimate_number_text,
         "team_lead_ids": team_lead_ids,
     }
-    return templates.TemplateResponse("release_order/release_order_edit_form.html", context)
+    return templates.TemplateResponse("release_order/ro_edit_form.html", context)
 
 
 @router.post("/release-order/modify")
@@ -169,7 +169,7 @@ async def get_release_order_pending_payments(request: Request, db: Session = Dep
         "user": request.state.user,
         "release_orders": release_orders
     }
-    return templates.TemplateResponse("release_order/release_order_pending_payments.html", context)
+    return templates.TemplateResponse("release_order/ro_pending_payments.html", context)
 
 
 @router.get("/release-order/create/{release_order_id}", dependencies=[Depends(PermissionCheck())])
@@ -186,7 +186,7 @@ async def create_release_order_form(release_order_id: int, request: Request,
     ctx = ro_controllers.create_release_order_form(
         release_order_id, request.app.state.team_member_role_id, request.state.user, db)
     context.update(ctx)
-    return templates.TemplateResponse("release_order/ro_create.html", context)
+    return templates.TemplateResponse("release_order/ro_create_form.html", context)
 
 
 @router.post("/release-order/create", dependencies=[Depends(PermissionCheck())])
