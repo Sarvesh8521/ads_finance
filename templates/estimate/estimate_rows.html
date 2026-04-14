@@ -33,24 +33,20 @@
                         {{ estimate.advertiser.name | wrap_60 | safe}}
                     </td>
                     <td class="tbody-td">
-                        <div class="grid grid-cols-2 gap-1">
+                        <div>
                             <div>
-                                 <span>Estimate</span>
+                                 <span class="mr-[1.3rem]">Estimate</span>
+                                <span>{{ estimate.estimate_amount | lac_format }}</span>
                             </div>
+
                             <div>
-                                 <span>{{ estimate.estimate_amount | lac_format }}</span>
-                            </div>
-                            <div>
-                                 <span>Agency Fee</span>
-                            </div>
-                            <div>
+                                 <span class="mr-[0.3rem]">Agency Fee</span>
                                  <span>{{ estimate.agency_fee | lac_format }}</span>
                             </div>
+
                             {% if estimate.status=='approved' and estimate.po_status == 'uploaded' %}
                                 <div>
-                                     <span>Released</span>
-                                </div>
-                                <div>
+                                     <span class="mr-[1.2rem]">Released</span>
                                      <span>{{ estimate.released_amount | lac_format }}</span>
                                 </div>
                             {% endif %}
