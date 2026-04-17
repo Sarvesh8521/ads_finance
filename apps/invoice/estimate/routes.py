@@ -48,7 +48,7 @@ async def read_records(
         total_pages = 1
         page_size = total_count
 
-    advertiser_ids = advertiser_controllers.get_all_advertisers(db)
+
 
     if request.headers.get("hx-request"):
         return templates.TemplateResponse("estimate/estimates.html", {
@@ -62,13 +62,14 @@ async def read_records(
             "pagination_mode": PAGINATION_MODE,
             "total_count": total_count,
             "total_pages": total_pages,
-            "advertiser_ids": advertiser_ids,
+            "advertiser_ids": [],
             "selected_advertiser_id": advertiser_id_filter,
 
         })
-
+    advertiser_ids = advertiser_controllers.get_all_advertisers(db)
+    print("Len of advertiser_ids", len(advertiser_ids))
     return templates.TemplateResponse(
-        "estimate/estimates.html", 
+        "estimate/estimates.html",
         {   
             "request": request,
             "active_page": "estimates",

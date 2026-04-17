@@ -1,19 +1,14 @@
 function initSelect2WithFix() {
-  const selects = document.querySelectorAll("select.select2");
-  selects.forEach(select => {
-    if (!select.classList.contains("select2-hidden-accessible")) {
-      $(select).select2({
-        theme: "default",
-        width: 'style',
-        dropdownAutoWidth: true,
-        allowClear: true,
-        placeholder: select.getAttribute("data-placeholder") || "Select an option"
-      }).on('select2:select select2:unselect', function () {
-        // Manually trigger native change for HTMX
+    let advertiserSelectObj = $('#advertiser_id');
+    advertiserSelectObj.select2(
+        {
+            placeholder: "Select Advertiser",
+            width: '30%'
+        }
+    );
+    advertiserSelectObj.on('select2:select select2:unselect', function () {
         this.dispatchEvent(new Event('change', { bubbles: true }));
-      });
-    }
-  });
+    });
 }
 
 document.addEventListener("DOMContentLoaded", initSelect2WithFix);

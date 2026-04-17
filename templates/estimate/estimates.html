@@ -18,12 +18,6 @@
 
     <div id="records-container">
         {% include "estimate/estimate_rows.html" %}
-        {% include "estimate/estimate_pagination.html" %}
-        {% if estimates|length == 0 %}
-            <div class="flex items-center justify-center bg-gray-100 border border-gray-300">
-                <span class="my-5 text-2xl font-bold">No Records</span>
-            </div>
-        {% endif %}
     </div>
 </div>
 {% endblock %}
