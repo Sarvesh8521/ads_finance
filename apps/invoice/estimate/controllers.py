@@ -13,18 +13,20 @@ from apps.helpers.currency_utils import micros, de_micros, de_scale
 from server.settings import PDF_DIRECTORY, PAGINATION_MODE
 
 
-def get_estimates(user, db, advertiser_id=None, mode=None, page_no=None, page_size=None):
+def get_estimates(user, db, advertiser_id=None, mode='read', page_no=None, page_size=None):
     estimates_query = db.query(Estimate).options(joinedload(Estimate.advertiser))
 
-    if 'read_agency_records' in user["permissions"]:
+    if mode == 'read' and 'read_agency_records' in user["permissions"]:
         pass
-    elif 'read_team_records' in user["permissions"]:
+    elif mode == 'read' and 'read_team_records' in user["permissions"]:
         estimates_query = estimates_query.filter(Estimate.approval_by_id == user["id"])
-    elif 'read_records' in user["permissions"]:
+    elif mode == 'read' and 'read_records' in user["permissions"]:
         estimates_query = estimates_query.filter(Estimate.created_by_id == user["id"])
-
-    if mode == 'upload_purchase_orders':
+    elif mode == 'upload_purchase_orders':
         estimates_query = estimates_query.filter(Estimate.status == "approved",Estimate.po_status == 'pending')
+    elif mode == 'approvals':
+        estimates_query = estimates_query.filter(Estimate.approval_by_id == user["id"], Estimate.status == "pending")
+
 
     if advertiser_id:
         estimates_query = estimates_query.filter(Estimate.advertiser_id == advertiser_id)
@@ -144,15 +146,6 @@ def reject_estimate(estimate_id, user, db):
 def delete_estimate(estimate_id, user, db):
     # make is_deleted = True
     raise NotImplementedError
-
-
-def get_pending_estimates(user, db):
-    if user["role"] not in ["Admin", "Team Lead", "Finance"]:
-        raise HTTPException(status_code=403, detail="Not authorized")
-    estimates = db.query(Estimate).filter(Estimate.status == "pending")
-    if user["role"] == "Team Lead":
-        estimates = estimates.filter(Estimate.approval_by_id == user["id"])
-    return estimates.all()
 
 
 async def download_estimate_pdf(estimate_id: int, db):

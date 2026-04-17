@@ -76,7 +76,7 @@ async def get_pending_cs_approval_insertion_orders(request: Request, db: Session
         "insertion_orders": insertion_orders,
         "departments": request.app.state.departments
     }
-    return templates.TemplateResponse("insertion_order/pending_cs_approval_insertion_orders.html", context)
+    return templates.TemplateResponse("insertion_order/pending_io_approvals.html", context)
 
 
 @router.get("/insertion-order/approval/{insertion_order_id}", dependencies=[Depends(PermissionCheck())])
@@ -91,7 +91,7 @@ async def get_pending_team_approval_insertion_order(insertion_order_id: int, req
         "insertion_order": insertion_order,
         "form_action": "/ads-finance/insertion-order/cs-approve",
     }
-    return templates.TemplateResponse("insertion_order/insertion_order_cs_approval_form.html",
+    return templates.TemplateResponse("insertion_order/io_approval_form.html",
                                       context)
 
 @router.post("/insertion-order/cs-approve", dependencies=[Depends(PermissionCheck())])

@@ -10,43 +10,5 @@
         </h1>
     </div>
 </div>
-<div class="overflow-x-auto">
-    <table class="dashboard-table">
-        <thead class="table-thead">
-            <tr class="thead-tr">
-                <th class="table-th">ID</th>
-                <th class="table-th">Advertiser</th>
-                <th class="table-th">Amount</th>
-                <th class="table-th">Action</th>
-            </tr>
-        </thead>
-
-        <tbody id="estimate-table-body">
-        {% for estimate in estimates %}
-            <tr class="tbody-tr">
-                <td class="tbody-td">
-                    <span>{{ estimate.id }}</span>
-                </td>
-                <td class="tbody-td">
-                    <span>{{ estimate.advertiser.name }}</span>
-                </td>
-                <td class="tbody-td">
-                    <span>{{ estimate.gross_total | lac_format }}</span>
-                </td>
-                <td class="tbody-td">
-                    <a href="/ads-finance/estimate/approve/{{ estimate.id }}"
-                       class="bg-orange-500 text-white px-3 py-1 rounded hover:bg-orange-600 text-sm">
-                        <span>Check Approval</span>
-                    </a>
-                </td>
-            </tr>
-        {% endfor %}
-        </tbody>
-    </table>
-    {% if estimates|length == 0 %}
-    <div class="flex items-center justify-center bg-gray-100 border border-gray-300">
-        <span class="my-5 text-2xl font-bold">No Pending Approval</span>
-    </div>
-    {% endif %}
-</div>
+{% include "estimate/estimate_rows.html" %}
 {% endblock %}
