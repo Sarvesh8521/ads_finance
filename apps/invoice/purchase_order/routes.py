@@ -8,9 +8,9 @@ from apps.invoice.estimate import controllers as estimate_controllers
 from apps.invoice.purchase_order import controllers as po_controllers
 from apps.invoice.purchase_order.schemas import PurchaseOrderCreate
 from apps.helpers.number_formating import lac_format
+from templating import templates
 
 router = APIRouter(tags=["Purchase Order"])
-templates.env.filters['lac_format'] = lac_format
 
 
 @router.get("/upload-purchase-orders", response_class=HTMLResponse, dependencies=[Depends(PermissionCheck())])
